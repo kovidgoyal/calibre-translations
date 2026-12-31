@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: calibre\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-16 23:02+0000\n"
+"POT-Creation-Date: 2026-12-31 07:12+0000\n"
 "PO-Revision-Date: 2014-07-05 16:50+0000\n"
 "Last-Translator: Michal Várady <miko.vaji@gmail.com>, 2026\n"
 "Language-Team: Czech (http://app.transifex.com/calibre/calibre/language/cs/)\n"
@@ -195,7 +195,7 @@ msgid ""
 " when ``unique_href`` is False, so write the contents of the file only after"
 " calling this method, using the name of the returned item. To add a file "
 "along with its contents, use :meth:`add_file` instead."
-msgstr ""
+msgstr "Přidá položku do manifestu a odvodí její href ze zadaného názvu. Automaticky zajistí jedinečnost href a id a vrátí vytvořenou položku. Pro tuto položku vytvoří prázdný soubor. Pokud je ``unique_href`` rovno False, nahradí stávající soubor stejného názvu. Obsah souboru proto zapište až po zavolání metody a použijte název vrácené položky. Chcete-li přidat soubor rovnou s obsahem, použijte místo toho metodu :meth:`add_file`."
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
 #: of
@@ -249,7 +249,7 @@ msgid ""
 "inside (X)HTML, it is the number of characters from the start of the "
 "attribute value or element text, which could encompass several lines. So do "
 "not use it as a column number in the source."
-msgstr ""
+msgstr "Prochází všechny odkazy v souboru name. Pokud je get_line_numbers rovno True, postupně vrací výsledky ve tvaru (link, line_number, offset), kde line_number je číslo řádku, na kterém se odkaz nachází. Význam offset závisí na typu souboru a syntaxi odkazu. V šablonách stylů jde o počet znaků od začátku řádku. U odkazů v atributech (X)HTML, například href, i v souborech OPF, NCX a SMIL je offset vždy nula, bez ohledu na pozici odkazu na řádku. U odkazů v atributech srcset a v CSS vloženém do (X)HTML jde o počet znaků od začátku hodnoty atributu nebo textu prvku, které mohou zabírat několik řádků. Nepoužívejte proto offset jako číslo sloupce ve zdroji."
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
 #: of calibre.ebooks.oeb.polish.container.Container.make_name_unique:1
@@ -391,6 +391,13 @@ msgid ""
 msgstr "Vrátí parsovanou reprezentaci souboru zadaného pomocí name. U souborů HTML a XML vrátí strom lxml, u souborů CSS šablonu stylů kgcss. Parsované objekty se kvůli výkonu ukládají do mezipaměti. Pokud v parsovaném objektu provedete jakékoli změny, musíte zavolat :meth:`dirty`, aby kontejner věděl, že má aktualizovat mezipaměť. Viz také :meth:`replace`."
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
+#: of calibre.ebooks.oeb.polish.container.Container.parsed_package_file:1
+msgid ""
+"Return the parsed lxml tree for a package file such as the OPF or META-"
+"INF/container.xml, raising exc_type if the file is empty or is not XML."
+msgstr "Vrátí strom lxml vzniklý syntaktickou analýzou souboru balíčku, například souboru OPF nebo META-INF/container.xml. Pokud je soubor prázdný nebo nejde o XML, vyvolá výjimku exc_type."
+
+#: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
 #: of calibre.ebooks.oeb.polish.container.Container.parsed_svg:1
 msgid ""
 "Return the parsed lxml tree for the SVG image specified by name or None, "
@@ -419,7 +426,7 @@ msgid ""
 ":code:`/xml`), decode it and return a unicode object instead of raw bytes. "
 "Other files, including other text based MIME types such as "
 ":code:`text/javascript` and :code:`text/csv`, are always returned as bytes."
-msgstr ""
+msgstr "Je-li hodnota True a jde o soubor HTML, šablonu stylů, prostý text (:code:`text/plain`) či XML (typ MIME končící na :code:`+xml` nebo :code:`/xml`), soubor dekóduje a místo surových bajtů vrátí řetězec Unicode. Ostatní soubory včetně jiných textových typů MIME, například :code:`text/javascript` a :code:`text/csv`, se vždy vracejí jako bajty."
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
 #: of calibre.ebooks.oeb.polish.container.Container.raw_data:7
@@ -448,7 +455,7 @@ msgid ""
 "``remove_if_no_longer_in_spine`` is True, the items are also deleted from "
 "the book, not just from the spine. For example, to remove only "
 ":file:`second.xhtml` from the spine, while keeping the file in the book::"
-msgstr ""
+msgstr "Odebere zadané položky ze seznamu pořadí čtení (spine). Argument ``spine_items`` musí být iterovatelný objekt s dvojicemi ``(name, remove)`` ve stejném pořadí, v jakém vrací položky aktuálního seznamu atribut :attr:`spine_names`. Hodnota ``name`` je kanonický název položky a ``remove`` je True, pokud se má položka odebrat. Položky se porovnávají podle pozice: dvojice, jejíž název neodpovídá položce seznamu na stejné pozici, se ignoruje. Je-li ``remove_if_no_longer_in_spine`` nastaveno na True, položky se odstraní i z knihy, nikoli jen ze seznamu pořadí čtení. Chcete-li například odebrat jen :file:`second.xhtml` ze seznamu, ale ponechat soubor v knize::"
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
 #: of calibre.ebooks.oeb.polish.container.Container.remove_from_xml:1
@@ -507,7 +514,7 @@ msgid ""
 "Links in SVG images, such as the href of <image> elements, are replaced with"
 " file_type set to 'svg'. Links in EPUB 3 media overlays are replaced with "
 "file_type set to 'smil'."
-msgstr ""
+msgstr "Odkazy v obrázcích SVG, například href prvků <image>, se nahrazují s parametrem file_type nastaveným na 'svg'. Odkazy v mediálních překryvech EPUB 3 se nahrazují s parametrem file_type nastaveným na 'smil'."
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
 #: of calibre.ebooks.oeb.polish.container.Container.serialize_item:1
@@ -534,7 +541,7 @@ msgid ""
 ":code:`container.opf_xpath('//opf:spine/opf:itemref[@idref]')` and use "
 ":attr:`manifest_id_map` to get the names. See also: :attr:`spine_iter` and "
 ":attr:`spine_names`."
-msgstr ""
+msgstr "Iterátor, který postupně vrací cestu ke každé položce v pořadí čtení knihy. Nejdříve vrátí lineární a poté nelineární položky, v každé skupině v pořadí, v jakém jsou v prvku spine. Pozice položky se proto může lišit od její pozice v OPF. Pro získání položek v pořadí podle OPF projděte výsledek výrazu :code:`container.opf_xpath('//opf:spine/opf:itemref[@idref]')` a názvy načtěte pomocí :attr:`manifest_id_map`. Viz také :attr:`spine_iter` a :attr:`spine_names`."
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
 #: of calibre.ebooks.oeb.polish.container.Container.spine_iter:1
@@ -548,7 +555,7 @@ msgid ""
 ":code:`container.opf_xpath('//opf:spine/opf:itemref[@idref]')` and use "
 ":attr:`manifest_id_map` to get the names. See also: :attr:`spine_names` and "
 ":attr:`spine_items`."
-msgstr ""
+msgstr "Iterátor, který pro každou položku v pořadí čtení knihy postupně vrací trojici item, name a is_linear. item je prvek lxml, name je kanonický název souboru a is_linear má hodnotu True, pokud je položka lineární. Nejdříve vrátí lineární a poté nelineární položky, v každé skupině v pořadí, v jakém jsou v prvku spine. Pozice položky se proto může lišit od její pozice v OPF. Pro získání položek v pořadí podle OPF projděte výsledek výrazu :code:`container.opf_xpath('//opf:spine/opf:itemref[@idref]')` a názvy načtěte pomocí :attr:`manifest_id_map`. Viz také :attr:`spine_names` a :attr:`spine_items`."
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/container.pydocstring
 #: of calibre.ebooks.oeb.polish.container.Container.spine_names:1
@@ -560,7 +567,7 @@ msgid ""
 ":code:`container.opf_xpath('//opf:spine/opf:itemref[@idref]')` and use "
 ":attr:`manifest_id_map` to get the names. See also: :attr:`spine_iter` and "
 ":attr:`spine_items`."
-msgstr ""
+msgstr "Iterátor, který pro každou položku v pořadí čtení knihy postupně vrací dvojici name a is_linear. Nejdříve vrátí lineární a poté nelineární položky, v každé skupině v pořadí, v jakém jsou v prvku spine. Pozice položky se proto může lišit od její pozice v OPF. Pro získání položek v pořadí podle OPF projděte výsledek výrazu :code:`container.opf_xpath('//opf:spine/opf:itemref[@idref]')` a názvy načtěte pomocí :attr:`manifest_id_map`. Viz také :attr:`spine_iter` a :attr:`spine_items`."
 
 #: ../../../__w/calibre/calibre/manual/polish.rst:36
 msgid "Parsed files and stylesheets"
@@ -661,7 +668,7 @@ msgid ""
 "anchors without renaming the target file, map its name to itself, for "
 "example: :code:`{'text/chapter.html': 'text/chapter.html'}`. To change "
 "anchors without renaming any files, :func:`replace_ids` is simpler."
-msgstr ""
+msgstr "Volatelný objekt, který přijímá dva argumenty ``(name, anchor)`` a vrací novou kotvu. Hodí se při změnách kotev v souborech HTML. Ve výchozím nastavení nic nemění. U odkazů, které obsahují pouze fragment, například ``#anchor``, se volá s názvem souboru, který odkaz obsahuje. U odkazů s názvem souboru se volá s kanonickým názvem cílového souboru, ale pouze pokud je uveden v ``link_map``. Chcete-li změnit takovou kotvu bez přejmenování cílového souboru, namapujte jeho název na sebe sama, například: :code:`{'text/chapter.html': 'text/chapter.html'}`. Chcete-li změnit kotvy bez přejmenování jakýchkoli souborů, je jednodušší použít funkci :func:`replace_ids`."
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/replace.pydocstring
 #: of calibre.ebooks.oeb.polish.replace.replace_links:13
@@ -702,7 +709,7 @@ msgid ""
 "in the XHTML namespace, the HTML5 parsing algorithm is used instead. This "
 "means that markup that is well-formed XML but invalid HTML, such as nested "
 "paragraphs, is not fixed."
-msgstr ""
+msgstr "Opraví chyby při zpracování HTML předaného jako řetězec v raw. HTML se nejdřív zpracuje jako XML. Pokud to selže nebo kořenovým prvkem není ``<html>`` ve jmenném prostoru XHTML, použije se algoritmus zpracování HTML5. Značkování, které je správně utvořeným XML, ale neplatným HTML, například vnořené odstavce, se tedy neopraví."
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/pretty.pydocstring
 #: of calibre.ebooks.oeb.polish.pretty.fix_all_html:1
@@ -712,7 +719,7 @@ msgid ""
 "XHTML namespace, the HTML5 parsing algorithm is used instead. This means "
 "that markup that is well-formed XML but invalid HTML, such as nested "
 "paragraphs, is not fixed."
-msgstr ""
+msgstr "Opraví chyby při zpracování všech souborů HTML v kontejneru. HTML se nejdřív zpracuje jako XML. Pokud to selže nebo kořenovým prvkem není ``<html>`` ve jmenném prostoru XHTML, použije se algoritmus zpracování HTML5. Značkování, které je správně utvořeným XML, ale neplatným HTML, například vnořené odstavce, se tedy neopraví."
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/pretty.pydocstring
 #: of calibre.ebooks.oeb.polish.pretty.pretty_html:1
@@ -772,7 +779,7 @@ msgid ""
 "Should be an XPath expression such as ``//*[@id=\"split_here\"]``. Can also "
 "be a *loc* which is used internally to implement splitting in the preview "
 "panel."
-msgstr ""
+msgstr "Měl by to být výraz XPath, například ``//*[@id=\"split_here\"]``. Může to být také *loc*, který se interně používá při rozdělování v panelu náhledu."
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/split.pydocstring
 #: of calibre.ebooks.oeb.polish.split.split:8
@@ -857,7 +864,7 @@ msgid ""
 "for the cover in the EPUB titlepage, otherwise wrap the cover image in SVG) "
 "**existing**: True or False  (``cover_path`` refers to an existing image in "
 "the book)"
-msgstr ""
+msgstr "None nebo slovník určující, jak se nastaví obálka. Slovník může obsahovat tyto položky: **keep_aspect**: True nebo False (zachovat poměr stran obálek v EPUB) **no_svg**: True nebo False (je-li True, použije se pro obálku na titulní stránce EPUB prvek HTML img, jinak se obrázek obálky vloží do SVG) **existing**: True nebo False (``cover_path`` odkazuje na existující obrázek v knize)"
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/cover.pydocstring
 #: of calibre.ebooks.oeb.polish.cover.mark_as_cover:1
@@ -972,7 +979,7 @@ msgid ""
 "Contents of the book. For EPUB 2 books, this is the NCX. For EPUB 3 books, "
 "the navigation document is used, falling back to the NCX if the navigation "
 "document has no entries."
-msgstr ""
+msgstr "Vytvoří vložený obsah (HTML) ze stávajícího obsahu knihy. U knih EPUB 2 se použije NCX. U knih EPUB 3 se použije navigační dokument. Pokud neobsahuje žádné položky, použije se NCX."
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/oeb/polish/toc.pydocstring
 #: of calibre.ebooks.oeb.polish.toc.create_inline_toc:6
@@ -1189,7 +1196,7 @@ msgid ""
 " for example, ``'text/html'`` is also accepted and converted to the "
 "corresponding syntax. If not specified it is guessed from the file "
 "extension."
-msgstr ""
+msgstr "Syntaxe, kterou má editor použít pro soubor. Jedna z hodnot ``'html'``, ``'css'``, ``'xml'``, ``'javascript'``, ``'text'`` nebo ``'raster_image'``. Lze zadat také typ média, například ``'text/html'``, který se převede na odpovídající syntaxi. Pokud není syntaxe zadána, určí se z přípony souboru."
 
 #: ../../../__w/calibre/calibre/src/calibre/gui2/tweak_book/boss.pydocstring
 #: of calibre.gui2.tweak_book.boss.Boss.edit_file:7

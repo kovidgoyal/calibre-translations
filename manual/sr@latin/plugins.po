@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: calibre\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-16 23:02+0000\n"
+"POT-Creation-Date: 2026-12-31 07:12+0000\n"
 "PO-Revision-Date: 2014-06-17 08:35+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Serbian (Latin) (http://app.transifex.com/calibre/calibre/language/sr@latin/)\n"
@@ -794,14 +794,16 @@ msgid ""
 msgstr "Ako je postavljeno na True, a ovaj izvor vraća više rezultata za upit, od kojih neki imaju ISBN-ove a neki nemaju, rezultati bez ISBN-ova će biti ignorisani."
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/metadata/sources/base.pydocstring
-#: of calibre.ebooks.metadata.sources.base.Source.uses_camoufox_worker:1
+#: of calibre.ebooks.metadata.sources.base.Source.uses_camoucat_worker:1
 msgid ""
-"If set to True this source uses the Camoufox browser shared by all metadata "
+"If set to True this source uses the Camoucat browser shared by all metadata "
 "downloads, see :mod:`calibre.web.automate.metadata`, which is then started "
 "before metadata is downloaded, so that it is ready in time. Such sources are"
 " also waited for longer after the first result from any source arrives, "
-"since downloading with a browser is slow."
-msgstr "Ako je postavljeno na True, ovaj izvor koristi pregledač Camoufox koji zajednički koriste sva preuzimanja metapodataka; pogledajte :mod:`calibre.web.automate.metadata`. Pregledač se tada pokreće pre preuzimanja metapodataka kako bi bio spreman na vreme. Na ove izvore se takođe duže čeka nakon što stigne prvi rezultat iz bilo kog izvora, jer je preuzimanje pomoću pregledača sporo."
+"since downloading with a browser is slow. The browser was formerly known as "
+"Camoufox and uses_camoufox_worker, the old name of this attribute, is still "
+"honoured."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/metadata/sources/base.pydocstring
 #: of calibre.ebooks.metadata.sources.base.Source.dl_time_spent:1
@@ -950,60 +952,61 @@ msgstr "Ako ovaj izvor metapodataka takođe obezbeđuje korice, URL do korica bi
 msgid ""
 "Every Metadata object put into result_queue by this method must have a "
 "`source_relevance` attribute that is an integer indicating the order in "
-"which the results were returned by the metadata source for this query. This "
-"integer will be used by :meth:`compare_identify_results`. If the order is "
-"unimportant, set it to zero for every result."
-msgstr "Svaki Metadata objekat stavljen u result_queue od strane ovog metoda mora imati atribut `source_relevance` koji je ceo broj i ukazuje na redosled kojim su rezultati vraćeni od strane izvora metapodataka za ovaj upit. Ovaj ceo broj će se koristiti od strane :meth:`compare_identify_results`. Ako redosled nije važan, postavite ga na nulu za svaki rezultat."
+"which the results were returned by the metadata source for this query. The "
+"default sort key uses this integer as the final tie-breaker. See "
+":meth:`identify_results_keygen`. If the order is unimportant, set it to zero"
+" for every result."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/metadata/sources/base.pydocstring
-#: of calibre.ebooks.metadata.sources.base.Source.identify:19
+#: of calibre.ebooks.metadata.sources.base.Source.identify:20
 msgid ""
 "Make sure that any cover/ISBN mapping information is cached before the "
 "Metadata object is put into result_queue."
 msgstr "Uverite se da su sve informacije o mapiranju korica/ISBN-a keširane pre nego što se Metadata objekat stavi u result_queue."
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/metadata/sources/base.pydocstring
-#: of calibre.ebooks.metadata.sources.base.Source.identify:22
+#: of calibre.ebooks.metadata.sources.base.Source.identify:23
 msgid "A log object, use it to output debugging information/errors"
 msgstr "Log objekat, koristite ga za ispis informacija o otklanjanju grešaka/grešaka"
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/metadata/sources/base.pydocstring
-#: of calibre.ebooks.metadata.sources.base.Source.identify:23
+#: of calibre.ebooks.metadata.sources.base.Source.identify:24
 msgid ""
 "A result Queue, results should be put into it. Each result is a Metadata "
 "object"
 msgstr "Red rezultata, rezultati bi trebalo da budu stavljeni u njega. Svaki rezultat je Metadata objekat"
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/metadata/sources/base.pydocstring
-#: of calibre.ebooks.metadata.sources.base.Source.identify:25
+#: of calibre.ebooks.metadata.sources.base.Source.identify:26
 msgid ""
 "If abort.is_set() returns True, abort further processing and return as soon "
 "as possible"
 msgstr "Ako abort.is_set() vrati True, prekinite dalju obradu i vratite se što je pre moguće"
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/metadata/sources/base.pydocstring
-#: of calibre.ebooks.metadata.sources.base.Source.identify:27
+#: of calibre.ebooks.metadata.sources.base.Source.identify:28
 msgid "The title of the book, can be None"
 msgstr "Naslov knjige, može biti None"
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/metadata/sources/base.pydocstring
-#: of calibre.ebooks.metadata.sources.base.Source.identify:28
+#: of calibre.ebooks.metadata.sources.base.Source.identify:29
 msgid "A list of authors of the book, can be None"
 msgstr "Lista autora knjige, može biti None"
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/metadata/sources/base.pydocstring
-#: of calibre.ebooks.metadata.sources.base.Source.identify:29
+#: of calibre.ebooks.metadata.sources.base.Source.identify:30
 msgid "A dictionary of other identifiers, most commonly {'isbn':'1234...'}"
 msgstr "Rečnik drugih identifikatora, najčešće {'isbn':'1234...'}"
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/metadata/sources/base.pydocstring
-#: of calibre.ebooks.metadata.sources.base.Source.identify:31
+#: of calibre.ebooks.metadata.sources.base.Source.identify:32
 msgid ""
 "Timeout in seconds, no network request should hang for longer than timeout."
 msgstr "Vremensko ograničenje u sekundama, nijedan mrežni zahtev ne bi trebalo da traje duže od timeout."
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/metadata/sources/base.pydocstring
-#: of calibre.ebooks.metadata.sources.base.Source.identify:33
+#: of calibre.ebooks.metadata.sources.base.Source.identify:34
 msgid ""
 "None if no errors occurred, otherwise a unicode representation of the error "
 "suitable for showing to the user"
@@ -1095,13 +1098,9 @@ msgstr ""
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/metadata/sources/base.pydocstring
 #: of calibre.ebooks.metadata.sources.base.InternalMetadataCompareKeyGen:22
 msgid ""
-"Use the relevance of the result as reported by the metadata source's search"
-msgstr "Koristi relevantnost rezultata kako je prijavljena od strane pretrage izvora metapodataka"
-
-#: ../../../__w/calibre/calibre/src/calibre/ebooks/metadata/sources/base.pydocstring
-#: of calibre.ebooks.metadata.sources.base.InternalMetadataCompareKeyGen:23
-msgid "engine"
-msgstr "mašina"
+"Use the relevance of the result as reported by the metadata source's search "
+"engine"
+msgstr ""
 
 #: ../../../__w/calibre/calibre/manual/plugins.rst:78
 msgid "Conversion plugins"
@@ -1786,8 +1785,8 @@ msgstr "Postavite funkciju za izveštavanje o informacijama o napretku."
 #: calibre.devices.interface.DevicePlugin.get_device_information:1
 #: ../../../__w/calibre/calibre/src/calibre/devices/usbms/driver.pydocstring
 #: of calibre.devices.usbms.driver.USBMS.get_device_information:1
-msgid "Ask device for device information. See L{DeviceInfoQuery}."
-msgstr "Pitaj uređaj za informacije o uređaju. Pogledajte L{DeviceInfoQuery}."
+msgid "Return information about the device."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/devices/interface.pydocstring of
 #: calibre.devices.interface.DevicePlugin.get_device_information:3

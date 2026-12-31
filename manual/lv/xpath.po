@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: calibre\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-16 23:02+0000\n"
+"POT-Creation-Date: 2026-12-22 06:13+0000\n"
 "PO-Revision-Date: 2014-06-17 08:35+0000\n"
 "Last-Translator: Jānis Eisaks <jancs@dv.lv>, 2015\n"
 "Language-Team: Latvian (http://app.transifex.com/calibre/calibre/language/lv/)\n"
@@ -20,7 +20,7 @@ msgstr ""
 
 #: ../../../__w/calibre/calibre/manual/xpath.rst:4
 msgid "XPath tutorial"
-msgstr ""
+msgstr "XPath pamācība"
 
 #: ../../../__w/calibre/calibre/manual/xpath.rst:6
 msgid ""
@@ -31,7 +31,7 @@ msgid ""
 "yield a ton of information. This tutorial, however, focuses on using XPath "
 "for e-book related tasks like finding chapter headings in an unstructured "
 "HTML document."
-msgstr ""
+msgstr "Šajā pamācībā sniegts saudzīgs ievads `XPath <https://en.wikipedia.org/wiki/XPath>`_ — vaicājumu valodā, ar ko calibre var atlasīt patvaļīgas `HTML <https://en.wikipedia.org/wiki/HTML>`_ dokumentu daļas. XPath ir plaši izmantots standarts, un, meklējot par to internetā, atradīsiet milzum daudz informācijas. Tomēr šī pamācība pievēršas XPath izmantošanai ar e-grāmatām saistītiem uzdevumiem, piemēram, nodaļu virsrakstu atrašanai nestrukturētā HTML dokumentā."
 
 #: ../../../__w/calibre/calibre/manual/xpath.rst:16
 msgid "Contents"
@@ -39,28 +39,28 @@ msgstr "Saturs"
 
 #: ../../../__w/calibre/calibre/manual/xpath.rst:19
 msgid "Selecting by tag name"
-msgstr ""
+msgstr "Atlasīšana pēc birkas nosaukuma"
 
 #: ../../../__w/calibre/calibre/manual/xpath.rst:21
 msgid ""
 "The simplest form of selection is to select tags by name. For example, "
 "suppose you want to select all the ``<h2>`` tags in a document. The XPath "
 "query for this is simply::"
-msgstr ""
+msgstr "Vienkāršākais atlasīšanas veids ir atlasīt birkas pēc nosaukuma. Piemēram, pieņemsim, ka vēlaties atlasīt visas dokumenta birkas ``<h2>``. XPath vaicājums tam ir vienkārši::"
 
 #: ../../../__w/calibre/calibre/manual/xpath.rst:27
 msgid ""
 "The prefix `//` means *search at any level of the document*. Now suppose you"
 " want to search for ``<span>`` tags that are inside ``<a>`` tags. That can "
 "be achieved with::"
-msgstr ""
+msgstr "Prefikss `//` nozīmē *meklēt jebkurā dokumenta līmenī*. Tagad pieņemsim, ka vēlaties meklēt birkas ``<span>``, kas atrodas birkās ``<a>``. To var panākt ar::"
 
 #: ../../../__w/calibre/calibre/manual/xpath.rst:33
 msgid ""
 "If you want to search for tags at a particular level in the document, change"
 " the prefix. For example, to select ``<p>`` tags that are children of "
 "``<div>`` tags that are children of the ``<body>`` tag::"
-msgstr ""
+msgstr "Ja vēlaties meklēt birkas noteiktā dokumenta līmenī, mainiet prefiksu. Piemēram, lai atlasītu birkas ``<p>``, kas ir birku ``<div>`` bērni, kuras savukārt ir birkas ``<body>`` bērni::"
 
 #: ../../../__w/calibre/calibre/manual/xpath.rst:39
 msgid ""
@@ -70,7 +70,7 @@ msgid ""
 " This is because internally, calibre represents all content as XHTML. In "
 "XHTML tags have a *namespace*, and ``h:`` is the namespace prefix for HTML "
 "tags."
-msgstr ""
+msgstr "Tas atbildīs tikai ``<p>A very short e-book to demonstrate the use of XPath.</p>`` dokumentā :ref:`sample_ebook`, bet nevienai citai birkai ``<p>``. Iepriekšējos piemēros prefikss ``h:`` vajadzīgs, lai atbilstu XHTML birkām. Tas tāpēc, ka calibre iekšēji attēlo visu saturu kā XHTML. XHTML birkām ir *nosaukumtelpa*, un ``h:`` ir HTML birku nosaukumtelpas prefikss."
 
 #: ../../../__w/calibre/calibre/manual/xpath.rst:45
 msgid ""
@@ -79,7 +79,7 @@ msgid ""
 "a test that is used to select tags. Tests can be arbitrarily powerful and as"
 " this tutorial progresses, you will see more powerful examples. A predicate "
 "is created by enclosing the test expression in square brackets::"
-msgstr ""
+msgstr "Tagad pieņemsim, ka vēlaties atlasīt gan birkas ``<h1>``, gan ``<h2>``. Lai to izdarītu, vajadzīga XPath konstrukcija, ko sauc par *predikātu*. :dfn:`Predikāts` ir vienkārši pārbaude, ko izmanto birku atlasīšanai. Pārbaudes var būt patvaļīgi jaudīgas, un, turpinot šo pamācību, redzēsiet jaudīgākus piemērus. Predikātu izveido, ieliekot pārbaudes izteiksmi kvadrātiekavās::"
 
 #: ../../../__w/calibre/calibre/manual/xpath.rst:53
 msgid ""
@@ -89,7 +89,7 @@ msgid ""
 " being tested is itself an ``<h1>`` tag, so the predicate selects tags that "
 "are either `h1` or `h2`. Note that the ``h:`` prefix is needed here, just as"
 " in the earlier examples."
-msgstr ""
+msgstr "Šajā XPath izteiksmē ir vairākas jaunas iezīmes. Pirmā ir aizstājējzīmes ``*`` izmantošana. Tā nozīmē *atbilst jebkurai birkai*. Tagad aplūkojiet pārbaudes izteiksmi ``self::h:h1 or self::h:h2``. ``self::h:h1`` ir patiesa, ja pārbaudāmā birka pati ir birka ``<h1>``, tāpēc predikāts atlasa birkas, kas ir vai nu `h1`, vai `h2`. Ievērojiet, ka arī šeit vajadzīgs prefikss ``h:`` — tāpat kā iepriekšējos piemēros."
 
 #: ../../../__w/calibre/calibre/manual/xpath.rst:59
 msgid ""
@@ -98,7 +98,7 @@ msgid ""
 "name of the tag *as written in the document*, which can include a namespace "
 "prefix, such as ``x:h1``, so such tests can miss tags. XPath has several "
 "useful built-in functions. A few more will be introduced in this tutorial."
-msgstr ""
+msgstr "Var rasties vēlme tā vietā izmantot iebūvēto funkciju :term:`name()`, piemēram, ``name()='h1'``. Tomēr :term:`name()` atgriež birkas nosaukumu *tā, kā tas rakstīts dokumentā*, un tajā var būt nosaukumtelpas prefikss, piemēram, ``x:h1``, tāpēc šādas pārbaudes var palaist garām birkas. XPath ir vairākas noderīgas iebūvētās funkcijas. Šajā pamācībā tiks iepazīstinātas vēl dažas."
 
 #: ../../../__w/calibre/calibre/manual/xpath.rst:66
 msgid "Selecting by attributes"
@@ -108,22 +108,22 @@ msgstr "Atlasīšana pēc atribūtiem"
 msgid ""
 "To select tags based on their attributes, the use of predicates is required."
 " To select all tags that have a ``style`` attribute::"
-msgstr ""
+msgstr "Lai atlasītu birkas pēc to atribūtiem, jāizmanto predikāti. Lai atlasītu visas birkas, kurām ir atribūts ``style``::"
 
 #: ../../../__w/calibre/calibre/manual/xpath.rst:73
 msgid "To select all tags that have ``class=\"chapter\"``::"
-msgstr ""
+msgstr "Lai atlasītu visas birkas, kurām ir ``class=\"chapter\"``::"
 
 #: ../../../__w/calibre/calibre/manual/xpath.rst:77
 msgid "To select all ``<h1>`` tags that have ``class=\"bookTitle\"``::"
-msgstr ""
+msgstr "Lai atlasītu visas birkas ``<h1>``, kurām ir ``class=\"bookTitle\"``::"
 
 #: ../../../__w/calibre/calibre/manual/xpath.rst:81
 msgid ""
 "Here, the ``@`` operator refers to the attributes of the tag. You can use "
 "some of the :ref:`XPath built-in functions <xpath-built-in-functions>` to "
 "perform more sophisticated matching on attribute values."
-msgstr ""
+msgstr "Šeit operators ``@`` attiecas uz birkas atribūtiem. Varat izmantot dažas no :ref:`XPath iebūvētajām funkcijām <xpath-built-in-functions>`, lai veiktu sarežģītāku atribūtu vērtību salīdzināšanu."
 
 #: ../../../__w/calibre/calibre/manual/xpath.rst:86
 msgid ""
@@ -135,7 +135,7 @@ msgid ""
 "from the input document, not from the converted book. If in doubt, match on "
 "tag names and text content instead, as these are not changed by the "
 "conversion."
-msgstr ""
+msgstr "Ja XPath izteiksmes izmanto pārveidošanas opcijām, piemēram, nodaļu noteikšanai vai lasīšanas sākuma pozīcijai, tās tiek novērtētas attiecībā pret *ievades* dokumentu, pirms calibre saplacina CSS. CSS saplacināšana pārraksta klašu nosaukumus, tāpēc klašu nosaukumi, ko redzat pārveidotajā izvadē (piemēram, ``calibre1``), izteiksmes izpildes brīdī vēl neeksistē. Kopējiet klašu nosaukumus no ievades dokumenta, nevis no pārveidotās grāmatas. Ja šaubāties, tā vietā salīdziniet birku nosaukumus un teksta saturu, jo pārveidošana tos nemaina."
 
 #: ../../../__w/calibre/calibre/manual/xpath.rst:97
 msgid "Selecting by tag content"
@@ -147,17 +147,17 @@ msgid ""
 "best way to do this is to use the power of *regular expressions* via the "
 "built-in function :term:`re:test()`. For example, to select ``<h2>`` tags "
 "that contain the words chapter or section::"
-msgstr ""
+msgstr "Izmantojot XPath, birkas var atlasīt pat pēc to teksta. Labākais veids, kā to izdarīt, ir izmantot *regulāro izteiksmju* jaudu ar iebūvēto funkciju :term:`re:test()`. Piemēram, lai atlasītu birkas ``<h2>``, kurās ir vārdi chapter vai section::"
 
 #: ../../../__w/calibre/calibre/manual/xpath.rst:105
 msgid ""
 "Here the ``.`` operator refers to the contents of the tag, just as the ``@``"
 " operator referred to its attributes."
-msgstr ""
+msgstr "Šeit operators ``.`` attiecas uz birkas saturu — tāpat kā operators ``@`` attiecās uz tās atribūtiem."
 
 #: ../../../__w/calibre/calibre/manual/xpath.rst:111
 msgid "Sample e-book"
-msgstr ""
+msgstr "Parauga e-grāmata"
 
 #: ../../../__w/calibre/calibre/manual/xpath.rst:119
 msgid "XPath built-in functions"
@@ -171,7 +171,7 @@ msgstr "name()"
 msgid ""
 "The name of the current tag, as written in the document. Note that this can "
 "include a namespace prefix, for example: ``x:h1``."
-msgstr ""
+msgstr "Pašreizējās birkas nosaukums tā, kā tas rakstīts dokumentā. Ievērojiet, ka tajā var būt nosaukumtelpas prefikss, piemēram: ``x:h1``."
 
 #: ../../../__w/calibre/calibre/manual/xpath.rst:126
 msgid "contains()"
@@ -179,7 +179,7 @@ msgstr "contains()"
 
 #: ../../../__w/calibre/calibre/manual/xpath.rst:128
 msgid "``contains(s1, s2)`` returns `true` if s1 contains s2."
-msgstr ""
+msgstr "``contains(s1, s2)`` atgriež `true`, ja s1 satur s2."
 
 #: ../../../__w/calibre/calibre/manual/xpath.rst:129
 msgid "re:test()"
@@ -192,4 +192,4 @@ msgid ""
 "makes matching case insensitive. A good primer on the syntax for regular "
 "expressions can be found at `regexp syntax "
 "<https://docs.python.org/library/re.html>`_"
-msgstr ""
+msgstr "``re:test(src, pattern, flags)`` atgriež `true`, ja virkne `src` atbilst regulārajai izteiksmei `pattern`. Īpaši noderīgs karogs ir ``i`` — tas padara salīdzināšanu reģistrnejutīgu. Labu ievadu regulāro izteiksmju sintaksē var atrast šeit: `regexp syntax <https://docs.python.org/library/re.html>`_"

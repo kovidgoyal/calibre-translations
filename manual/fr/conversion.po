@@ -18,7 +18,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: calibre\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-16 23:02+0000\n"
+"POT-Creation-Date: 2026-12-20 14:18+0000\n"
 "PO-Revision-Date: 2014-06-17 08:34+0000\n"
 "Last-Translator: un_pogaz, 2026\n"
 "Language-Team: French (http://app.transifex.com/calibre/calibre/language/fr/)\n"
@@ -115,7 +115,7 @@ msgid ""
 "calibre will delete any existing sub-folders with the names below, along "
 "with everything in them, and overwrite any existing :file:`README.txt` file,"
 " before conversion. The four sub-folders are:"
-msgstr ""
+msgstr "Vous pouvez voir ce procédé en action en utilisant l'option de débogage |dbgi|. Spécifiez juste le chemin vers un dossier pour le fichier de débogage. Pendant la conversion, calibre placera le fichier XHTML généré aux différentes étapes du pipeline de conversion dans différents sous-dossier. Utilisez un nouveau dossier vide, car Calibre supprimera tous les sous-dossiers existants portant les noms indiqués ci-dessous, ainsi que tout leur contenu, et écrasera tout fichier :file:`README.txt` existant avant la conversion. Les quatre sous-dossiers sont : "
 
 #: ../../../__w/calibre/calibre/manual/conversion.rst:38
 msgid "Debug icon"
@@ -357,7 +357,7 @@ msgid ""
 "how messy the input file is. The one exception is when the input file uses "
 "hard line breaks to implement inter-paragraph spacing. Note that both "
 "options also remove the top and bottom padding and borders of paragraphs."
-msgstr ""
+msgstr "Normalement, les paragraphes d'un fichier XHTML sont rendus avec un saut de ligne et sans retrait de texte. calibre a plusieurs paramètres qui permettent de contrôler cela. :guilabel:`Retirer l'espace entre les paragraphes` s'assure qu'aucun des paragraphes n'ont d'espace entre eux. Il fixe aussi le retrait de texte à 1.5em (cela peut être changé) pour marquer le début de chaque paragraphe, à l'exception des paragraphes centrés ou alignés à droite. Pour une sortie au format TXT brut, les paragraphes sont plutôt indentés à l'aide d'un caractère de tabulation et le paramètre de taille d'indentation n'a aucun effet. :guilabel:`Insère une ligne vide` fait l'opposé, en ajoutant un espace entre chaque paire de paragraphes. La taille de cet espace peut être ajustée à l'aide du paramètre :guilabel:`Taille de la ligne` situé à côté. Chacun de ces paramètres sont complet, retirant les espaces, ou en insérant pour « tous » les paragraphes (techniquement, les balises <p> et <div>). Ceci est fait afin que vous puissiez régler le paramètre et être sûr qu'il fonctionne comme annoncé, quel que soit l'état du fichier original. La seule exception est lorsque le fichier d'origine utilise des sauts de ligne poussifs pour augmenter l'espace entre les paragraphes. Notez que ces deux options suppriment également les marges intérieures supérieures et inférieures ainsi que les bordures des paragraphes."
 
 #: ../../../__w/calibre/calibre/manual/conversion.rst:212
 msgid ""
@@ -503,7 +503,7 @@ msgid ""
 "functions to be applied. Note that each HTML file in the book is checked "
 "separately and heuristic processing is skipped for files with fewer than 50 "
 "words, even in a longer book."
-msgstr ""
+msgstr "Cette option active l'étape :guilabel:`Traitement heuristique` du pipeline de conversion de Calibre. Elle doit être activée pour que diverses sous-fonctions puissent être appliquées. Notez que chaque fichier HTML du livre est vérifié séparément et que le traitement heuristique est ignoré pour les fichiers contenant moins de 50 mots, même dans un livre plus volumineux."
 
 #: ../../../__w/calibre/calibre/manual/conversion.rst:316
 msgid ":guilabel:`Unwrap lines`"
@@ -775,7 +775,7 @@ msgid ""
 "ignoring case, or that have the `class=\"chapter\"` attribute. Note that "
 "only whole words are matched, so for example, a heading of `Notebook "
 "entries` will not be considered a chapter."
-msgstr ""
+msgstr "Cette expression est assez complexe, car elle essaye de gérer un certain nombre de cas généraux simultanément. Ce qui veut dire que Calibre considérera que les chapitres commencent soit à des balises `<h1>` ou `<h2>` qui contiennent les mots `(chapter, book, section, part, prolog, prologue or partepilogue)`, sans tenir compte de la casse, ou qui ont l'attribut `class=\"chapter\"`. Notez que seules les correspondances de mots entiers sont prises en compte, ainsi, par exemple, un titre tel que `Notebook entries` ne sera pas considéré comme un chapitre."
 
 #: ../../../__w/calibre/calibre/manual/conversion.rst:450
 msgid ""
@@ -797,7 +797,7 @@ msgid ""
 "nothing but whitespace between them, so that consecutive headings stay "
 "together. Note that chapter detection can still insert a page break before "
 "such a heading."
-msgstr ""
+msgstr "Ce qui signifie que Calibre insère par défaut des sauts de page avant chaque balise `<h1>` et `<h2>`. Cependant, aucun saut de page n'est inséré avant une balise `<h1>` ou `<h2>` qui suit immédiatement une autre balise `<h1>` ou `<h2>`, lorsqu'il n'y a que des espaces entre elles, afin que les titres consécutifs restent groupés. Notez que la détection des chapitres peut tout de même insérer un saut de page avant un tel titre."
 
 #: ../../../__w/calibre/calibre/manual/conversion.rst:465
 msgid ""
@@ -1219,7 +1219,7 @@ msgid ""
 "document and removes them from the text. If your document starts with a line"
 " such as ``Note: Read this first``, put a blank line before it to keep it in"
 " the text of the book."
-msgstr ""
+msgstr "Calibre supporte également la syntaxe Markdown pour les entrées TXT. Le Markdown permet d'ajouter un formatage basique au document TXT, comme du gras, de l'italique, des en-têtes de section, des tableaux, des listes, une Table des Matières, etc. Marquer le titre des chapitres avec un # (p. ex. : # Mon titre) et paramétrer l'expression XPath de détection  des chapitres à \"//h:h1\" est la manière la plus simple de générer une bonne Table des Matières à partir d'un document TXT. Vous pouvez en apprendre plus sur la syntaxe Markdown ici : `daringfireball <https://daringfireball.net/projects/markdown/syntax>`_. Calibre active systématiquement la meta extension Markdown, qui lit les métadonnées du livre, telles que le titre et les auteurs, à partir des lignes de la forme ``Key: value`` situées au début du document, puis les supprime du texte. Si votre document commence par une ligne telle que « Note : À lire en premier », insérez une ligne vide avant celle-ci pour qu'elle reste dans le texte du livre."
 
 #: ../../../__w/calibre/calibre/manual/conversion.rst:764
 msgid ":guilabel:`Formatting style: Textile`"
@@ -1241,7 +1241,7 @@ msgid ""
 " with no other changes. Note that, as with all formatting styles, HTML "
 "character references such as ``&copy;`` or ``&#65;`` in the text are "
 "decoded. To display such a reference literally, write it as ``&amp;copy;``."
-msgstr ""
+msgstr "N'applique aucun formatage particulier au texte, le document est converti au format HTML sans aucune autre modification. Notez que, comme pour tous les styles de formatage, les références de caractères HTML telles que ``&copy;`` ou ``&#65;`` présentes dans le texte sont décodées. Pour afficher une telle référence telle quelle, écrivez-la sous la forme ``&amp;copy;``."
 
 #: ../../../__w/calibre/calibre/manual/conversion.rst:773
 msgid ""
@@ -1483,7 +1483,7 @@ msgid ""
 "all other identifiers, including the one from ``opf.isbn``, so include the "
 "ISBN in it if you use both. ``opf.rating`` is a number from 0 to 10, where "
 "each star is two points, so ``8`` means four stars."
-msgstr ""
+msgstr "``opf.identifiers`` est un objet JSON qui associe des types d'identifiants à des valeurs, par exemple ``{\"isbn\":\"9780140328721\",\"local\":\"A123\"}``. Il remplace tous les autres identifiants, y compris celui de ``opf.isbn``, veillez donc à y inclure l'ISBN si vous utilisez les deux. ``opf.rating`` est un nombre compris entre 0 et 10, chaque étoile valant deux points, ainsi, ``8`` correspond à quatre étoiles."
 
 #: ../../../__w/calibre/calibre/manual/conversion.rst:913
 msgid ""
@@ -1540,7 +1540,7 @@ msgid ""
 "element are automatically wrapped in a :code:`<div>`. You can even put "
 "different content on even and odd pages, for example the following header "
 "template will show the title on odd pages and the author on even pages::"
-msgstr ""
+msgstr "Calibre remplacera automatiquement :code:`_PAGENUM_` avec le numéro de page actuel. L'élément le plus externe du modèle s'affiche sous la forme d'une boîte flexible, dont les éléments enfants sont disposés en ligne. Les modèles comportant plusieurs éléments de niveau supérieur sont automatiquement encapsulés dans un élément :code:`<div>`. Vous pouvez même afficher du contenu différent sur les pages paires et impaires, par exemple, le modèle d'en-tête suivant affiche le titre sur les pages impaires et l'auteur sur les pages paires ::"
 
 #: ../../../__w/calibre/calibre/manual/conversion.rst:958
 msgid ""
@@ -1577,7 +1577,7 @@ msgid ""
 "page is used. Similarly, there is a variable named "
 ":code:`_TOP_LEVEL_SECTION_` that can be used to get the name of the current "
 "top-level section."
-msgstr ""
+msgstr ":code:`_SECTION_` est remplacé par le nom de la section actuelle, quelle qu'il soit. Ces noms sont pris dans la métadonnée Table des Matières dans le document (le PDF sortant). Si le document n'a pas de table des matières, alors il sera remplacé par du texte vide. Si plusieurs sections commencent sur une même page du fichier PDF, c'est la première des sections les plus profondément imbriquées commençant sur cette page qui sera utilisée. Si aucune section ne commence sur une page, c'est la section de la page précédente qui est utilisée. Pareillement, il y a une variable nommée :code:`_TOP_LEVEL_SECTION_` qui peut être utilisée pour obtenir le nom de la section supérieure actuelle."
 
 #: ../../../__w/calibre/calibre/manual/conversion.rst:986
 msgid ""
@@ -1623,7 +1623,7 @@ msgid ""
 "The cover page, if any, has no header or footer and is not counted when "
 "numbering pages, so the first page after the cover is page one, an odd page,"
 " and ``_TOTAL_PAGES_`` does not include the cover."
-msgstr ""
+msgstr "La page de garde, le cas échéant, ne comporte ni en-tête ni pied de page et n'est pas prise en compte dans la numérotation des pages, ainsi la première page après la page de garde est la page 1, une page impaire, et ``_TOTAL_PAGES_`` n'inclut pas la page de garde."
 
 #: ../../../__w/calibre/calibre/manual/conversion.rst:1012
 msgid ""

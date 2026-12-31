@@ -17,7 +17,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: calibre\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-16 23:02+0000\n"
+"POT-Creation-Date: 2026-12-31 07:12+0000\n"
 "PO-Revision-Date: 2014-07-05 16:49+0000\n"
 "Last-Translator: Sebastian Rasmussen <sebras@gmail.com>, 2018\n"
 "Language-Team: Swedish (http://app.transifex.com/calibre/calibre/language/sv/)\n"
@@ -57,7 +57,7 @@ msgid ""
 "SQLITE is simply used as a way to read and write from metadata.db robustly. "
 "All table reading/sorting/searching/caching logic is re-implemented. This "
 "was necessary for maximum performance and flexibility."
-msgstr "SQLITE används endast för att läsa från och skriva till metadata.db på ett robust sätt. All logik för läsning, sortering, sökning och cachning av tabeller har implementerats på nytt. Detta var nödvändigt för maximal prestanda och flexibilitet."
+msgstr "SQLite används endast för att läsa från och skriva till metadata.db på ett robust sätt. All logik för läsning, sortering, sökning och cachning av tabeller har implementerats på nytt. Detta var nödvändigt för maximal prestanda och flexibilitet."
 
 #: ../../../__w/calibre/calibre/src/calibre/db/listeners.pydocstring of
 #: calibre.db.cache.Cache.EventType.book_created:1
@@ -69,14 +69,14 @@ msgstr "När en ny bokpost skapas i databasen, med bokens ID som enda argument"
 #: ../../../__w/calibre/calibre/src/calibre/db/listeners.pydocstring of
 #: calibre.db.cache.Cache.EventType.book_edited:1
 msgid "When a book format is edited, with arguments: (book_id, fmt)"
-msgstr "När ett bokformat redigeras, med argument: (book_id, fmt)"
+msgstr "När ett bokformat redigeras, med argumenten: (book_id, fmt)"
 
 #: ../../../__w/calibre/calibre/src/calibre/db/listeners.pydocstring of
 #: calibre.db.cache.Cache.EventType.books_removed:1
 msgid ""
 "When books are removed from the database with the list of book ids as the "
 "only argument"
-msgstr "När böcker tas bort från databasen med listan över bok-ID som enda argument"
+msgstr "När böcker tas bort från databasen, med listan över bok-ID:n som enda argument"
 
 #: ../../../__w/calibre/calibre/src/calibre/db/listeners.pydocstring of
 #: calibre.db.cache.Cache.EventType.format_added:1
@@ -170,6 +170,8 @@ msgid ""
 msgstr "Lägg till extra datafiler. ``map_of_relpath_to_stream_or_path`` kopplar varje relativ sökväg i bokmappen till en läsbar ström eller sökvägen till en fil. För varje begärd relativ sökväg innehåller den returnerade mappningen värdet True om filen lades till, annars False."
 
 #: ../../../__w/calibre/calibre/manual/db_api.rst:0
+#: ../../../__w/calibre/calibre/src/calibre/db/cache.pydocstring of
+#: calibre.db.cache.Cache.rename_items:0
 msgid "Parameters"
 msgstr "Parametrar"
 
@@ -239,7 +241,7 @@ msgstr "Observera att endast en svag referens till återanropningsfunktionen spa
 msgid ""
 "Add the specified resource so it can be referenced by notes and return its "
 "content hash"
-msgstr "Lägg till den angivna resursen så att den kan refereras av anteckningar och returnera dess innehållshash"
+msgstr "Lägg till den angivna resursen så att anteckningar kan hänvisa till den och returnera hashvärdet för resursens innehåll"
 
 #: ../../../__w/calibre/calibre/src/calibre/db/cache.pydocstring of
 #: calibre.db.cache.Cache.all_annotation_styles:1
@@ -257,7 +259,7 @@ msgstr "Returnera en tupel med alla noteringstyper i databasen."
 #: ../../../__w/calibre/calibre/src/calibre/db/cache.pydocstring of
 #: calibre.db.cache.Cache.all_annotation_users:1
 msgid "Return a tuple of all (user_type, user name) that have annotations."
-msgstr "Returnera en tupel med alla (user_type, användarnamn) som har noteringar."
+msgstr "Returnera en tupel med alla par av typen (user_type, användarnamn) som har noteringar."
 
 #: ../../../__w/calibre/calibre/src/calibre/db/cache.pydocstring of
 #: calibre.db.cache.Cache.all_annotations:1
@@ -357,7 +359,7 @@ msgid ""
 "specified book_id, format, user_type and user or None if no storage exists. "
 "The storage is a dict of the form: {'timestamp': seconds since epoch, "
 "'data': {key: value}}."
-msgstr "Returnera den bokspecifika lagringen (används för localStorage i visarna) för angivna book_id, format, user_type och user, eller None om ingen lagring finns. Lagringen är en dict av formen: {'timestamp': seconds since epoch, 'data': {key: value}}."
+msgstr "Returnera den bokspecifika lagringen (används för localStorage i visarna) för angivna book_id, format, user_type och user, eller None om ingen lagring finns. Lagringen är en uppslagstabell av typen dict och har följande struktur: {'timestamp': seconds since epoch, 'data': {key: value}}."
 
 #: ../../../__w/calibre/calibre/src/calibre/db/cache.pydocstring of
 #: calibre.db.cache.Cache.books_for_field:1
@@ -479,7 +481,7 @@ msgstr "Returnera data som är lämpliga för användning i :meth:`has_book`. De
 #: ../../../__w/calibre/calibre/src/calibre/db/cache.pydocstring of
 #: calibre.db.cache.Cache.delete_annotations:1
 msgid "Delete annotations with the specified ids."
-msgstr "Ta bort noteringar med de angivna ID:na."
+msgstr "Ta bort noteringarna med de angivna ID:na."
 
 #: ../../../__w/calibre/calibre/src/calibre/db/cache.pydocstring of
 #: calibre.db.cache.Cache.delete_custom_book_data:1
@@ -768,7 +770,7 @@ msgid ""
 " slow if doing lookups for multiple names use either get_item_ids() or "
 "get_item_name_map(). Similarly, case sensitive lookups are faster than case "
 "insensitive ones."
-msgstr "Returnera objektets ID för item_name eller None om det inte hittas. Funktionen är mycket långsam vid uppslagning av flera namn; använd i stället get_item_ids() eller get_item_name_map(). Skiftlägeskänsliga uppslagningar är också snabbare än skiftlägesokänsliga."
+msgstr "Returnera objektets ID för item_name eller None om objektet inte hittas. Funktionen är mycket långsam om du slår upp flera namn. Använd då get_item_ids() eller get_item_name_map() i stället. Uppslagningar som skiljer mellan stora och små bokstäver går snabbare än de som inte gör det."
 
 #: ../../../__w/calibre/calibre/src/calibre/db/cache.pydocstring of
 #: calibre.db.cache.Cache.get_item_ids:1
@@ -911,7 +913,7 @@ msgstr "Initiera cachen med data från det bakomliggande lagringssystemet."
 msgid ""
 "Return the set of (field, item_id) pairs for all notes that use the resource"
 " with the specified hash"
-msgstr "Returnera mängden par av (field, item_id) för alla anteckningar som använder resursen med den angivna hashen"
+msgstr "Returnera mängden av alla par (field, item_id) för de anteckningar som använder resursen med det angivna hashvärdet"
 
 #: ../../../__w/calibre/calibre/src/calibre/db/cache.pydocstring of
 #: calibre.db.cache.Cache.items_with_notes_in_book:1
@@ -1022,7 +1024,7 @@ msgstr "Returnera mängden resurshashar för alla resurser som används av antec
 msgid ""
 "Return the subset of books (or all books if empty) that are marked as "
 "needing a scan to update page count"
-msgstr "Returnera de böcker i den angivna mängden som har markerats för skanning för att uppdatera sidantalet. Om mängden är tom returneras alla böcker som har markerats för sådan skanning."
+msgstr "Returnera de böcker i den angivna mängden som behöver skannas för att uppdatera sidantalet. Om mängden är tom returneras alla böcker som markerats för sådan skanning."
 
 #: ../../../__w/calibre/calibre/src/calibre/db/cache.pydocstring of
 #: calibre.db.cache.Cache.pref:1
@@ -1038,7 +1040,7 @@ msgid ""
 " is specified, then only that book is scanned and it is always scanned. When"
 " `force` is True, the existing pages value, if any, is discarded so that the"
 " book is forcibly rescanned even if the existing value was up-to-date."
-msgstr "Starta en skanning som uppdaterar sidantalet för alla böcker som behöver skannas. Om book_id anges skannas endast den boken, och den skannas alltid. När `force` är True tas det befintliga värdet för sidantal bort, om det finns, så att boken tvingas skannas om även om värdet var aktuellt."
+msgstr "Starta en skanning som uppdaterar sidantalet för alla böcker som behöver skannas. Om du anger book_id skannas bara den boken, och den skannas alltid. När `force` är True tas det tidigare sidantalet bort, om det finns, så att boken skannas på nytt även om sidantalet var aktuellt."
 
 #: ../../../__w/calibre/calibre/src/calibre/db/cache.pydocstring of
 #: calibre.db.cache.Cache.read_backup:1
@@ -1138,6 +1140,11 @@ msgid ""
 msgstr "En valfri mängd med bok-ID:n för vilka namnbytet ska utföras. Som standard omfattas alla böcker."
 
 #: ../../../__w/calibre/calibre/src/calibre/db/cache.pydocstring of
+#: calibre.db.cache.Cache.rename_items:7
+msgid "Items whose new name is blank are left unchanged."
+msgstr "Objekt lämnas oförändrade om det nya namnet är tomt."
+
+#: ../../../__w/calibre/calibre/src/calibre/db/cache.pydocstring of
 #: calibre.db.cache.Cache.restore_book:1
 msgid ""
 "Restore the book entry in the database for a book that already exists on the"
@@ -1185,7 +1192,7 @@ msgstr "Den här egenskapen returnerar ett nytt låsobjekt vid varje åtkomst. A
 msgid ""
 "Save a copy of the specified format as ORIGINAL_FORMAT, overwriting any "
 "existing ORIGINAL_FORMAT."
-msgstr "Spara en kopia av det angivna formatet som ORIGINAL_FORMAT och skriv över eventuellt befintligt ORIGINAL_FORMAT."
+msgstr "Spara en kopia av det angivna formatet som ORIGINAL_FORMAT. Om ORIGINAL_FORMAT redan finns skrivs det över."
 
 #: ../../../__w/calibre/calibre/src/calibre/db/cache.pydocstring of
 #: calibre.db.cache.Cache.search:1
@@ -1235,7 +1242,7 @@ msgid ""
 "Use this to stop untrusted users from storing search expressions, such as "
 "saved searches, containing templates, since stored expressions are later "
 "evaluated with templates allowed, for example, in Virtual libraries."
-msgstr "Returnera True om den angivna sökfrågan, eller någon sparad sökning som den använder, innehåller en mallsökning. Sökfrågan kontrolleras utan att utvärderas. Använd detta för att hindra användare som inte är betrodda från att lagra sökuttryck, till exempel sparade sökningar, som innehåller mallar, eftersom lagrade uttryck senare utvärderas med mallar tillåtna, till exempel i virtuella bibliotek."
+msgstr "Returnera True om den angivna sökfrågan eller någon sparad sökning som den använder innehåller en mallsökning. Sökfrågan kontrolleras utan att utvärderas. Använd detta för att hindra användare som inte är betrodda från att lagra sökuttryck som innehåller mallar, till exempel i sparade sökningar. När lagrade uttryck senare utvärderas, till exempel i virtuella bibliotek, är mallar nämligen tillåtna."
 
 #: ../../../__w/calibre/calibre/src/calibre/db/cache.pydocstring of
 #: calibre.db.cache.Cache.search_uses_templates:7
@@ -1285,7 +1292,7 @@ msgstr "Om värdet är True ändras skiftläget i fält med en många-till-en- e
 #: ../../../__w/calibre/calibre/src/calibre/db/cache.pydocstring of
 #: calibre.db.cache.Cache.set_field:8
 msgid "Used internally, you should never change it."
-msgstr "Används internt, du bör aldrig ändra det."
+msgstr "Används internt och bör aldrig ändras."
 
 #: ../../../__w/calibre/calibre/src/calibre/db/cache.pydocstring of
 #: calibre.db.cache.Cache.set_link_map:1
@@ -1353,7 +1360,7 @@ msgstr "Ange information om sidantal för den angivna boken. Gör ingenting om b
 #: calibre.db.cache.Cache.set_pref:1
 msgid ""
 "Set the specified preference to the specified value. See also :meth:`pref`."
-msgstr "Ange det angivna värdet för den angivna inställningen. Se även :meth:`pref`."
+msgstr "Tilldela den angivna inställningen det önskade värdet. Se även :meth:`pref`."
 
 #: ../../../__w/calibre/calibre/src/calibre/db/cache.pydocstring of
 #: calibre.db.cache.Cache.split_if_is_multiple_composite:1

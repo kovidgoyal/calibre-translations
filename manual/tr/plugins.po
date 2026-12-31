@@ -12,7 +12,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: calibre\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-16 23:02+0000\n"
+"POT-Creation-Date: 2026-12-31 07:12+0000\n"
 "PO-Revision-Date: 2014-06-17 08:35+0000\n"
 "Last-Translator: Bora Atıcı, 2023\n"
 "Language-Team: Turkish (http://app.transifex.com/calibre/calibre/language/tr/)\n"
@@ -799,13 +799,15 @@ msgid ""
 msgstr "True olarak ayarlanırsa, ve bu kaynak bir sorgu için bazılarında ISBN'ler olan bazılarında olmayan birden çok sonuç döndürüyorsa, ISBN olmayan sonuçlar göz ardı edilir"
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/metadata/sources/base.pydocstring
-#: of calibre.ebooks.metadata.sources.base.Source.uses_camoufox_worker:1
+#: of calibre.ebooks.metadata.sources.base.Source.uses_camoucat_worker:1
 msgid ""
-"If set to True this source uses the Camoufox browser shared by all metadata "
+"If set to True this source uses the Camoucat browser shared by all metadata "
 "downloads, see :mod:`calibre.web.automate.metadata`, which is then started "
 "before metadata is downloaded, so that it is ready in time. Such sources are"
 " also waited for longer after the first result from any source arrives, "
-"since downloading with a browser is slow."
+"since downloading with a browser is slow. The browser was formerly known as "
+"Camoufox and uses_camoufox_worker, the old name of this attribute, is still "
+"honoured."
 msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/metadata/sources/base.pydocstring
@@ -955,60 +957,61 @@ msgstr "Bu metadata kaynağı kapak da sağlıyorsa, kapağın URL'si kapak geti
 msgid ""
 "Every Metadata object put into result_queue by this method must have a "
 "`source_relevance` attribute that is an integer indicating the order in "
-"which the results were returned by the metadata source for this query. This "
-"integer will be used by :meth:`compare_identify_results`. If the order is "
-"unimportant, set it to zero for every result."
-msgstr "Bu metod tarafından result_queue'ya konan her Metadata nesnesinin bu sorgu için metadata kaynağınca döndürülen sonuçların sırasını belirten bir tamsayı olan `source_relevance` özniteliği olmalıdır. Bu tam sayı :meth:`compare_identify_results` tarafından kullanılacaktır. Sıra önemli değilse, tüm sonuçlar için sıfır olarak ayarlayın."
+"which the results were returned by the metadata source for this query. The "
+"default sort key uses this integer as the final tie-breaker. See "
+":meth:`identify_results_keygen`. If the order is unimportant, set it to zero"
+" for every result."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/metadata/sources/base.pydocstring
-#: of calibre.ebooks.metadata.sources.base.Source.identify:19
+#: of calibre.ebooks.metadata.sources.base.Source.identify:20
 msgid ""
 "Make sure that any cover/ISBN mapping information is cached before the "
 "Metadata object is put into result_queue."
 msgstr "Metadata nesnesi result_queue'ye yerleştirilmeden önce tüm kapak/ISBN eşleme bilgilerinin önbelleğe alındığından emin olun."
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/metadata/sources/base.pydocstring
-#: of calibre.ebooks.metadata.sources.base.Source.identify:22
+#: of calibre.ebooks.metadata.sources.base.Source.identify:23
 msgid "A log object, use it to output debugging information/errors"
 msgstr "Bir sistem günlüğü nesnesi, hata ayıklama bilgisi/hatası çıktılamak için kullanın"
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/metadata/sources/base.pydocstring
-#: of calibre.ebooks.metadata.sources.base.Source.identify:23
+#: of calibre.ebooks.metadata.sources.base.Source.identify:24
 msgid ""
 "A result Queue, results should be put into it. Each result is a Metadata "
 "object"
 msgstr "Bir sonuç Kuyruğu, sonuçlar buna koyulmalı. Her sonuç bir Metadata nesnesidir"
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/metadata/sources/base.pydocstring
-#: of calibre.ebooks.metadata.sources.base.Source.identify:25
+#: of calibre.ebooks.metadata.sources.base.Source.identify:26
 msgid ""
 "If abort.is_set() returns True, abort further processing and return as soon "
 "as possible"
 msgstr "Eğer abort.is_set() True döndürürse, işlemeyi durdur ve en kısa sürede dön"
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/metadata/sources/base.pydocstring
-#: of calibre.ebooks.metadata.sources.base.Source.identify:27
+#: of calibre.ebooks.metadata.sources.base.Source.identify:28
 msgid "The title of the book, can be None"
 msgstr "Kitabın başlığı, None olabilir"
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/metadata/sources/base.pydocstring
-#: of calibre.ebooks.metadata.sources.base.Source.identify:28
+#: of calibre.ebooks.metadata.sources.base.Source.identify:29
 msgid "A list of authors of the book, can be None"
 msgstr "Kitap için yazarlar listesi, None olabilir"
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/metadata/sources/base.pydocstring
-#: of calibre.ebooks.metadata.sources.base.Source.identify:29
+#: of calibre.ebooks.metadata.sources.base.Source.identify:30
 msgid "A dictionary of other identifiers, most commonly {'isbn':'1234...'}"
 msgstr "Diğer tanımlayıcıları içeren bir sözlük, en yaygın şekliyle {'isbn':'1234...'}"
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/metadata/sources/base.pydocstring
-#: of calibre.ebooks.metadata.sources.base.Source.identify:31
+#: of calibre.ebooks.metadata.sources.base.Source.identify:32
 msgid ""
 "Timeout in seconds, no network request should hang for longer than timeout."
 msgstr "Saniye cinsinden zaman aşımı, hiçbir ağ isteği zaman aşımından uzun sürmemeli."
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/metadata/sources/base.pydocstring
-#: of calibre.ebooks.metadata.sources.base.Source.identify:33
+#: of calibre.ebooks.metadata.sources.base.Source.identify:34
 msgid ""
 "None if no errors occurred, otherwise a unicode representation of the error "
 "suitable for showing to the user"
@@ -1100,13 +1103,9 @@ msgstr ""
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/metadata/sources/base.pydocstring
 #: of calibre.ebooks.metadata.sources.base.InternalMetadataCompareKeyGen:22
 msgid ""
-"Use the relevance of the result as reported by the metadata source's search"
-msgstr "Sonucun uygunluğunu metadata kaynağının aramasından gelen rapor olarak kullan"
-
-#: ../../../__w/calibre/calibre/src/calibre/ebooks/metadata/sources/base.pydocstring
-#: of calibre.ebooks.metadata.sources.base.InternalMetadataCompareKeyGen:23
-msgid "engine"
-msgstr "motor"
+"Use the relevance of the result as reported by the metadata source's search "
+"engine"
+msgstr ""
 
 #: ../../../__w/calibre/calibre/manual/plugins.rst:78
 msgid "Conversion plugins"
@@ -1791,8 +1790,8 @@ msgstr "Süreç bilgisini raporlaması için bir fonksiyon ayarla."
 #: calibre.devices.interface.DevicePlugin.get_device_information:1
 #: ../../../__w/calibre/calibre/src/calibre/devices/usbms/driver.pydocstring
 #: of calibre.devices.usbms.driver.USBMS.get_device_information:1
-msgid "Ask device for device information. See L{DeviceInfoQuery}."
-msgstr "Aygıtı aygıt bilgisi için sorgula. Bknz L{DeviceInfoQuery}."
+msgid "Return information about the device."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/devices/interface.pydocstring of
 #: calibre.devices.interface.DevicePlugin.get_device_information:3

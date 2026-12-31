@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: calibre\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-16 23:02+0000\n"
+"POT-Creation-Date: 2026-12-31 07:12+0000\n"
 "PO-Revision-Date: 2014-06-17 08:34+0000\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>, 2014,2017-2018,2020-2026\n"
 "Language-Team: Ukrainian (http://app.transifex.com/calibre/calibre/language/uk/)\n"
@@ -330,7 +330,7 @@ msgid ""
 " comments, language, publisher, series, series_index, tags, title, "
 "title_sort. This feature helps people who want to use different metadata in "
 "books on devices to solve sorting or display issues."
-msgstr ""
+msgstr "Набори метаданих використовуються для внесення змін до метаданих, що записуються до книг під час дій із надсилання на пристрій і збереження на диск. Набір метаданих надає вам змогу вказати шаблон для надання даних, які слід записати до метаданих книги. Ви можете скористатися наборами метаданих для внесення змін до таких полів: authors, author_sort, comments, language, publisher, series, series_index, tags, title, title_sort. Набори метаданих допомагають у використанні спеціалізованих метаданих для книг на пристрої з метою усування проблем із упорядковуванням книг або їхнім показом."
 
 #: ../../../__w/calibre/calibre/manual/template_lang.rst:125
 msgid ""
@@ -348,7 +348,7 @@ msgid ""
 "Plugboards are quite flexible and can be written in Single Function Mode, "
 "Template Program Mode or General Program Mode. Python Template Mode cannot "
 "be used in plugboards."
-msgstr ""
+msgstr "Набори метаданих є доволі гнучкими — їх можна писати у режимі однієї функції, режимі програмування шаблонів, загальному режимі програмування. У наборах метаданих не можна використовувати режим шаблонів Python."
 
 #: ../../../__w/calibre/calibre/manual/template_lang.rst:129
 msgid ""
@@ -746,7 +746,7 @@ msgid ""
 "``expression_list`` is evaluated. You can use ``break`` to jump out of the "
 "loop, and ``continue`` to jump to the beginning of the loop for the next "
 "iteration."
-msgstr ""
+msgstr "Вираз ``for`` виконує ітерацію за списком значень, обробляючи їх по одному за раз. Вираз ``list_expression`` має оброблятися до ``назви для пошуку`` поля метаданих, наприклад ``tags`` або ``#genre``, або списку значень. Функція :ref:`ff_range` створює список чисел. Якщо результат є коректною ``назвою для пошуку``, отримується значення поля. Використовується роздільник, вказаний для відповідного типу поля. Для ``identifiers`` значеннями є типи ідентифікаторів, зокрема ``isbn``, без самих ідентифікаторів. Use ``$identifiers`` as the ``list_expression`` to get ``type:value`` pairs. Якщо результат не є коректною назвою для пошуку, припускається, що це список значень. Припускається, що значення у списку розділено комами, якщо не вказано необов'язкове ключове слово ``separator``. Якщо ключове слово вказано, значення у списку має бути відокремлено результатом обчислення ``separator_expr``. ``separator_expr`` є єдиним виразом, тому вирази з використанням операторів має бути взято у дужки, ось так: ``separator (':' & ':')``. Роздільник не можна використовувати, якщо список створено за допомогою ``range()``. Кожне зі значень у списку надається вказаній змінній, а потім обчислюється ``expression_list``. Ви можете скористатися ``break`` для виходу з циклу і ``continue`` для переходу на початок циклу для наступної ітерації."
 
 #: ../../../__w/calibre/calibre/manual/template_lang.rst:371
 msgid ""
@@ -809,7 +809,7 @@ msgid ""
 "default values, for example the title is ``Unknown``. If the id might refer "
 "to a deleted book, check that it exists first, for example with "
 "``book_count('id:' & id, 0)``."
-msgstr ""
+msgstr "Вираз ``with`` не перевіряє існування книги з ідентифікатором. Якщо її не існує, ``expression_list`` все одно буде обчислено, а поля матимуть типові значення, наприклад, заголовок ``Unknown``. Якщо ідентифікатор може посилатися на вилучену книгу, спершу перевірте, чи вона існує, наприклад, за допомогою ``book_count('id:' & id, 0)``."
 
 #: ../../../__w/calibre/calibre/manual/template_lang.rst:401
 msgid ""
@@ -850,7 +850,7 @@ msgid ""
 "as ``a = 25``. If an argument is not supplied for a parameter then the "
 "parameter is set to its default value, or to the empty string if it has no "
 "default value."
-msgstr ""
+msgstr "Аргументи є позиційними. Під час виклику функції надані аргументи заміщують собою зліва праворуч визначені параметри, значення аргументу стає значенням параметра. Надання більшої за кількість визначених параметрів кількості аргументів вважається помилкою. Параметри можуть мати типові значення, наприклад, ``a = 25``. Якщо для параметра не надано аргумент, тоді для параметра встановлюється типове значення або порожній рядок, якщо він не має типового значення."
 
 #: ../../../__w/calibre/calibre/manual/template_lang.rst:423
 msgid "The ``return`` statement can be used in a local function."
@@ -1333,26 +1333,33 @@ msgstr "Ось приклад тієї самої адреси, яку побу�
 
 #: ../../../__w/calibre/calibre/manual/template_lang.rst:675
 msgid ""
+"As templates can run arbitrary code, if the search expression uses a "
+"template, either directly or via a saved search, calibre will ask for "
+"confirmation before running the search."
+msgstr "Оскільки шаблони можуть виконувати довільний код, то у випадках, коли пошуковий вираз використовує шаблон — безпосередньо або через збережений пошуковий запит, — програма calibre попросить підтвердження перед виконанням пошуку."
+
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:678
+msgid ""
 "Open a book details window on a book in some library. The syntax for this "
 "URL is::"
 msgstr "Відкрити панель подробиць щодо книги у певній бібліотеці. Синтаксис цієї адреси::"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:679
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:682
 msgid "An example template is::"
 msgstr "Приклад шаблону::"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:683
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:700
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:686
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:703
 msgid "which produces the URL::"
 msgstr "який створює адресу::"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:687
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:690
 msgid ""
 "Open the notes associated with an author/series/etc. The syntax of the URL "
 "is::"
 msgstr "Відкрити нотатки, які пов'язано із автором, циклом тощо. Синтаксис адреси::"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:692
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:695
 msgid ""
 "``Field_Name`` is the lookup name of the field. If the field is a custom "
 "column then replace the ``#`` character with an underscore (``_``). "
@@ -1363,11 +1370,11 @@ msgid ""
 " field ``#authtest``::"
 msgstr "``Field_Name`` — це пошукова назва поля. Якщо поле є нетиповим стовпчиком, замініть символ ``#`` на підкреслення (``_``). ``Item_Id`` – це внутрішній числовий ідентифікатор значення у полі. Немає шаблонної функції, яка повертає ``Item_Id``, тому шаблони зазвичай використовують другу форму, ``Hex_Encoded_Item_Name``. Ось зразок шаблону, який відкриває нотатку для особи ``Boy-Żeleński, Tadeusz`` у полі ``#authtest``::"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:706
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:709
 msgid "Stored templates"
 msgstr "Збережені шаблони"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:708
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:711
 msgid ""
 "Both :ref:`General Program Mode <general_mode>` and :ref:`Python Template "
 "Mode <python_mode>` support saving templates and calling those templates "
@@ -1379,24 +1386,24 @@ msgid ""
 "template is named ``foo``:"
 msgstr "У :ref:`загальному режимі програмування <general_mode>` і :ref:`режимі шаблонів Python<python_mode> передбачено можливість збереження шаблонів загального режиму програмування та виклику цих шаблонів з інших шаблонів, подібно до виклику збережених функцій. Зберегти шаблони можна за допомогою пункту :guilabel:`Налаштування->Додатково->Шаблонні функції`. у відповідному діалоговому вікні буде наведено довідкову інформації. Викликати шаблон можна у той самий спосіб, що і функцію, передавши йому, якщо потрібно, позиційні аргументи. Аргументом може бути будь-який вираз. Приклади виклику шаблону, де ми припускаємо, що збережений шаблон має назву ``foo``:"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:710
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:713
 msgid "``foo()`` -- call the template passing no arguments."
 msgstr "``foo()`` — виклик шаблону без передавання аргументів."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:711
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:714
 msgid ""
 "``foo(a, b)`` call the template passing the values of the two variables "
 "``a`` and ``b``."
 msgstr "``foo(a, b)`` — виклик шаблону з передаванням значень двох змінних — ``a`` і ``b``."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:712
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:715
 msgid ""
 "``foo(if field('series') then field('series_index') else 0 fi)`` -- if the "
 "book has a ``series`` then pass the ``series_index``, otherwise pass the "
 "value ``0``."
 msgstr "``foo(if field('series') then field('series_index') else 0 fi)`` — якщо книга належить до циклу, передати номер книги у циклі, інакше — передати значення ``0``."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:714
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:717
 msgid ""
 "In GPM you retrieve the arguments passed in the call to the stored template "
 "using the ``arguments`` function. It both declares and initializes local "
@@ -1409,31 +1416,31 @@ msgid ""
 "``alternate``::"
 msgstr "Отримання аргументів відбувається за допомогою виклику збереженого шаблона за допомогою функції ``arguments``. Ця функція одразу оголошує і ініціалізує локальні змінні, які виконують роль параметрів. Ці змінні є позиційними — їм надається значення, яке стоїть у виклику на відповідній позиції. Якщо відповідне значення змінної не було надано у виклику, ``arguments`` надає параметру типового значення. Якщо типове значення не вказано, змінній буде надано значення порожнього рядка. Наприклад, наведена нижче функція ``arguments`` оголошує 2 змінні — ``key``, ``alternate``::"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:718
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:721
 msgid "Examples, again assuming the stored template is named ``foo``:"
 msgstr "У наведених нижче прикладах знову припускаємо, що збережений шаблон має назву ``foo``:"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:720
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:723
 msgid ""
 "``foo('#myseries')`` -- argument ``key`` is assigned the value "
 "``'myseries'`` and the argument ``alternate`` is assigned the default value "
 "``'series'``."
 msgstr "``foo('#myseries')`` — аргумент ``key`` матиме значення ``'myseries'``, а аргумент ``alternate`` матиме типове значення ``'series'``."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:721
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:724
 msgid ""
 "``foo('series', '#genre')`` the variable ``key`` is assigned the value "
 "``'series'`` and the variable ``alternate`` is assigned the value "
 "``'#genre'``."
 msgstr "``foo('series', '#genre')`` — змінній ``key`` буде надано значення ``'series'``, а змінній ``alternate`` — значення ``'#genre'``."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:722
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:725
 msgid ""
 "``foo()`` -- the variable ``key`` is assigned the empty string and the "
 "variable ``alternate`` is assigned the value ``'series'``."
 msgstr "``foo()`` -— змінній ``key`` буде надано значення порожнього рядка, а змінній ``alternate`` — значення ``'series'``."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:724
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:727
 msgid ""
 "In PTM the arguments are passed in the ``arguments`` parameter, which is a "
 "list of strings. There isn't any way to specify default values. You must "
@@ -1441,7 +1448,7 @@ msgid ""
 "arguments is what you expect."
 msgstr "У PTM аргументи буде передано у формі параметра ``arguments``, який є списком рядків. Не існує способу вказати типові значення. Вам слід перевірити довжину списку ``arguments``, щоб переконатися, що кількість аргументів є тією, на яку ви сподіваєтеся."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:726
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:729
 msgid ""
 "An easy way to test stored templates is using the ``Template tester`` "
 "dialog. For ease of access give it a keyboard shortcut in "
@@ -1450,11 +1457,11 @@ msgid ""
 "rapidly between the tester and editing the stored template's source code."
 msgstr "Простим способом тестування збережених шаблонів є використання вікна ``Засіб тестування шаблонів``. Для полегшення доступу надайте цьому вікну клавіатурного скорочення за допомогою пункту :guilabel:`Налаштування->Додатково->Клавіатурні скорочення->Засіб тестування шаблонів`. Надання клавіатурного скорочення вікну ``Збережені шаблони`` допоможе вам швидше перемикатися між тестуванням та редагування початкового коду збереженого шаблону."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:729
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:732
 msgid "Providing additional information to templates"
 msgstr "Надання додаткової інформації шаблонам"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:731
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:734
 msgid ""
 "A developer can choose to pass additional information to the template "
 "processor, such as application-specific book metadata or information about "
@@ -1462,11 +1469,11 @@ msgid ""
 "information and use it during the evaluation."
 msgstr "Розробник може передати додаткові відомості обробнику шаблонів, зокрема, специфічні для книги метадані або відомості про те, що слід виконати обробнику. Шаблон може отримувати доступ до цих відомостей і використовувати їх під час обробки."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:733
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:736
 msgid "**Developer: how to pass additional information**"
 msgstr "**Розробник: як передати додаткові відомості**"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:735
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:738
 msgid ""
 "The additional information is a Python dictionary containing pairs "
 "``variable_name: variable_value`` where the values must be strings. The "
@@ -1477,24 +1484,24 @@ msgid ""
 "underscore."
 msgstr "Додатковими відомостями є словник Python, який містить пари ``назва_змінної: значення_змінної``, де значеннями мають бути рядки. Шаблон може отримувати доступ до словника, створюючи локальні змінні із назвами ``назва_змінної``, які міститимуть значення ``значення_змінної``. Користувач не може змінювати назву, тому краще користуватися назвами, які не збігатимуться із локальними змінними інших шаблонів. Можна, наприклад, додати до усіх назв початковий символ підкреслювання."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:737
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:740
 msgid ""
 "This dictionary is passed to the template processor (the ``formatter``) "
 "using the named parameter ``global_vars=your_dict``. The full method "
 "signature is::"
 msgstr "Цей словник буде передано обробнику шаблонів (``форматувальнику``) за допомогою іменованого параметра ``global_vars=ваш_словник``. Ось повний запис методу::"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:745
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:748
 msgid "**Template writer: how to access the additional information**"
 msgstr "**Розробник шаблонів: як отримати доступ до додаткових відомостей**"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:747
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:750
 msgid ""
 "You access the additional information (the ``globals`` dictionary) in a "
 "template using the template function::"
 msgstr "Отримати доступ до додаткових відомостей (словника ``globals``) у шаблоні можна за допомогою шаблонної функції::"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:751
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:754
 msgid ""
 "where ``id`` is any legal variable name. This function checks whether the "
 "additional information provided by the developer contains the name. If it "
@@ -1506,13 +1513,13 @@ msgid ""
 "the local variable."
 msgstr "де записом ``ідентифікатор`` є будь-яка коректна назва змінної. Ця функція перевіряє, чи у додаткових відомостях, наданих розробником, міститься відповідна назва. Якщо це так, функція призначає надане значення змінної локальній змінній із вказаною назвою. Якщо назву змінної не буде виявлено у додаткових відомостях і якщо вказано ``вираз``, буде виконано обчислення ``виразу`` із призначенням результату локальній змінній. Якщо не буде знайдено ні значення, ні виразу, локальній змінній буде призначено порожній рядок (``''``)."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:753
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:756
 msgid ""
 "A template can set a value in the ``globals`` dictionary using the template "
 "function::"
 msgstr "Шаблон може встановлювати значення у словнику ``globals`` за допомогою шаблонної функції::"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:757
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:760
 msgid ""
 "This function sets the ``globals`` dictionary key:value pair ``id:value`` "
 "where ``value`` is the value of the template local variable ``id``. If that "
@@ -1520,11 +1527,11 @@ msgid ""
 "evaluating ``expression``."
 msgstr "Ця функція встановлює значення пари словника ``globals`` ключ:значення ``ідентифікатор:значення``, де ``значенням`` є значення локальної змінної шаблона ``ідентифікатор``. Якщо такої локальної змінної не існує, ``значення`` буде встановлено для результату обчислення ``виразу``."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:760
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:763
 msgid "Notes on the difference between modes"
 msgstr "Зауваження щодо відмінностей між режимами"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:762
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:765
 msgid ""
 "The three program modes, :ref:`Single Function Mode <single_mode>` (SFM), "
 ":ref:`Template Program Mode <template_mode>` (`TPM`), and :ref:`General "
@@ -1532,51 +1539,51 @@ msgid ""
 "be 'simple' so it hides a lot of programming language bits."
 msgstr "У роботі трьох режимів програмування, :ref:`режиму єдиної функції <single_mode>`, :ref:`режиму програмування шаблонів <template_mode>` та :ref:`загального режиму програмування <general_mode>` є відмінності. Режим єдиної функції є «простим», тому у ньому багато можливостей програмування «приховано»."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:764
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:767
 msgid "Differences:"
 msgstr "Відмінності:"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:766
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:769
 msgid ""
 "In SFM the value of the column is always passed as an 'invisible' first "
 "argument to a function included in the template."
 msgstr "У режимі єдиної функції значення стовпчика завжди передається як «невидимий» перший аргумент функції, включено до шаблона."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:767
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:770
 msgid ""
 "SFM doesn't support the difference between variables and strings; all values"
 " are strings."
 msgstr "У режимі єдиної функції не передбачено підтримки розрізнення між змінними і рядками; усі значення є рядками."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:768
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:771
 msgid ""
 "The following SFM template returns either the series name or the string \"no"
 " series\"::"
 msgstr "У наведеному нижче шаблоні режиму єдиної функції шаблон повертає або назву циклу, або рядок «no series»::"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:772
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:775
 msgid "The equivalent template in `TPM` is ::"
 msgstr "Еквівалентний шаблон у режимі програмування шаблонів::"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:776
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:779
 msgid "The equivalent template in `GPM` is::"
 msgstr "Еквівалентний шаблон у `режимі загального програмування`::"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:780
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:783
 msgid ""
 "The first argument to ``ifempty`` is the value of the field ``series``. The "
 "second argument is the string ``no series``. In SFM the first argument, the "
 "value of the field, is automatically passed (the invisible argument)."
 msgstr "Першим аргументом ``ifempty`` є значення поля ``series``, а другим аргументом — рядок ``no series``. У режимі єдиної функції перший аргумент, значення поля, передається автоматично (невидимий аргумент)."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:781
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:784
 msgid ""
 "Several template functions, for example ``booksize()`` and "
 "``current_library_name()``, take no arguments. Because of the 'invisible "
 "argument' you cannot use these functions in SFM."
 msgstr "Декілька шаблонних функцій, зокрема ``booksize()`` і ``current_library_name()``, не приймають аргументів. Через наявність невидимого аргументу ви не зможете скористатися цими функціями у режимі єдиної функції."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:782
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:785
 msgid ""
 "Nested functions, where a function calls another function to compute an "
 "argument, cannot be used in SFM. For example this template, intended to "
@@ -1584,17 +1591,17 @@ msgid ""
 "SFM::"
 msgstr "У режимі єдиної функції не можна скористатися вкладеними функціями, коли одна з функцій викликає іншу функцію для обчислення свого аргументу. Наприклад, цей шаблон, який призначено для отримання перших 5 літер значення назви циклу у верхньому регістрі, не працюватиме у режимі єдиної функції::"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:786
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:789
 msgid ""
 "`TPM` and `GPM` support nested functions. The above template in `TPM` would "
 "be::"
 msgstr "У шаблонному режимі програмування та загальному режимі програмування передбачено підтримку вкладених функцій. Наведений вище шаблон у шаблонному режимі програмування можна записати так::"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:790
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:793
 msgid "In `GPM` it would be::"
 msgstr "У `загальному режимі програмування` це було б::"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:794
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:797
 msgid ""
 "As noted in the above :ref:`Template Program Mode <template_mode>` section, "
 "using ``{`` and ``}`` characters in `TPM` string literals can lead to errors"
@@ -1605,11 +1612,11 @@ msgid ""
 "`General Program Mode`."
 msgstr "Як було зауважено вище у розділі :ref:`Режим програмування шаблонів <template_mode>`, використання символів ``{`` і ``}`` у рядкових літералах режиму програмування шаблонів може призвести до помилок або неочікуваних результатів, оскільки ці символи заважають нормальній роботі обробника шаблонів. Він намагається обробити їх як межі шаблона, а не символи. У деяких, але не в усіх випадках, ви можете замінити ``{`` на ``[[`` і ``}`` на `]]`. Загалом кажучи, якщо у вашій програмі є символи ``{`` і ``}``, вам слід користуватися `загальним режимом програмування`."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:798
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:801
 msgid "User-defined Python template functions"
 msgstr "Визначені користувачем шаблонні функції Python"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:800
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:803
 msgid ""
 "You can add your own Python functions to the template processor. Such "
 "functions can be used in any of the three template programming modes. The "
@@ -1621,76 +1628,76 @@ msgid ""
 "template does."
 msgstr "Ви можете додавати власні функції мовою Python до обробника шаблонів. Такими функціями можна скористатися в усіх трьох режимах програмування шаблонів. Додати функції можна за допомогою сторінки :guilabel:`Налаштування -> Додатково -> Шаблонні функції`. У діалоговому вікні, яке буде відкрито програмою, можна знайти відповідні настанови. Зауважте, що для досягнення тієї самої мети ви можете скористатися `Шаблонами Python`. Оскільки виклик визначених користувачем функцій є швидшим за виклик шаблона Python, визначені користувачем функції можуть бути ефективнішими, залежно від складності функції чи шаблона."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:803
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:806
 msgid "Special notes for using templates in different contexts"
 msgstr "Особливі нотатки щодо використання шаблонів у різних контекстах"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:805
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:808
 msgid ""
 "In the GUI (:guilabel:`Columns made from other columns` and "
 ":guilabel:`Template searches`):"
 msgstr "У графічному інтерфейсі (:guilabel:`Стовпчики на основі інших стовпчиків` і :guilabel:`Шаблонні пошуки`):"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:807
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:810
 msgid "GPM templates work as before."
 msgstr "Шаблони GPM працюють так, як і у попередніх версіях."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:808
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:811
 msgid "Python templates have full access to the calibre database."
 msgstr "Шаблони Python мають повний доступ до бази даних calibre."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:810
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:813
 msgid "In icon rules:"
 msgstr "У правилах піктограм:"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:812
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:815
 msgid ""
 "icon rule templates have no book data so field-based functions such as "
 ":ref:`ff_format_date_field`, :ref:`ff_list_count_field`, and "
 ":ref:`ff_check_yes_no` won't work."
 msgstr "шаблони правил піктограм не мають доступу до даних книги, а засновані на полях функції, зокрема :ref:`ff_format_date_field`, :ref:`ff_list_count_field` і :ref:`ff_check_yes_no` не працюватимуть."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:814
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:817
 msgid "In the Content server:"
 msgstr "У сервері даних:"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:816
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:819
 msgid ""
 "Templates have access to the new API but not the old API (LibraryDatabase)."
 msgstr "Шаблони мають доступ до нового програмного інтерфейсу, але не до старого (LibraryDatabase)."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:817
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:820
 msgid ""
 "Because of the above, the following formatter functions are not guaranteed "
 "to work in GPM templates (composite columns, icon rules, etc) and should be "
 "avoided if you use the content server:"
 msgstr "Через наведене вище, не можемо гарантувати працездатності вказаних нижче функцій у шаблонах GPM (складені стовпчики, правила піктограм тощо); не варто використовувати ці функції, якщо ви користуєтеся сервером даних:"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:819
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:822
 msgid ":ref:`ff_connected_device_name`"
 msgstr ":ref:`ff_connected_device_name`"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:820
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:823
 msgid ":ref:`ff_connected_device_uuid`"
 msgstr ":ref:`ff_connected_device_uuid`"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:821
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:824
 msgid ":ref:`ff_current_virtual_library_name`"
 msgstr ":ref:`ff_current_virtual_library_name`"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:822
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:825
 msgid ":ref:`ff_is_marked`"
 msgstr ":ref:`ff_is_marked`"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:823
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:826
 msgid ":ref:`ff_virtual_libraries`"
 msgstr ":ref:`ff_virtual_libraries`"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:826
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:829
 msgid "Special notes for save/send templates"
 msgstr "Спеціальні нотатки щодо шаблонів збереження або надсилання"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:828
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:831
 msgid ""
 "Special processing is applied when a template is used in a :guilabel:`Save "
 "to disk` or :guilabel:`Send to device` template. The values of the fields "
@@ -1703,20 +1710,20 @@ msgid ""
 "changed in prefix or suffix strings, so slashes in these strings will cause "
 "folders to be created. Because of this, you can create variable-depth folder"
 " structure."
-msgstr ""
+msgstr "До шаблонів, які використовуються для дій :guilabel:`Зберегти на диск` і :guilabel:`Надіслати на пристрій`, застосовується спеціальна обробка. Значення полів буде очищено із заміною символів, які мають спеціальне значення у файлових системах, зокрема символів похилих рисок, на символи підкреслювання. Це означає, що текст поля не можна використовувати для створення тек. Це очищення не виконується для значень, отриманих за допомогою :ref:`ff_raw_field` або його скорочення ``$$``, тому символи похилих рисок у цих значеннях призведуть до створення тек. Щоб запобігти цьому, замініть похилі риски, наприклад, на ``re(raw_field('title'), '/', '_')``. Втім, похилі риски не замінюватимуться у рядках префікса і суфікса, отже похилі риски у цих рядках можна використати для створення тек. Таким чином, ви можете створити структуру тек довільного рівня вкладеності."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:830
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:833
 msgid ""
 "For example, assume we want the folder structure `series/series_index - "
 "title`, with the caveat that if series does not exist, then the title should"
 " be in the top folder. The template to do this is::"
 msgstr "Наприклад, припустімо ми хочемо створити структуру тек `цикл/номер_у_циклі - назва`, із умовою, що якщо циклу не існує, назву слід розташувати у верхній теці. Шаблон для виконання цього завдання::"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:834
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:837
 msgid "The slash and the hyphen appear only if series is not empty."
 msgstr "Похила риска і дефіс мають з'являтися, лише якщо цикл не є порожнім."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:836
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:839
 msgid ""
 "The lookup function lets us do even fancier processing. For example, assume "
 "that if a book has a series, then we want the folder structure "
@@ -1726,25 +1733,25 @@ msgid ""
 "paths, depending on the value of series."
 msgstr "Функція `lookup` надає вам змогу виконувати виконувати навіть ще вишуканішу обробку. Наприклад, припустімо, що якщо книга належить до циклу, ми хочемо мати структуру тек `цикл/номер у циклі - назва.формат`. Якщо книга не належить до циклу, нам потрібна структура тек `жанр/упорядковане ім’я автора/назва.формат`. Якщо ж книга не належить до певного жанру, слід скористатися текою 'Unknown'. Нам потрібно два повністю різних шляхи, залежно від значення параметра циклу."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:838
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:841
 msgid "To accomplish this, we:"
 msgstr "Для виконання цього завдання ми:"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:840
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:843
 msgid ""
 "Create a composite field (give it lookup name #aa) containing "
 "``{series}/{series_index} - {title}``. If the series is not empty, then this"
 " template will produce `series/series_index - title`."
 msgstr "Створимо складене поле (надавши йому назву #aa), що міститиме дані ``{series}/{series_index} - {title}``. Якщо значення циклу (series) є непорожнім, такий шаблон дасть нам `цикл/номер_у_циклі - назва`."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:841
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:844
 msgid ""
 "Create a composite field (give it lookup name #bb) containing "
 "``{#genre:ifempty(Unknown)}/{author_sort}/{title}``. This template produces "
 "`genre/author_sort/title`, where an empty genre is replaced with `Unknown`."
 msgstr "Створимо складене поле (надавши йому назву #bb) із вмістом ``{#genre:ifempty(Unknown)}/{author_sort}/{title}``. Цей шаблон дає `жанр/упорядковані_автори/назва`. Якщо немає даних щодо жанру, запис жанру буде замінено на `Unknown`."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:842
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:845
 msgid ""
 "Set the save template to ``{series:lookup(.,#aa,#bb)}``. This template "
 "chooses composite field ``#aa`` if series is not empty and composite field "
@@ -1752,35 +1759,35 @@ msgid ""
 "paths, depending on whether or not `series` is empty."
 msgstr "Встановимо шаблон збереження ``{series:lookup(.,#aa,#bb)}``. Цей шаблон вибирає складене поле ``#aa``, якщо значення запису циклу є непорожнім, і складене поле ``#bb``, якщо значення запису циклу є порожнім. Таким чином, ми матимемо повністю різні шляхи для збереження книг, залежно від того, чи є запис `series` порожнім."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:845
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:848
 msgid "Tips"
 msgstr "Підказки"
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:847
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:850
 msgid ""
 "Use the Template Tester to test templates. Add the tester to the context "
 "menu for books in the library and/or give it a keyboard shortcut."
 msgstr "Для перевірки шаблонів скористайтеся засобом перевірки шаблонів. Додайте пункт засобу до контекстного меню для книг у бібліотеці і/або встановіть для нього клавіатурне скорочення."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:848
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:851
 msgid ""
 "Templates can use other templates by referencing composite columns built "
 "with the desired template. Alternatively, you can use Stored Templates."
 msgstr "У шаблонах можна використовувати інші шаблони шляхом посилання на складені стовпчики, які побудовано за допомогою бажаних шаблонів. Крім того, ви можете скористатися «Збереженими шаблонами»."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:849
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:852
 msgid ""
 "In a plugboard, you can set a field to empty (or whatever is equivalent to "
 "empty) by using the special template ``{}``. This template will always "
 "evaluate to an empty string."
 msgstr "У наборі метаданих ви можете вказати порожні значення поля (або вказати будь-який еквівалент порожнього поля) за допомогою спеціального шаблона ``{}``. Цей шаблон завжди обробляється як порожній рядок."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:850
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:853
 msgid ""
 "The technique described above to show numbers even if they have a zero value"
 " works with the standard field series_index."
 msgstr "Описана вище методика для показу чисел працює зі стандартним полем series_index, навіть якщо вміст відповідного поля є порожнім."
 
-#: ../../../__w/calibre/calibre/manual/template_lang.rst:855
+#: ../../../__w/calibre/calibre/manual/template_lang.rst:858
 msgid "Template function reference"
 msgstr "Посилання на функцію шаблона"

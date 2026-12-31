@@ -20,7 +20,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: calibre\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-16 23:02+0000\n"
+"POT-Creation-Date: 2026-12-31 07:12+0000\n"
 "PO-Revision-Date: 2014-06-17 08:37+0000\n"
 "Last-Translator: Sofie Sundberg <filaes@gmail.com>, 2018\n"
 "Language-Team: Swedish (http://app.transifex.com/calibre/calibre/language/sv/)\n"
@@ -69,7 +69,7 @@ msgid ""
 msgstr "Verktygsfältet ger dig snabb åtkomst till vanliga åtgärder. Högerklicka på en knapp för att se fler alternativ för den åtgärden. Vilka knappar som visas beror på om en läsenhet är ansluten till datorn."
 
 #: ../../../__w/calibre/calibre/manual/gui.rst:41
-#: ../../../__w/calibre/calibre/manual/gui.rst:977
+#: ../../../__w/calibre/calibre/manual/gui.rst:987
 msgid "Add books"
 msgstr "Lägg till böcker"
 
@@ -260,8 +260,11 @@ msgid ""
 "first record. Merging while keeping the other records merges only formats "
 "and metadata, and merging only formats merges just the formats, so in these "
 "two cases any extra data files remain only with the other records, and are "
-"lost if those records are deleted."
-msgstr "**Slå samman bokposter**: Slår samman metadata och format från två eller flera bokposter. Den post du markerade först behålls. Du väljer om de övriga posterna ska tas bort eller behållas. Om du väljer att ta bort de övriga posterna vid sammanslagningen förs även deras :ref:`extra datafiler <data_files>` över till den första posten. Om du behåller de övriga posterna slås bara format och metadata samman. Du kan också välja att enbart slå samman formaten. I de två senare fallen finns de extra datafilerna bara kvar i de övriga posterna och går förlorade om du tar bort dem."
+"lost if those records are deleted. If merging deletes the other records, "
+"highlights and bookmarks made in their books are added to the first record, "
+"provided it has the same book file. Bookmarks that have the same title but "
+"mark different places are all kept, by renaming them."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/manual/gui.rst:92
 msgid ""
@@ -332,7 +335,7 @@ msgid ""
 msgstr "**Skapa en katalog över böckerna i ditt calibre-bibliotek**: Skapar en fullständig lista över böckerna i biblioteket med alla metadata. Du kan välja mellan flera format, till exempel XML, CSV, BibTeX, EPUB och MOBI. Katalogen innehåller alla böcker som visas i biblioteksvyn. Du kan därför begränsa urvalet med hjälp av sökfunktionerna. Om du markerar flera böcker med musen tas bara de markerade böckerna med i katalogen. Om du skapar katalogen i ett e-boksformat som EPUB, MOBI eller AZW3 kan du aktivera både :guilabel:`Lägg till katalog i bibliotek` och :guilabel:`Överför katalog till enhet automatiskt`. Då överförs katalogen till en ansluten läsenhet så snart den är klar eller nästa gång du ansluter läsenheten. Läs mer om hur kataloger fungerar i :ref:`catalog_tut`."
 
 #: ../../../__w/calibre/calibre/manual/gui.rst:127
-#: ../../../__w/calibre/calibre/manual/gui.rst:1007
+#: ../../../__w/calibre/calibre/manual/gui.rst:1017
 msgid "View"
 msgstr "Visa"
 
@@ -352,7 +355,7 @@ msgid "vi"
 msgstr "vi"
 
 #: ../../../__w/calibre/calibre/manual/gui.rst:142
-#: ../../../__w/calibre/calibre/manual/gui.rst:983
+#: ../../../__w/calibre/calibre/manual/gui.rst:993
 msgid "Send to device"
 msgstr "Överför till enhet"
 
@@ -580,7 +583,7 @@ msgid "dvi"
 msgstr "dvi"
 
 #: ../../../__w/calibre/calibre/manual/gui.rst:214
-#: ../../../__w/calibre/calibre/manual/gui.rst:1003
+#: ../../../__w/calibre/calibre/manual/gui.rst:1013
 msgid "Save to disk"
 msgstr "Spara till disk"
 
@@ -1915,7 +1918,7 @@ msgid ""
 "example if the books by Isaac Asimov have an average of four stars, the icon"
 " for Isaac Asimov in the Tag browser will be 4/5th colored. You can hover "
 "your mouse over the icon to see the average rating."
-msgstr "Ikonerna för poster i taggbläddraren är delvis färgade. Hur stor del som är färgad beror på medelbetyget för böckerna i kategorin. Om böckerna av Isaac Asimov till exempel har ett medelbetyg på fyra stjärnor är fyra femtedelar av hans ikon färgad. Håll muspekaren över ikonen för att se medelbetyget."
+msgstr "Ikonerna i taggbläddraren är delvis färglagda. Hur stor del som färgläggs beror på medelbetyget för böckerna i kategorin. Om böckerna av Isaac Asimov till exempel har ett medelbetyg på fyra stjärnor färgläggs fyra femtedelar av hans ikon. Håll muspekaren över ikonen för att se medelbetyget."
 
 #: ../../../__w/calibre/calibre/manual/gui.rst:771
 msgid ""
@@ -2169,7 +2172,7 @@ msgstr "Ikonen som anges för värdet, om den finns."
 msgid ""
 "The icon specified for a parent node found by walking up the tree, if one "
 "exists."
-msgstr "Ikonen som anges för en överordnad nod och hittas genom att gå uppåt i trädet, om en sådan finns."
+msgstr "Den första ikon som hittas när calibre söker uppåt i trädet bland de överordnade noderna, om det finns någon sådan ikon."
 
 #: ../../../__w/calibre/calibre/manual/gui.rst:828
 msgid ""
@@ -2189,11 +2192,25 @@ msgid ""
 ":file:`tb_icons`."
 msgstr "Ikoner är användarspecifika, inte biblioteksspecifika, och lagras i calibres konfigurationsmapp. Ikoner för postvärden lagras i undermappen :file:`tb_icons`. Ikoner som används av mallar finns i undermappen :file:`template_icons` i :file:`tb_icons`."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:839
+#: ../../../__w/calibre/calibre/manual/gui.rst:833
+msgid ""
+"You can use different icons for light and dark themes, both for categories "
+"and for item values. To do this, put the two icons in the same folder, "
+"giving the dark theme icon a name ending with ``-for-dark-theme``, for "
+"example :file:`flower.png` and :file:`flower-for-dark-theme.png`. The light "
+"theme icon can be named either :file:`flower.png` or :file:`flower-for-"
+"light-theme.png`. When choosing the icon, select either file and calibre "
+"will use both, switching between them automatically when the theme changes. "
+"Icons returned by templates work the same way: put the themed variants in "
+"the :file:`template_icons` folder and have the template return the plain "
+"name, for example ``flower.png``."
+msgstr "Du kan använda olika ikoner för ljusa och mörka teman, både för kategorier och för postvärden. Lägg båda ikonerna i samma mapp. För ikonen som används i mörkt tema lägger du till ``-for-dark-theme`` precis före filnamnstillägget. Filerna kan till exempel heta :file:`flower.png` och :file:`flower-for-dark-theme.png`. Ikonen för ljust tema kan heta antingen :file:`flower.png` eller :file:`flower-for-light-theme.png`. När du väljer ikon kan du välja vilken som helst av de två filerna. calibre använder båda och växlar automatiskt mellan dem när du byter tema. Ikoner som returneras av mallar fungerar på samma sätt. Lägg de båda varianterna i mappen :file:`template_icons` och låt mallen returnera filnamnet utan tematillägg, till exempel ``flower.png``."
+
+#: ../../../__w/calibre/calibre/manual/gui.rst:849
 msgid "Cover grid"
 msgstr "Omslagsrutnät"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:844
+#: ../../../__w/calibre/calibre/manual/gui.rst:854
 msgid ""
 "You can have calibre display a grid of book covers instead of a list of "
 "books, if you prefer to browse your collection by covers instead. The "
@@ -2205,11 +2222,11 @@ msgid ""
 "title or authors or rating or a custom column of your own devising."
 msgstr "Du kan låta calibre visa ett rutnät med bokomslag i stället för en lista över böcker om du föredrar att bläddra i samlingen via omslagen. :guilabel:`Omslagsrutnät` aktiveras genom att klicka på knappen :guilabel:`Layout` i det nedre högra hörnet av calibres huvudfönster. Du kan anpassa omslagens storlek och bakgrunden i :guilabel:`Omslagsrutnät` via :guilabel:`Inställningar->Gränssnitt->Utseende & känsla->Omslagsrutnät`. Du kan även låta calibre visa ett valfritt fält under omslagen, till exempel titel, författare, betyg eller en egen anpassad kolumn."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:855
+#: ../../../__w/calibre/calibre/manual/gui.rst:865
 msgid "Bookshelf view"
 msgstr "Bokhyllevy"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:860
+#: ../../../__w/calibre/calibre/manual/gui.rst:870
 msgid ""
 "You can have calibre display your book collection in shelves, optionally "
 "grouped by authors/date/rating etc. The :guilabel:`Bookshelf view` is "
@@ -2219,11 +2236,11 @@ msgid ""
 "via :guilabel:`Preferences->Interface->Look & feel->Bookshelf`."
 msgstr "Du kan låta calibre visa boksamlingen i bokhyllor, eventuellt grupperad efter författare, datum, betyg och så vidare. :guilabel:`Bokhyllevyn` aktiveras genom att klicka på knappen :guilabel:`Layout` i det nedre högra hörnet av calibres huvudfönster. Du kan anpassa allt i vyn, från bakgrunden och texten på bokryggarna till teckensnitt och annat, via :guilabel:`Inställningar->Gränssnitt->Utseende & känsla->Bokhylla`."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:869
+#: ../../../__w/calibre/calibre/manual/gui.rst:879
 msgid "Cover browser"
 msgstr "Omslagsbläddrare"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:874
+#: ../../../__w/calibre/calibre/manual/gui.rst:884
 msgid ""
 "In addition to the :guilabel:`Cover grid` described above, you can also have"
 " calibre display covers in a single row. This is activated via the "
@@ -2233,11 +2250,11 @@ msgid ""
 "browser` display itself in a separate popup window."
 msgstr "Utöver :guilabel:`Omslagsrutnätet` som beskrivs ovan kan calibre även visa omslagen på en enda rad. Funktionen aktiveras med knappen :guilabel:`Layout` i det nedre högra hörnet av huvudfönstret. Under :guilabel:`Inställningar->Gränssnitt->Utseende & känsla->Omslagsbläddrare` kan du ändra antalet omslag som visas och även låta :guilabel:`Omslagsbläddraren` visas i ett separat popup-fönster."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:881
+#: ../../../__w/calibre/calibre/manual/gui.rst:891
 msgid "Adding notes for authors, series, etc."
 msgstr "Lägga till anteckningar för författare, serier, etc."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:886
+#: ../../../__w/calibre/calibre/manual/gui.rst:896
 msgid ""
 "You can add notes for an author/series/tag/publisher/etc. to your calibre "
 "library. To do so right click on the author name in the :guilabel:`Tag "
@@ -2245,7 +2262,7 @@ msgid ""
 "choose :guilabel:`Create note` or :guilabel:`Edit note`."
 msgstr "Du kan lägga till anteckningar om en författare, serie, tagg, utgivare och så vidare i calibre-biblioteket. Högerklicka på författarnamnet i :guilabel:`Taggbläddraren` till vänster eller i panelen :guilabel:`Bokdetaljer` till höger och välj :guilabel:`Skapa anteckning` eller :guilabel:`Redigera anteckning`."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:891
+#: ../../../__w/calibre/calibre/manual/gui.rst:901
 msgid ""
 "A simple popup window will allow you to enter your notes using basic "
 "formatting and supporting links and images. Once a note for an author is "
@@ -2253,18 +2270,18 @@ msgid ""
 "clicking the little pencil icon next to the author name."
 msgstr "I ett enkelt popup-fönster kan du skriva anteckningar med grundläggande formatering samt länkar och bilder. När en anteckning om en författare har skapats kan du enkelt visa den från panelen :guilabel:`Bokdetaljer` genom att klicka på den lilla pennikonen bredvid författarnamnet."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:896
+#: ../../../__w/calibre/calibre/manual/gui.rst:906
 msgid ""
 "You can search through all the notes in your library using the "
 ":guilabel:`Browse notes` tool by pressing :kbd:`Ctrl+Shift+N` or adding it "
 "to the toolbar via :guilabel:`Preferences->Toolbars & menus`."
 msgstr "Med verktyget :guilabel:`Bläddra bland anteckningar` kan du söka i alla anteckningar i biblioteket. Tryck på :kbd:`Ctrl+Skift+N` eller lägg till verktyget i verktygsfältet via :guilabel:`Inställningar->Verktygsfält & menyer`."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:906
+#: ../../../__w/calibre/calibre/manual/gui.rst:916
 msgid "Quickview"
 msgstr "Snabbvisning"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:908
+#: ../../../__w/calibre/calibre/manual/gui.rst:918
 msgid ""
 "Sometimes you want to select a book and quickly get a list of books with the"
 " same value in some category (authors, tags, publisher, series, etc.) as the"
@@ -2279,53 +2296,53 @@ msgid ""
 "the left, and all the books by the selected author on the right."
 msgstr "Ibland vill du välja en bok och snabbt få en lista över böcker med samma värde i en viss kategori (författare, taggar, utgivare, serie och så vidare) som den valda boken, utan att ändra bibliotekets aktuella vy. Det kan du göra med Snabbvisning. Snabbvisning öppnar antingen ett andra fönster eller en panel i boklistan med de böcker som matchar det aktuella värdet. Anta till exempel att du vill se alla böcker av en eller flera av den valda bokens författare. Klicka i den författarcell som du är intresserad av och tryck på tangenten Q, eller klicka på ikonen :guilabel:`Snabbvisning` i avsnittet :guilabel:`Layout` i calibre-fönstret. Ett fönster eller en panel öppnas med bokens alla författare till vänster och alla böcker av den valda författaren till höger."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:910
+#: ../../../__w/calibre/calibre/manual/gui.rst:920
 msgid "Some example Quickview usages: quickly seeing what other books:"
 msgstr "Med Snabbvisning kan du till exempel se vilka andra böcker som"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:911
+#: ../../../__w/calibre/calibre/manual/gui.rst:921
 msgid "have some tag(s) applied to the currently selected book,"
 msgstr "har någon av taggarna som den valda boken har,"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:912
+#: ../../../__w/calibre/calibre/manual/gui.rst:922
 msgid "are in the same series as the current book"
 msgstr "finns i samma serier som den aktuella boken"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:913
+#: ../../../__w/calibre/calibre/manual/gui.rst:923
 msgid "have the same values in a custom column as the current book"
 msgstr "har samma värden i en anpassad kolumn som den aktuella boken"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:914
+#: ../../../__w/calibre/calibre/manual/gui.rst:924
 msgid "are written by one of the same authors of the current book"
 msgstr "är skrivna av någon av den aktuella bokens författare"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:915
+#: ../../../__w/calibre/calibre/manual/gui.rst:925
 msgid "share values in a custom column"
 msgstr "delar värden i en anpassad kolumn"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:917
+#: ../../../__w/calibre/calibre/manual/gui.rst:927
 msgid "There are two choices for where the Quickview information appears:"
 msgstr "Det finns två alternativ för var snabbvisningsinformationen visas:"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:919
+#: ../../../__w/calibre/calibre/manual/gui.rst:929
 msgid ""
 "It can open \"undocked\": on top of the calibre window and will stay open "
 "until you explicitly close it."
 msgstr "Den kan öppnas ”oförankrad” i ett separat fönster ovanpå calibre-fönstret och förblir öppen tills du stänger den."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:920
+#: ../../../__w/calibre/calibre/manual/gui.rst:930
 msgid ""
 "It can open \"docked\": as a panel in the book list section of the calibre "
 "main window."
 msgstr "Den kan öppnas ”förankrad” som en panel i boklistan i calibres huvudfönster."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:922
+#: ../../../__w/calibre/calibre/manual/gui.rst:932
 msgid ""
 "You can move the window from docked to undocked as desired using the "
 "\"Dock/Undock\" button."
 msgstr "Du kan växla mellan förankrat och oförankrat läge med knappen ”Förankra/Lossa”."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:924
+#: ../../../__w/calibre/calibre/manual/gui.rst:934
 msgid ""
 "The Quickview panel can be left open permanently, in which case it follows "
 "movements on the book list. For example, if you click in the calibre library"
@@ -2338,7 +2355,7 @@ msgid ""
 "panel to see the books with that different value."
 msgstr "Panelen Snabbvisning kan lämnas öppen permanent och följer då förflyttningarna i boklistan. Om du till exempel klickar i en kategorikolumn (taggar, serie, utgivare, författare och så vidare) för en bok i calibre-biblioteksvyn ändras innehållet i Snabbvisning. I den vänstra panelen visas värdena i kategorin för den valda boken, till exempel bokens taggar. Den första posten i listan markeras och i den högra panelen visar Snabbvisning alla böcker i biblioteket som använder värdet. Klicka på ett annat värde i den vänstra panelen om du vill se böckerna med det värdet."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:926
+#: ../../../__w/calibre/calibre/manual/gui.rst:936
 msgid ""
 "Press :kbd:`Shift+S` to search the main book list for the item selected in "
 "the left-hand panel of the Quickview window. If the current Virtual library "
@@ -2346,21 +2363,21 @@ msgid ""
 "so that all matching books are shown."
 msgstr "Tryck på :kbd:`Skift+S` för att söka i huvudfönstrets boklista efter den post som är markerad i snabbvisningsfönstrets vänstra panel. Om det aktuella virtuella biblioteket eller en ytterligare begränsning döljer någon av de matchande böckerna tas begränsningarna bort så att alla träffar visas."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:928
+#: ../../../__w/calibre/calibre/manual/gui.rst:938
 msgid ""
 "Double-click on a book in the Quickview window to select that book in the "
 "library view. This will also change the items display in the QuickView "
 "window (the left-hand panel) to show the items in the newly-selected book."
 msgstr "Dubbelklicka på en bok i snabbvisningsfönstret för att markera den i biblioteksvyn. Då uppdateras även den vänstra panelen i snabbvisningsfönstret så att den visar den nyvalda bokens poster."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:930
+#: ../../../__w/calibre/calibre/manual/gui.rst:940
 msgid ""
 ":kbd:`Shift-` or :kbd:`Ctrl-` double-click on a book in the Quickview window"
 " to open the edit metadata dialog on that book in the calibre window. The "
 "edited book will be Quickview'ed when you close the edit metadata dialog."
 msgstr "Håll ned :kbd:`Skift` eller :kbd:`Ctrl` och dubbelklicka på en bok i snabbvisningsfönstret för att öppna dialogrutan för redigering av bokens metadata i calibre-fönstret. När du stänger dialogrutan visas den redigerade boken i snabbvisningspanelen."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:932
+#: ../../../__w/calibre/calibre/manual/gui.rst:942
 msgid ""
 "You can see if a column can be Quickview'ed by hovering your mouse over the "
 "column heading and looking at the tooltip for that heading. You can also "
@@ -2369,47 +2386,47 @@ msgid ""
 " equivalent to pressing 'Q' in the current cell."
 msgstr "Du kan se om Snabbvisning kan användas för en kolumn genom att hålla muspekaren över kolumnrubriken och läsa dess verktygstips. Du kan också högerklicka på kolumnrubriken och kontrollera om alternativet \"Snabbvisning\" finns i menyn. Att välja alternativet Snabbvisning motsvarar i så fall att trycka på Q i den aktuella cellen."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:934
+#: ../../../__w/calibre/calibre/manual/gui.rst:944
 msgid "Options (in :guilabel:`Preferences->Look & feel->Quickview`):"
 msgstr "Alternativ (i :guilabel:`Inställningar->Utseende & känsla->Snabbvisning`):"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:936
+#: ../../../__w/calibre/calibre/manual/gui.rst:946
 msgid ""
 "Respect (or not) the current Virtual library. If checked then Quickview "
 "shows only books in the current Virtual library. Default: respect Virtual "
 "libraries"
 msgstr "Respektera (eller inte) det aktuella virtuella biblioteket. Om markerad visar snabbvisning endast böcker i det aktuella virtuella biblioteket. Standard: respektera virtuella bibliotek"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:937
+#: ../../../__w/calibre/calibre/manual/gui.rst:947
 msgid ""
 "Change the Quickview window contents when the column is changed on the book "
 "list using the cursor keys. Default: don't follow changes made with cursor "
 "keys"
 msgstr "Ändra innehållet i snabbvisningsfönstret när du byter kolumn i boklistan med piltangenterna. Standard: följ inte ändringar med piltangenterna."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:938
+#: ../../../__w/calibre/calibre/manual/gui.rst:948
 msgid ""
 "Change the column being \"quickview'ed\" when a cell in the Quickview window"
 " is double-clicked. Otherwise the book is changed but the column being "
 "examined is not. Default: change the column"
 msgstr "Ändra kolumnen som snabbvisas när en cell i snabbvisningsfönstret dubbelklickas. Annars ändras boken men inte den kolumn som undersöks. Standard: ändra kolumnen"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:939
+#: ../../../__w/calibre/calibre/manual/gui.rst:949
 msgid ""
 "Change the column being \"quickview'ed\" to the current column when the "
 "return key is pressed in the Quickview panel. Otherwise the book is changed "
 "but the column being examined is not. Default: change the column"
 msgstr "Ändra kolumnen som snabbvisas till den aktuella kolumnen när du trycker på returtangenten i snabbvisningspanelen. Annars ändras boken men inte kolumnen som visas. Standard: ändra kolumnen."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:940
+#: ../../../__w/calibre/calibre/manual/gui.rst:950
 msgid "Choose which columns are shown in the Quickview window/panel."
 msgstr "Välj vilka kolumner som ska visas i snabbvisningsfönstret/panelen."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:949
+#: ../../../__w/calibre/calibre/manual/gui.rst:959
 msgid "Jobs"
 msgstr "Jobb"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:953
+#: ../../../__w/calibre/calibre/manual/gui.rst:963
 msgid ""
 "The Jobs panel shows the number of currently running jobs. Jobs are tasks "
 "that run in a separate process. They include converting e-books and talking "
@@ -2419,11 +2436,11 @@ msgid ""
 "have completed successfully."
 msgstr "Jobbpanelen visar antalet pågående jobb. Jobb är uppgifter som körs i en separat process, till exempel att konvertera e-böcker eller kommunicera med en läsenhet. Klicka på jobbpanelen för att visa jobblistan. När ett jobb har slutförts kan du dubbelklicka på det i listan för att se en detaljerad logg. Detta är användbart för att felsöka jobb som inte har slutförts korrekt."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:960
+#: ../../../__w/calibre/calibre/manual/gui.rst:970
 msgid "Keyboard shortcuts"
 msgstr "Kortkommandon"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:962
+#: ../../../__w/calibre/calibre/manual/gui.rst:972
 msgid ""
 "calibre has several keyboard shortcuts to save you time and mouse movement. "
 "These shortcuts are active in the book list view (when you're not editing "
@@ -2433,495 +2450,495 @@ msgid ""
 ":guilabel:`Preferences`."
 msgstr "calibre har flera kortkommandon som sparar tid och minskar behovet av musrörelser. Kortkommandona är aktiva i boklistan (när du inte redigerar uppgifterna för en viss bok), och de flesta påverkar den valda titeln. calibres e-bokvisare :ref:`har egna kortkommandon <viewer_shortcuts>` som kan anpassas under visarens :guilabel:`Inställningar`."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:966
+#: ../../../__w/calibre/calibre/manual/gui.rst:976
 msgid ""
 "Note: The calibre keyboard shortcuts do not require a modifier key (Command,"
 " Option, Control, etc.), unless specifically noted. You only need to press "
 "the letter key, e.g. E to edit."
 msgstr "Observera: Kortkommandona i calibre kräver ingen modifieringstangent (Command, Option, Control och så vidare) om det inte uttryckligen anges. Du behöver bara trycka på bokstavstangenten, till exempel E för att redigera."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:968
+#: ../../../__w/calibre/calibre/manual/gui.rst:978
 msgid "Keyboard shortcuts for the main calibre program"
 msgstr "Kortkommandon för calibre-huvudprogrammet"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:972
+#: ../../../__w/calibre/calibre/manual/gui.rst:982
 msgid "Keyboard shortcut"
 msgstr "Kortkommando"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:973
+#: ../../../__w/calibre/calibre/manual/gui.rst:983
 msgid "Action"
 msgstr "Åtgärd"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:974
+#: ../../../__w/calibre/calibre/manual/gui.rst:984
 msgid ":kbd:`F2 (Enter for macOS)`"
 msgstr ":kbd:`F2 (Enter på macOS)`"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:975
+#: ../../../__w/calibre/calibre/manual/gui.rst:985
 msgid "Edit the metadata of the currently selected field in the book list."
 msgstr "Redigera metadata för det valda fältet i boklistan."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:976
+#: ../../../__w/calibre/calibre/manual/gui.rst:986
 msgid ":kbd:`A`"
 msgstr ":kbd:`A`"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:978
+#: ../../../__w/calibre/calibre/manual/gui.rst:988
 msgid ":kbd:`Shift+A`"
 msgstr ":kbd:`Skift+A`"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:979
+#: ../../../__w/calibre/calibre/manual/gui.rst:989
 msgid "Add formats to the selected books"
 msgstr "Lägg till format i de valda böckerna"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:980
+#: ../../../__w/calibre/calibre/manual/gui.rst:990
 msgid ":kbd:`C`"
 msgstr ":kbd:`C`"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:981
+#: ../../../__w/calibre/calibre/manual/gui.rst:991
 msgid "Convert selected books"
 msgstr "Konvertera valda böcker"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:982
+#: ../../../__w/calibre/calibre/manual/gui.rst:992
 msgid ":kbd:`D`"
 msgstr ":kbd:`D`"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:984
+#: ../../../__w/calibre/calibre/manual/gui.rst:994
 msgid ":kbd:`Del`"
 msgstr ":kbd:`Del`"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:985
+#: ../../../__w/calibre/calibre/manual/gui.rst:995
 msgid "Remove selected books"
 msgstr "Ta bort valda böcker"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:986
+#: ../../../__w/calibre/calibre/manual/gui.rst:996
 msgid ":kbd:`E`"
 msgstr ":kbd:`E`"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:987
+#: ../../../__w/calibre/calibre/manual/gui.rst:997
 msgid "Edit metadata of selected books"
 msgstr "Redigera metadata för de valda böckerna"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:988
+#: ../../../__w/calibre/calibre/manual/gui.rst:998
 msgid ":kbd:`G`"
 msgstr ":kbd:`G`"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:989
+#: ../../../__w/calibre/calibre/manual/gui.rst:999
 msgid "Get books"
 msgstr "Skaffa böcker"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:990
+#: ../../../__w/calibre/calibre/manual/gui.rst:1000
 msgid ":kbd:`I`"
 msgstr ":kbd:`I`"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:991
+#: ../../../__w/calibre/calibre/manual/gui.rst:1001
 msgid "Show Book details"
 msgstr "Visa bokdetaljer"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:992
+#: ../../../__w/calibre/calibre/manual/gui.rst:1002
 msgid ":kbd:`K`"
 msgstr ":kbd:`K`"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:993
+#: ../../../__w/calibre/calibre/manual/gui.rst:1003
 msgid "Edit Table of Contents"
 msgstr "Redigera innehållsförteckning"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:994
+#: ../../../__w/calibre/calibre/manual/gui.rst:1004
 msgid ":kbd:`M`"
 msgstr ":kbd:`M`"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:995
+#: ../../../__w/calibre/calibre/manual/gui.rst:1005
 msgid "Merge selected records"
 msgstr "Slå samman valda poster"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:996
+#: ../../../__w/calibre/calibre/manual/gui.rst:1006
 msgid ":kbd:`Alt+M`"
 msgstr ":kbd:`Alt+M`"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:997
+#: ../../../__w/calibre/calibre/manual/gui.rst:1007
 msgid "Merge selected records, keeping originals"
 msgstr "Slå samman valda poster, behåll originalen"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:998
+#: ../../../__w/calibre/calibre/manual/gui.rst:1008
 msgid ":kbd:`O`"
 msgstr ":kbd:`O`"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:999
+#: ../../../__w/calibre/calibre/manual/gui.rst:1009
 msgid "Open containing folder"
 msgstr "Öppna mappen som boken ligger i"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:1000
+#: ../../../__w/calibre/calibre/manual/gui.rst:1010
 msgid ":kbd:`P`"
 msgstr ":kbd:`P`"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:1001
+#: ../../../__w/calibre/calibre/manual/gui.rst:1011
 msgid "Polish books"
 msgstr "Polera böcker"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:1002
+#: ../../../__w/calibre/calibre/manual/gui.rst:1012
 msgid ":kbd:`S`"
 msgstr ":kbd:`S`"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:1004
+#: ../../../__w/calibre/calibre/manual/gui.rst:1014
 msgid ":kbd:`T`"
 msgstr ":kbd:`T`"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:1005
+#: ../../../__w/calibre/calibre/manual/gui.rst:1015
 msgid "Edit book"
 msgstr "Redigera bok"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:1006
+#: ../../../__w/calibre/calibre/manual/gui.rst:1016
 msgid ":kbd:`V`"
 msgstr ":kbd:`V`"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:1008
+#: ../../../__w/calibre/calibre/manual/gui.rst:1018
 msgid ":kbd:`Shift+V`"
 msgstr ":kbd:`Skift+V`"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:1009
+#: ../../../__w/calibre/calibre/manual/gui.rst:1019
 msgid "View last read book"
 msgstr "Visa senast läst bok"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:1010
+#: ../../../__w/calibre/calibre/manual/gui.rst:1020
 msgid ":kbd:`Ctrl+Alt+A`"
 msgstr ":kbd:`Ctrl+Alt+A`"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:1011
+#: ../../../__w/calibre/calibre/manual/gui.rst:1021
 msgid "Ask AI about the currently selected books"
 msgstr "Fråga AI om de markerade böckerna"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:1012
+#: ../../../__w/calibre/calibre/manual/gui.rst:1022
 msgid ":kbd:`Alt+V/Cmd+V for macOS`"
 msgstr ":kbd:`Alt+V/Cmd+V på macOS`"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:1013
+#: ../../../__w/calibre/calibre/manual/gui.rst:1023
 msgid "View specific format"
 msgstr "Visa specifikt format"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:1014
+#: ../../../__w/calibre/calibre/manual/gui.rst:1024
 msgid ":kbd:`Alt+Shift+J`"
 msgstr ":kbd:`Alt+Skift+J`"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:1015
+#: ../../../__w/calibre/calibre/manual/gui.rst:1025
 msgid "Toggle jobs list"
 msgstr "Växla jobblista"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:1016
+#: ../../../__w/calibre/calibre/manual/gui.rst:1026
 msgid ":kbd:`Alt+Shift+B`"
 msgstr ":kbd:`Alt+Skift+B`"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:1017
+#: ../../../__w/calibre/calibre/manual/gui.rst:1027
 msgid "Toggle Cover browser"
 msgstr "Växla omslagsbläddraren"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:1018
+#: ../../../__w/calibre/calibre/manual/gui.rst:1028
 msgid ":kbd:`Alt+Shift+D`"
 msgstr ":kbd:`Alt+Skift+D`"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:1019
+#: ../../../__w/calibre/calibre/manual/gui.rst:1029
 msgid "Toggle Book details panel"
 msgstr "Växla bokdetaljpanelen"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:1020
+#: ../../../__w/calibre/calibre/manual/gui.rst:1030
 msgid ":kbd:`Alt+Shift+T`"
 msgstr ":kbd:`Alt+Skift+T`"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:1021
+#: ../../../__w/calibre/calibre/manual/gui.rst:1031
 msgid "Toggle Tag browser"
 msgstr "Växla taggbläddraren"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:1022
+#: ../../../__w/calibre/calibre/manual/gui.rst:1032
 msgid ":kbd:`Alt+Shift+G`"
 msgstr ":kbd:`Alt+Skift+G`"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:1023
+#: ../../../__w/calibre/calibre/manual/gui.rst:1033
 msgid "Toggle Cover grid"
 msgstr "Visa eller dölj omslagsrutnätet"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:1024
+#: ../../../__w/calibre/calibre/manual/gui.rst:1034
 msgid ":kbd:`Alt+Shift+H`"
 msgstr ":kbd:`Alt+Skift+H`"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:1025
+#: ../../../__w/calibre/calibre/manual/gui.rst:1035
 msgid "Toggle Bookshelf"
 msgstr "Visa eller dölj bokhyllan"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:1026
+#: ../../../__w/calibre/calibre/manual/gui.rst:1036
 msgid ":kbd:`Alt+A`"
 msgstr ":kbd:`Alt+A`"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:1027
+#: ../../../__w/calibre/calibre/manual/gui.rst:1037
 msgid "Show books by the same author as the current book"
 msgstr "Visa böcker av samma författare som aktuell bok"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:1028
+#: ../../../__w/calibre/calibre/manual/gui.rst:1038
 msgid ":kbd:`Alt+T`"
 msgstr ":kbd:`Alt+T`"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:1029
+#: ../../../__w/calibre/calibre/manual/gui.rst:1039
 msgid "Show books with the same tags as current book"
 msgstr "Visa böcker med samma taggar som aktuell bok"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:1030
+#: ../../../__w/calibre/calibre/manual/gui.rst:1040
 msgid ":kbd:`Alt+P`"
 msgstr ":kbd:`Alt+P`"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:1031
+#: ../../../__w/calibre/calibre/manual/gui.rst:1041
 msgid "Show books by the same publisher as current book"
 msgstr "Visa böcker av samma utgivare som aktuell bok"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:1032
+#: ../../../__w/calibre/calibre/manual/gui.rst:1042
 msgid ":kbd:`Alt+Shift+S`"
 msgstr ":kbd:`Alt+Skift+S`"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:1033
+#: ../../../__w/calibre/calibre/manual/gui.rst:1043
 msgid "Show books in the same series as current book"
 msgstr "Visa böcker i samma serie som aktuell bok"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:1034
+#: ../../../__w/calibre/calibre/manual/gui.rst:1044
 msgid ":kbd:`/, Ctrl+F`"
 msgstr ":kbd:`/, Ctrl+F`"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:1035
+#: ../../../__w/calibre/calibre/manual/gui.rst:1045
 msgid "Focus the Search bar"
 msgstr "Fokusera på sökfältet"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:1036
+#: ../../../__w/calibre/calibre/manual/gui.rst:1046
 msgid ":kbd:`Shift+Ctrl+F`"
 msgstr ":kbd:`Skift+Ctrl+F`"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:1037
+#: ../../../__w/calibre/calibre/manual/gui.rst:1047
 msgid "Open the Advanced search dialog"
 msgstr "Öppna den avancerade sökdialogrutan"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:1038
+#: ../../../__w/calibre/calibre/manual/gui.rst:1048
 msgid ":kbd:`Shift+Alt+F`"
 msgstr ":kbd:`Skift+Alt+F`"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:1039
+#: ../../../__w/calibre/calibre/manual/gui.rst:1049
 msgid "Toggle the Search bar"
 msgstr "Växla sökfältet"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:1040
+#: ../../../__w/calibre/calibre/manual/gui.rst:1050
 msgid ":kbd:`Esc`"
 msgstr ":kbd:`Esc`"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:1041
+#: ../../../__w/calibre/calibre/manual/gui.rst:1051
 msgid "Clear the current search"
 msgstr "Rensa den aktuella sökningen"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:1042
+#: ../../../__w/calibre/calibre/manual/gui.rst:1052
 msgid ":kbd:`Shift+Esc`"
 msgstr ":kbd:`Skift+Esc`"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:1043
+#: ../../../__w/calibre/calibre/manual/gui.rst:1053
 msgid "Focus the book list"
 msgstr "Fokusera på boklistan"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:1044
+#: ../../../__w/calibre/calibre/manual/gui.rst:1054
 msgid ":kbd:`Ctrl+Esc`"
 msgstr ":kbd:`Ctrl+Esc`"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:1045
+#: ../../../__w/calibre/calibre/manual/gui.rst:1055
 msgid "Clear the Virtual library"
 msgstr "Rensa det virtuella biblioteket"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:1046
+#: ../../../__w/calibre/calibre/manual/gui.rst:1056
 msgid ":kbd:`Alt+Esc`"
 msgstr ":kbd:`Alt+Esc`"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:1047
+#: ../../../__w/calibre/calibre/manual/gui.rst:1057
 msgid "Clear the additional restriction"
 msgstr "Ta bort den ytterligare begränsningen"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:1048
+#: ../../../__w/calibre/calibre/manual/gui.rst:1058
 msgid ":kbd:`Ctrl+*`"
 msgstr ":kbd:`Ctrl+*`"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:1049
+#: ../../../__w/calibre/calibre/manual/gui.rst:1059
 msgid "Create a temporary Virtual library based on the current search"
 msgstr "Skapa ett temporärt virtuellt bibliotek baserat på den aktuella sökningen"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:1050
+#: ../../../__w/calibre/calibre/manual/gui.rst:1060
 msgid ":kbd:`Ctrl+Tab`"
 msgstr ":kbd:`Ctrl+Tab`"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:1051
+#: ../../../__w/calibre/calibre/manual/gui.rst:1061
 msgid "Select the next Virtual library tab"
 msgstr "Välj nästa flik för virtuella bibliotek"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:1052
+#: ../../../__w/calibre/calibre/manual/gui.rst:1062
 msgid ":kbd:`Ctrl+Shift+Tab`"
 msgstr ":kbd:`Ctrl+Skift+Tab`"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:1053
+#: ../../../__w/calibre/calibre/manual/gui.rst:1063
 msgid "Select the previous Virtual library tab"
 msgstr "Välj föregående flik för virtuella bibliotek"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:1054
+#: ../../../__w/calibre/calibre/manual/gui.rst:1064
 msgid ":kbd:`N or F3`"
 msgstr ":kbd:`N eller F3`"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:1055
+#: ../../../__w/calibre/calibre/manual/gui.rst:1065
 msgid ""
 "Find the next book that matches the current search (only works if search "
 "highlighting is turned on in search preferences)"
 msgstr "Hitta nästa bok som matchar den aktuella sökningen (fungerar bara om sökmarkering är aktiverad i sökinställningarna)"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:1056
+#: ../../../__w/calibre/calibre/manual/gui.rst:1066
 msgid ":kbd:`Shift+N or Shift+F3`"
 msgstr ":kbd:`Skift+N eller Skift+F3`"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:1057
+#: ../../../__w/calibre/calibre/manual/gui.rst:1067
 msgid ""
 "Find the previous book that matches the current search (only works if search"
 " highlighting is turned on in search preferences)"
 msgstr "Hitta den föregående boken som matchar den aktuella sökningen (fungerar bara om sökmarkering är aktiverad i sökinställningarna)"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:1058
+#: ../../../__w/calibre/calibre/manual/gui.rst:1068
 msgid ":kbd:`Ctrl+D`"
 msgstr ":kbd:`Ctrl+D`"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:1059
+#: ../../../__w/calibre/calibre/manual/gui.rst:1069
 msgid "Download metadata and covers"
 msgstr "Hämta metadata och omslag"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:1060
+#: ../../../__w/calibre/calibre/manual/gui.rst:1070
 msgid ":kbd:`Ctrl+R`"
 msgstr ":kbd:`Ctrl+R`"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:1061
+#: ../../../__w/calibre/calibre/manual/gui.rst:1071
 msgid "Restart calibre"
 msgstr "Starta om calibre"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:1062
+#: ../../../__w/calibre/calibre/manual/gui.rst:1072
 msgid ":kbd:`Ctrl+Shift+R`"
 msgstr ":kbd:`Ctrl+Skift+R`"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:1063
+#: ../../../__w/calibre/calibre/manual/gui.rst:1073
 msgid "Restart calibre in debug mode"
 msgstr "Starta om calibre i felsökningsläge"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:1064
+#: ../../../__w/calibre/calibre/manual/gui.rst:1074
 msgid ":kbd:`Shift+Ctrl+E`"
 msgstr ":kbd:`Skift+Ctrl+E`"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:1065
+#: ../../../__w/calibre/calibre/manual/gui.rst:1075
 msgid "Add empty books to calibre"
 msgstr "Lägg till tomma böcker i calibre"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:1066
+#: ../../../__w/calibre/calibre/manual/gui.rst:1076
 msgid ":kbd:`Ctrl+M`"
 msgstr ":kbd:`Ctrl+M`"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:1067
+#: ../../../__w/calibre/calibre/manual/gui.rst:1077
 msgid "Toggle mark/unmarked status on selected books"
 msgstr "Växla markeringsstatus på valda böcker"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:1068
+#: ../../../__w/calibre/calibre/manual/gui.rst:1078
 msgid ":kbd:`Ctrl+/` or :kbd:`Ctrl+Alt+F`"
 msgstr ":kbd:`Ctrl+/` eller :kbd:`Ctrl+Alt+F`"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:1069
+#: ../../../__w/calibre/calibre/manual/gui.rst:1079
 msgid "Open the popup to search the full text of all books in the library"
 msgstr "Öppna fönstret för fulltextsökning i hela biblioteket"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:1070
+#: ../../../__w/calibre/calibre/manual/gui.rst:1080
 msgid ":kbd:`Q`"
 msgstr ":kbd:`Q`"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:1071
+#: ../../../__w/calibre/calibre/manual/gui.rst:1081
 msgid ""
 "Open the Quick View popup for viewing books in related series/tags/etc."
 msgstr "Öppna snabbvisningsfönstret för att visa böcker med relaterade serier, taggar med mera."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:1072
+#: ../../../__w/calibre/calibre/manual/gui.rst:1082
 msgid ":kbd:`Shift+Q`"
 msgstr ":kbd:`Skift+Q`"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:1073
+#: ../../../__w/calibre/calibre/manual/gui.rst:1083
 msgid "Focus the opened Quick View panel"
 msgstr "Flytta fokus till den öppna snabbvisningspanelen"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:1074
+#: ../../../__w/calibre/calibre/manual/gui.rst:1084
 msgid ":kbd:`Shift+S`"
 msgstr ":kbd:`Skift+S`"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:1075
+#: ../../../__w/calibre/calibre/manual/gui.rst:1085
 msgid ""
 "Search the main book list for the item selected in the Quick View panel"
 msgstr "Sök i huvudfönstrets boklista efter den markerade posten i snabbvisningspanelen"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:1076
+#: ../../../__w/calibre/calibre/manual/gui.rst:1086
 msgid ":kbd:`F5`"
 msgstr ":kbd:`F5`"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:1077
+#: ../../../__w/calibre/calibre/manual/gui.rst:1087
 msgid "Re-apply the current sort"
 msgstr "Tillämpa den aktuella sorteringen igen"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:1078
+#: ../../../__w/calibre/calibre/manual/gui.rst:1088
 msgid ":kbd:`Ctrl+Q`"
 msgstr ":kbd:`Ctrl+Q`"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:1079
+#: ../../../__w/calibre/calibre/manual/gui.rst:1089
 msgid "Quit calibre"
 msgstr "Avsluta calibre"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:1080
+#: ../../../__w/calibre/calibre/manual/gui.rst:1090
 msgid ":kbd:`X`"
 msgstr ":kbd:`X`"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:1081
+#: ../../../__w/calibre/calibre/manual/gui.rst:1091
 msgid "Toggle auto scroll of the book list"
 msgstr "Växla automatisk rullning av boklistan"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:1082
+#: ../../../__w/calibre/calibre/manual/gui.rst:1092
 msgid ":kbd:`Ctrl+Alt+Shift+F`"
 msgstr ":kbd:`Ctrl+Alt+Skift+F`"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:1083
+#: ../../../__w/calibre/calibre/manual/gui.rst:1093
 msgid ""
 "Restrict the displayed books to only those books that are in a category "
 "currently displayed in the :guilabel:`Tag browser`"
 msgstr "Begränsa de visade böckerna till endast de böcker som finns i en kategori som för närvarande visas i :guilabel:`Taggbläddraren`"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:1085
+#: ../../../__w/calibre/calibre/manual/gui.rst:1095
 msgid ":kbd:`B`"
 msgstr ":kbd:`B`"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:1086
+#: ../../../__w/calibre/calibre/manual/gui.rst:1096
 msgid ""
 "Browse annotations (highlights and bookmarks) made in the calibre E-book "
 "viewer for all books in the library"
 msgstr "Bläddra bland noteringar (markeringar och bokmärken) som har gjorts i calibres e-bokvisare för alla böcker i biblioteket"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:1087
+#: ../../../__w/calibre/calibre/manual/gui.rst:1097
 msgid ":kbd:`Ctrl+Shift+N`"
 msgstr ":kbd:`Ctrl+Skift+N`"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:1088
+#: ../../../__w/calibre/calibre/manual/gui.rst:1098
 msgid "Browse notes associated with authors/series/tags/etc."
 msgstr "Bläddra bland anteckningar associerade med författare/serier/taggar/etc."
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:1089
+#: ../../../__w/calibre/calibre/manual/gui.rst:1099
 msgid ":kbd:`Alt+Shift+L`"
 msgstr ":kbd:`Alt+Skift+L`"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:1090
+#: ../../../__w/calibre/calibre/manual/gui.rst:1100
 msgid "Toggle the layout between wide and narrow views"
 msgstr "Växla layouten mellan breda och smala vyer"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:1091
+#: ../../../__w/calibre/calibre/manual/gui.rst:1101
 msgid ":kbd:`Ctrl+Alt+P`"
 msgstr ":kbd:`Ctrl+Alt+P`"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:1092
+#: ../../../__w/calibre/calibre/manual/gui.rst:1102
 msgid "Switch to previous library, if any"
 msgstr "Byt till föregående bibliotek, om det finns något"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:1093
+#: ../../../__w/calibre/calibre/manual/gui.rst:1103
 msgid ":kbd:`Ctrl+Alt+Shift+P`"
 msgstr ":kbd:`Ctrl+Alt+Skift+P`"
 
-#: ../../../__w/calibre/calibre/manual/gui.rst:1094
+#: ../../../__w/calibre/calibre/manual/gui.rst:1104
 msgid "Switch to previous virtual library, if any"
 msgstr "Byt till föregående virtuella bibliotek, om det finns något"

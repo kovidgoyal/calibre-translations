@@ -18,7 +18,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: calibre\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-16 23:02+0000\n"
+"POT-Creation-Date: 2026-12-31 07:12+0000\n"
 "PO-Revision-Date: 2014-06-17 08:35+0000\n"
 "Last-Translator: Sofie Sundberg <filaes@gmail.com>, 2018\n"
 "Language-Team: Swedish (http://app.transifex.com/calibre/calibre/language/sv/)\n"
@@ -640,7 +640,7 @@ msgid ""
 "value in the file. With apply_null all null fields are removed, otherwise "
 "only those in null_fields, which uses the names of the fields in Metadata, "
 "such as comments, tags or languages."
-msgstr ""
+msgstr "Returnera en funktion som används när ett fält har värdet null i de metadata som skrivs. Funktionen anger om metadataskrivaren ska ta bort fältet från filen eller behålla det befintliga värdet. Om apply_null är aktiverat tas alla fält med värdet null bort. Annars tas bara de fält med värdet null som anges i null_fields bort. I null_fields används fältnamnen i Metadata, till exempel comments, tags eller languages."
 
 #: ../../../__w/calibre/calibre/manual/plugins.rst:56
 msgid "Catalog plugins"
@@ -783,7 +783,7 @@ msgstr "En lista med :class:`Option`-objekt. De används för att automatiskt sk
 #: of calibre.ebooks.metadata.sources.base.Source.config_help_message:1
 msgid ""
 "A string that is displayed at the top of the config widget for this plugin"
-msgstr "En sträng som visas högst upp på gränssnittskomponenten för denna insticksmodul"
+msgstr "En sträng som visas högst upp i insticksmodulens inställningspanel"
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/metadata/sources/base.pydocstring
 #: of calibre.ebooks.metadata.sources.base.Source.can_get_multiple_covers:1
@@ -805,14 +805,16 @@ msgid ""
 msgstr "Om värdet är True och denna källa returnerar flera resultat för en förfrågan, varav vissa har ISBN och andra saknar det, ignoreras resultaten utan ISBN"
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/metadata/sources/base.pydocstring
-#: of calibre.ebooks.metadata.sources.base.Source.uses_camoufox_worker:1
+#: of calibre.ebooks.metadata.sources.base.Source.uses_camoucat_worker:1
 msgid ""
-"If set to True this source uses the Camoufox browser shared by all metadata "
+"If set to True this source uses the Camoucat browser shared by all metadata "
 "downloads, see :mod:`calibre.web.automate.metadata`, which is then started "
 "before metadata is downloaded, so that it is ready in time. Such sources are"
 " also waited for longer after the first result from any source arrives, "
-"since downloading with a browser is slow."
-msgstr "Om detta sätts till True använder källan Camoufox-webbläsaren som delas av alla metadatahämtningar, se :mod:`calibre.web.automate.metadata`. Webbläsaren startas då innan metadata hämtas, så att den är redo i tid. När det första resultatet från någon källa kommer in väntar programmet också längre på sådana källor, eftersom hämtning med en webbläsare går långsamt."
+"since downloading with a browser is slow. The browser was formerly known as "
+"Camoufox and uses_camoufox_worker, the old name of this attribute, is still "
+"honoured."
+msgstr "Om värdet är True använder källan webbläsaren Camoucat som delas av alla metadatahämtningar, se :mod:`calibre.web.automate.metadata`. Webbläsaren startas då innan metadata hämtas, så att den är redo i tid. När det första resultatet från någon källa kommer in väntar calibre också längre på svar från sådana källor, eftersom det tar tid att hämta metadata med en webbläsare. Webbläsaren hette tidigare Camoufox och attributets tidigare namn, uses_camoufox_worker, fungerar fortfarande."
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/metadata/sources/base.pydocstring
 #: of calibre.ebooks.metadata.sources.base.Source.dl_time_spent:1
@@ -826,7 +828,7 @@ msgstr "Antalet sekunder som den senaste körningen av identify() tog, anges av 
 msgid ""
 "Return False if your plugin needs to be configured before it can be used. "
 "For example, it might need a username/password/API key."
-msgstr "Returnera False om din insticksmodul måste anpassas innan den kan användas. Till exempel kan den behöva ett användarnamn/lösenord/API-nyckel."
+msgstr "Returnera False om insticksmodulen måste anpassas innan den kan användas. Den kan till exempel behöva ett användarnamn, ett lösenord eller en API-nyckel."
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/metadata/sources/base.pydocstring
 #: of calibre.ebooks.metadata.sources.base.Source.get_author_tokens:1
@@ -961,60 +963,61 @@ msgstr "Om metadatakällan också tillhandahåller omslag bör omslagets URL cac
 msgid ""
 "Every Metadata object put into result_queue by this method must have a "
 "`source_relevance` attribute that is an integer indicating the order in "
-"which the results were returned by the metadata source for this query. This "
-"integer will be used by :meth:`compare_identify_results`. If the order is "
-"unimportant, set it to zero for every result."
-msgstr "Varje Metadata-objekt som denna metod placerar i result_queue måste ha attributet `source_relevance`. Det ska vara ett heltal som anger i vilken ordning metadatakällan returnerade resultaten för sökfrågan. Heltalet används av :meth:`compare_identify_results`. Om ordningen saknar betydelse anger du noll för alla resultat."
+"which the results were returned by the metadata source for this query. The "
+"default sort key uses this integer as the final tie-breaker. See "
+":meth:`identify_results_keygen`. If the order is unimportant, set it to zero"
+" for every result."
+msgstr "Varje Metadata-objekt som den här metoden placerar i result_queue måste ha attributet `source_relevance`. Värdet ska vara ett heltal som anger i vilken ordning metadatakällan returnerade resultaten för sökfrågan. I standardsorteringen används heltalet för att skilja mellan resultat som i övrigt är likvärdiga. Se :meth:`identify_results_keygen`. Om ordningen saknar betydelse anger du noll för alla resultat."
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/metadata/sources/base.pydocstring
-#: of calibre.ebooks.metadata.sources.base.Source.identify:19
+#: of calibre.ebooks.metadata.sources.base.Source.identify:20
 msgid ""
 "Make sure that any cover/ISBN mapping information is cached before the "
 "Metadata object is put into result_queue."
 msgstr "Se till att all information om kopplingen mellan omslag och ISBN cachelagras innan Metadata-objektet placeras i result_queue."
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/metadata/sources/base.pydocstring
-#: of calibre.ebooks.metadata.sources.base.Source.identify:22
+#: of calibre.ebooks.metadata.sources.base.Source.identify:23
 msgid "A log object, use it to output debugging information/errors"
 msgstr "Ett loggobjekt som används för att skriva felsökningsinformation och fel"
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/metadata/sources/base.pydocstring
-#: of calibre.ebooks.metadata.sources.base.Source.identify:23
+#: of calibre.ebooks.metadata.sources.base.Source.identify:24
 msgid ""
 "A result Queue, results should be put into it. Each result is a Metadata "
 "object"
 msgstr "En resultatkö (Queue) där resultaten ska placeras. Varje resultat är ett Metadata-objekt."
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/metadata/sources/base.pydocstring
-#: of calibre.ebooks.metadata.sources.base.Source.identify:25
+#: of calibre.ebooks.metadata.sources.base.Source.identify:26
 msgid ""
 "If abort.is_set() returns True, abort further processing and return as soon "
 "as possible"
 msgstr "Om abort.is_set() returnerar True ska du avbryta fortsatt bearbetning och returnera så snart som möjligt"
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/metadata/sources/base.pydocstring
-#: of calibre.ebooks.metadata.sources.base.Source.identify:27
+#: of calibre.ebooks.metadata.sources.base.Source.identify:28
 msgid "The title of the book, can be None"
 msgstr "Titeln på boken, kan vara None"
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/metadata/sources/base.pydocstring
-#: of calibre.ebooks.metadata.sources.base.Source.identify:28
+#: of calibre.ebooks.metadata.sources.base.Source.identify:29
 msgid "A list of authors of the book, can be None"
 msgstr "En lista med bokens författare, kan vara None"
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/metadata/sources/base.pydocstring
-#: of calibre.ebooks.metadata.sources.base.Source.identify:29
+#: of calibre.ebooks.metadata.sources.base.Source.identify:30
 msgid "A dictionary of other identifiers, most commonly {'isbn':'1234...'}"
 msgstr "En uppslagstabell med andra identifierare, oftast {'isbn':'1234...'}"
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/metadata/sources/base.pydocstring
-#: of calibre.ebooks.metadata.sources.base.Source.identify:31
+#: of calibre.ebooks.metadata.sources.base.Source.identify:32
 msgid ""
 "Timeout in seconds, no network request should hang for longer than timeout."
 msgstr "Tidsgräns i sekunder. Ingen nätverksförfrågan ska få ta längre tid än så."
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/metadata/sources/base.pydocstring
-#: of calibre.ebooks.metadata.sources.base.Source.identify:33
+#: of calibre.ebooks.metadata.sources.base.Source.identify:34
 msgid ""
 "None if no errors occurred, otherwise a unicode representation of the error "
 "suitable for showing to the user"
@@ -1106,13 +1109,9 @@ msgstr "Föredra resultat med längre kommentarer. Kommentarernas längd grupper
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/metadata/sources/base.pydocstring
 #: of calibre.ebooks.metadata.sources.base.InternalMetadataCompareKeyGen:22
 msgid ""
-"Use the relevance of the result as reported by the metadata source's search"
-msgstr "Använd den relevans som anges av metadatakällans"
-
-#: ../../../__w/calibre/calibre/src/calibre/ebooks/metadata/sources/base.pydocstring
-#: of calibre.ebooks.metadata.sources.base.InternalMetadataCompareKeyGen:23
-msgid "engine"
-msgstr "sökmotor"
+"Use the relevance of the result as reported by the metadata source's search "
+"engine"
+msgstr "Använd den relevans som metadatakällans sökmotor anger för resultatet"
 
 #: ../../../__w/calibre/calibre/manual/plugins.rst:78
 msgid "Conversion plugins"
@@ -1124,7 +1123,7 @@ msgid ""
 "InputFormatPlugins are responsible for converting a document into "
 "HTML+OPF+CSS+etc. The results of the conversion *must* be encoded in UTF-8. "
 "The main action happens in :meth:`convert`."
-msgstr "InputFormatPlugins ansvarar för att konvertera ett dokument till HTML+OPF+CSS+etc. Resultatet av konverteringen *måste* kodas i UTF-8. Huvudarbetet utförs i :meth:`convert`."
+msgstr "InputFormatPlugins ansvarar för att konvertera ett dokument till HTML, OPF, CSS med mera. Resultatet av konverteringen *måste* kodas i UTF-8. Huvudarbetet utförs i :meth:`convert`."
 
 #: ../../../__w/calibre/calibre/src/calibre/customize/conversion.pydocstring
 #: of calibre.customize.conversion.InputFormatPlugin.file_types:1
@@ -1346,7 +1345,7 @@ msgstr "Loggobjektet. Använd det för att skriva felsöknings- och informations
 msgid ""
 "Can be used to change the values of conversion options, as used by the "
 "conversion pipeline."
-msgstr "Kan användas för att ändra värdena för konverteringsalternativ, som används av konverteringsprocessen."
+msgstr "Kan användas för att ändra värdena för de alternativ som används under konverteringen."
 
 #: ../../../__w/calibre/calibre/src/calibre/customize/conversion.pydocstring
 #: of
@@ -1617,7 +1616,7 @@ msgstr "Denna metod anropas periodiskt av användargränssnittet, så se till at
 #: ../../../__w/calibre/calibre/src/calibre/devices/interface.pydocstring of
 #: calibre.devices.interface.DevicePlugin.detect_managed_devices:13
 msgid "Set of USB devices found on the system."
-msgstr "Uppsättning av USB-enheter hittade på systemet."
+msgstr "En mängd med de USB-enheter som har hittats i systemet."
 
 #: ../../../__w/calibre/calibre/src/calibre/devices/interface.pydocstring of
 #: calibre.devices.interface.DevicePlugin.detect_managed_devices:15
@@ -1797,8 +1796,8 @@ msgstr "Ange en funktion för att rapportera förloppsinformation."
 #: calibre.devices.interface.DevicePlugin.get_device_information:1
 #: ../../../__w/calibre/calibre/src/calibre/devices/usbms/driver.pydocstring
 #: of calibre.devices.usbms.driver.USBMS.get_device_information:1
-msgid "Ask device for device information. See L{DeviceInfoQuery}."
-msgstr "Begär enhetsinformation från enheten. Se L{DeviceInfoQuery}."
+msgid "Return information about the device."
+msgstr "Returnera information om enheten."
 
 #: ../../../__w/calibre/calibre/src/calibre/devices/interface.pydocstring of
 #: calibre.devices.interface.DevicePlugin.get_device_information:3
@@ -2161,7 +2160,7 @@ msgid ""
 "__init__ can be called multiple times, but only one instance will have this "
 "method called. This method is called on the device thread, not the GUI "
 "thread."
-msgstr "Anropas när calibre startar enheten. Utför den initiering som behövs. Flera instanser av klassen kan skapas, så __init__ kan anropas flera gånger, men denna metod anropas endast för en instans. Anropet sker i enhetstråden, inte i användargränssnittets tråd."
+msgstr "Anropas när calibre startar enhetsdrivrutinen. Utför den initiering som behövs. Flera instanser av klassen kan skapas, så __init__ kan anropas flera gånger, men den här metoden anropas bara för en av instanserna. Anropet sker i enhetstråden, inte i användargränssnittets tråd."
 
 #: ../../../__w/calibre/calibre/src/calibre/devices/interface.pydocstring of
 #: calibre.devices.interface.DevicePlugin.shutdown:1
@@ -2914,7 +2913,7 @@ msgid ""
 "Test it for validity with index.isValid() and get the underlying TagTreeItem"
 " object with index.data(Qt.ItemDataRole.UserRole). Any action objects "
 "yielded by this method will be added to the context menu."
-msgstr ""
+msgstr "Anropas när snabbmenyn visas i taggbläddraren. ``index`` är det QModelIndex-objekt som pekar på den post i taggbläddraren som användaren högerklickade på. Kontrollera att indexet är giltigt med index.isValid() och hämta det underliggande TagTreeItem-objektet med index.data(Qt.ItemDataRole.UserRole). Alla åtgärdsobjekt som metoden genererar läggs till i snabbmenyn."
 
 #: ../../../__w/calibre/calibre/src/calibre/gui2/actions/__init__.pydocstring
 #: of calibre.gui2.actions.InterfaceAction.shutting_down:1
@@ -2989,7 +2988,7 @@ msgstr "Namnet som visas för användaren för denna insticksmodul"
 #: ../../../__w/calibre/calibre/src/calibre/customize/__init__.pydocstring of
 #: calibre.customize.PreferencesPlugin.icon:1
 msgid "The icon for this plugin, should be an absolute path"
-msgstr "Ikonen för denna insticksmodul bör vara en absolut sökväg"
+msgstr "Ange den absoluta sökvägen till insticksmodulens ikon"
 
 #: ../../../__w/calibre/calibre/src/calibre/customize/__init__.pydocstring of
 #: calibre.customize.PreferencesPlugin.description:1
@@ -3040,7 +3039,7 @@ msgstr "Ändra till True om och endast om metoden :meth:`restore_to_defaults` ä
 #: ../../../__w/calibre/calibre/src/calibre/gui2/preferences/__init__.pydocstring
 #: of calibre.gui2.preferences.ConfigWidgetInterface.restore_defaults_desc:1
 msgid "The tooltip for the \"Restore defaults\" button"
-msgstr "Verktygstipset för knappen \"Återställ till standardvärden\""
+msgstr "Verktygstipset för knappen ”Återställ standardvärden”"
 
 #: ../../../__w/calibre/calibre/src/calibre/gui2/preferences/__init__.pydocstring
 #: of calibre.gui2.preferences.ConfigWidgetBase.restart_critical:1

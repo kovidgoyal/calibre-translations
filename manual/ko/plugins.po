@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: calibre\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-16 23:02+0000\n"
+"POT-Creation-Date: 2026-12-31 07:12+0000\n"
 "PO-Revision-Date: 2014-06-17 08:35+0000\n"
 "Last-Translator: Junghee Lee <daemul72@gmail.com>, 2022-2023,2025\n"
 "Language-Team: Korean (http://app.transifex.com/calibre/calibre/language/ko/)\n"
@@ -796,13 +796,15 @@ msgid ""
 msgstr "True로 설정되어 있고, 이 소스가 어떤 질의에 대해 여러 결과를 반환하는데 일부에는 ISBN이 있고 일부에는 ISBN이 없다면, ISBN이 없는 결과는 무시됩니다."
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/metadata/sources/base.pydocstring
-#: of calibre.ebooks.metadata.sources.base.Source.uses_camoufox_worker:1
+#: of calibre.ebooks.metadata.sources.base.Source.uses_camoucat_worker:1
 msgid ""
-"If set to True this source uses the Camoufox browser shared by all metadata "
+"If set to True this source uses the Camoucat browser shared by all metadata "
 "downloads, see :mod:`calibre.web.automate.metadata`, which is then started "
 "before metadata is downloaded, so that it is ready in time. Such sources are"
 " also waited for longer after the first result from any source arrives, "
-"since downloading with a browser is slow."
+"since downloading with a browser is slow. The browser was formerly known as "
+"Camoufox and uses_camoufox_worker, the old name of this attribute, is still "
+"honoured."
 msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/metadata/sources/base.pydocstring
@@ -952,60 +954,61 @@ msgstr "이 메타데이터 소스가 표지도 제공한다면, 동일한 ISBN/
 msgid ""
 "Every Metadata object put into result_queue by this method must have a "
 "`source_relevance` attribute that is an integer indicating the order in "
-"which the results were returned by the metadata source for this query. This "
-"integer will be used by :meth:`compare_identify_results`. If the order is "
-"unimportant, set it to zero for every result."
-msgstr "이 메서드가 result_queue 에 넣는 모든 Metadata 객체에는 source_relevance 속성이 있어야 하며, 이는 이 질의에 대해 메타데이터 소스가 결과를 반환한 순서를 나타내는 정수입니다. 이 정수는 :meth:`compare_identify_results` 에서 사용됩니다. 순서가 중요하지 않다면 모든 결과에 대해 0으로 설정하십시오."
+"which the results were returned by the metadata source for this query. The "
+"default sort key uses this integer as the final tie-breaker. See "
+":meth:`identify_results_keygen`. If the order is unimportant, set it to zero"
+" for every result."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/metadata/sources/base.pydocstring
-#: of calibre.ebooks.metadata.sources.base.Source.identify:19
+#: of calibre.ebooks.metadata.sources.base.Source.identify:20
 msgid ""
 "Make sure that any cover/ISBN mapping information is cached before the "
 "Metadata object is put into result_queue."
 msgstr "Metadata 객체를 result_queue 에 넣기 전에 표지/ISBN 매핑 정보가 모두 캐시되었는지 확인하십시오."
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/metadata/sources/base.pydocstring
-#: of calibre.ebooks.metadata.sources.base.Source.identify:22
+#: of calibre.ebooks.metadata.sources.base.Source.identify:23
 msgid "A log object, use it to output debugging information/errors"
 msgstr "로그 객체입니다. 디버깅 정보/오류를 출력하는 데 사용하십시오."
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/metadata/sources/base.pydocstring
-#: of calibre.ebooks.metadata.sources.base.Source.identify:23
+#: of calibre.ebooks.metadata.sources.base.Source.identify:24
 msgid ""
 "A result Queue, results should be put into it. Each result is a Metadata "
 "object"
 msgstr "결과 Queue 입니다. 결과를 여기에 넣어야 합니다. 각 결과는 Metadata 객체입니다."
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/metadata/sources/base.pydocstring
-#: of calibre.ebooks.metadata.sources.base.Source.identify:25
+#: of calibre.ebooks.metadata.sources.base.Source.identify:26
 msgid ""
 "If abort.is_set() returns True, abort further processing and return as soon "
 "as possible"
 msgstr "abort.is_set() 가 True를 반환하면 추가 처리를 중단하고 가능한 한 빨리 반환하십시오."
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/metadata/sources/base.pydocstring
-#: of calibre.ebooks.metadata.sources.base.Source.identify:27
+#: of calibre.ebooks.metadata.sources.base.Source.identify:28
 msgid "The title of the book, can be None"
 msgstr "책 제목이며, None일 수 있습니다."
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/metadata/sources/base.pydocstring
-#: of calibre.ebooks.metadata.sources.base.Source.identify:28
+#: of calibre.ebooks.metadata.sources.base.Source.identify:29
 msgid "A list of authors of the book, can be None"
 msgstr "책 저자 목록이며, None일 수 있습니다."
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/metadata/sources/base.pydocstring
-#: of calibre.ebooks.metadata.sources.base.Source.identify:29
+#: of calibre.ebooks.metadata.sources.base.Source.identify:30
 msgid "A dictionary of other identifiers, most commonly {'isbn':'1234...'}"
 msgstr "기타 식별자 사전으로, 가장 흔한 예는 {'isbn':'1234...'} 입니다."
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/metadata/sources/base.pydocstring
-#: of calibre.ebooks.metadata.sources.base.Source.identify:31
+#: of calibre.ebooks.metadata.sources.base.Source.identify:32
 msgid ""
 "Timeout in seconds, no network request should hang for longer than timeout."
 msgstr "초 단위 시간 제한입니다. 어떤 네트워크 요청도 timeout 보다 오래 멈춰 있어서는 안 됩니다."
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/metadata/sources/base.pydocstring
-#: of calibre.ebooks.metadata.sources.base.Source.identify:33
+#: of calibre.ebooks.metadata.sources.base.Source.identify:34
 msgid ""
 "None if no errors occurred, otherwise a unicode representation of the error "
 "suitable for showing to the user"
@@ -1097,13 +1100,9 @@ msgstr ""
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/metadata/sources/base.pydocstring
 #: of calibre.ebooks.metadata.sources.base.InternalMetadataCompareKeyGen:22
 msgid ""
-"Use the relevance of the result as reported by the metadata source's search"
-msgstr "메타데이터 소스의 검색이 보고한 결과의 관련성을 사용합니다."
-
-#: ../../../__w/calibre/calibre/src/calibre/ebooks/metadata/sources/base.pydocstring
-#: of calibre.ebooks.metadata.sources.base.InternalMetadataCompareKeyGen:23
-msgid "engine"
-msgstr "엔진"
+"Use the relevance of the result as reported by the metadata source's search "
+"engine"
+msgstr ""
 
 #: ../../../__w/calibre/calibre/manual/plugins.rst:78
 msgid "Conversion plugins"
@@ -1788,8 +1787,8 @@ msgstr "진행률 정보를 보고할 함수를 설정합니다."
 #: calibre.devices.interface.DevicePlugin.get_device_information:1
 #: ../../../__w/calibre/calibre/src/calibre/devices/usbms/driver.pydocstring
 #: of calibre.devices.usbms.driver.USBMS.get_device_information:1
-msgid "Ask device for device information. See L{DeviceInfoQuery}."
-msgstr "장치에 장치 정보를 요청합니다. L{DeviceInfoQuery} 를 참조하십시오."
+msgid "Return information about the device."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/devices/interface.pydocstring of
 #: calibre.devices.interface.DevicePlugin.get_device_information:3

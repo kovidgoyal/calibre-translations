@@ -11,9 +11,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: calibre 9.20.0\n"
+"Project-Id-Version: calibre 9.21.100\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-16 23:02+0000\n"
+"POT-Creation-Date: 2026-12-31 07:12+0000\n"
 "PO-Revision-Date: 2017-12-15 03:02+0000\n"
 "Last-Translator: Michal Várady <miko.vaji@gmail.com>, 2026\n"
 "Language-Team: Czech (https://app.transifex.com/calibre/teams/19337/cs/)\n"
@@ -172,6 +172,9 @@ msgid ""
 " and connector punctuation such as the underscore. Use ``[a-zA-Z0-9_]`` to "
 "match only ASCII word characters"
 msgstr ""
+"Slovní znak Unicode, například písmeno, desetinná číslice, kombinační značka"
+" nebo spojovací interpunkční znak, jako je podtržítko. Chcete-li hledat "
+"pouze slovní znaky ASCII, použijte ``[a-zA-Z0-9_]``"
 
 #: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:65
 msgid "``\\W``"
@@ -190,6 +193,8 @@ msgid ""
 "Any whitespace character, including space, non-breaking space, tab, carriage"
 " return and line feed (newline)"
 msgstr ""
+"Libovolný prázdný znak, například mezera, nezalomitelná mezera, tabulátor, "
+"znak návratu vozíku nebo znak posunu řádku (nový řádek)"
 
 #: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:70
 msgid "``\\S``"
@@ -201,13 +206,16 @@ msgstr "Libovolný znak, který není „prázdný znak“"
 
 #: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:72
 msgid "``\\h``"
-msgstr ""
+msgstr "``\\h``"
 
 #: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:72
 msgid ""
 "Horizontal whitespace, such as space, non-breaking space and tab, but not "
 "line breaks. Useful to replace spaces while preserving line breaks"
 msgstr ""
+"Vodorovné prázdné znaky, například mezera, nezalomitelná mezera nebo "
+"tabulátor, ale ne konce řádků. Hodí se k nahrazování mezer se zachováním "
+"konců řádků"
 
 #: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:75
 msgid "``.``"
@@ -375,6 +383,14 @@ msgid ""
 " text ``\"Blabla\" Blabla`` gives ``\"Blabla\"X X`` rather than ``\"Blabla\""
 " X``. Use Method 1 to exclude text from replacement."
 msgstr ""
+"zachytí Blabla v řetězcích Blabla nebo \"Blabla or Blabla\", ale ne v "
+"řetězci \"Blabla\". Na rozdíl od metody 1 však i první alternativa najde "
+"shodu: ``\\K`` posune začátek shody až na její konec, takže bezprostředně za"
+" vyloučeným textem zůstane prázdná shoda. Tato metoda se proto nehodí k "
+"nahrazování textu. Pokud například použijete :guilabel:`Nahradit vše` s "
+"náhradou ``X`` v textu ``\"Blabla\" Blabla``, dostanete ``\"Blabla\"X X`` "
+"místo ``\"Blabla\" X``. Chcete-li při nahrazování část textu vyloučit, "
+"použijte metodu 1."
 
 #: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:148
 msgid "Anchors"
@@ -400,6 +416,11 @@ msgid ""
 "match ``the surd`` or ``(surd)`` but not ``absurd``. To require a preceding "
 "whitespace character, use ``(?<=\\s)surd``."
 msgstr ""
+"Označuje hranici slova, tedy přechod mezi slovním znakem (viz ``\\w`` výše) "
+"a znakem, který není součástí slova, například mezerou nebo interpunkčním "
+"znaménkem. Žádný znak přitom do shody nezahrne. Například ``\\bsurd`` najde "
+"shodu v ``the surd`` nebo ``(surd)``, ale ne v ``absurd``. Chcete-li "
+"vyžadovat prázdný znak před hledaným textem, použijte ``(?<=\\s)surd``."
 
 #: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:160
 msgid "``^``"
@@ -623,6 +644,14 @@ msgid ""
 "prose, you can mark the text to search in, and search only within the "
 ":guilabel:`Marked text`."
 msgstr ""
+"Na konci vzoru se tento zápis snaží zabránit výběru textu uvnitř značky nebo"
+" stylu vloženého do souboru. Jde jen o heuristiku: levá složená závorka "
+"ukončí hledání vpřed, ještě než dosáhne uzavíracího oddělovače. Například "
+"vzor ``red(?![^<>{}]*[>}])`` přesto najde ``red`` v selektoru CSS ``.red { "
+"font-weight: bold; }`` i v atributu značky ``<p title=\"red {sample}\">``. "
+"Než tedy použijete :guilabel:`Nahradit vše` v celém souboru, zkontrolujte "
+"shody. Chcete-li nahrazovat jen v běžném textu, můžete tento text označit a "
+"omezit hledání na :guilabel:`Označený text`."
 
 #: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:258
 msgid ""
@@ -750,6 +779,9 @@ msgid ""
 " braces specify a repetition count and the pattern matches ``xx``. To search"
 " for the literal text ``x{2}``, use ``x\\{2\\}``."
 msgstr ""
+"Výjimkou je zápis počtu opakování. Ve vzoru ``x{2}`` udávají složené závorky"
+" počet opakování a vzoru odpovídá ``xx``. Chcete-li vyhledat doslovný text "
+"``x{2}``, použijte ``x\\{2\\}``."
 
 #: ../../../__w/calibre/calibre/manual/regexp_quick_reference.rst:330
 msgid ""

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: calibre\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-16 23:02+0000\n"
+"POT-Creation-Date: 2026-12-31 07:12+0000\n"
 "PO-Revision-Date: 2014-06-17 08:35+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Tamil (http://app.transifex.com/calibre/calibre/language/ta/)\n"
@@ -794,13 +794,15 @@ msgid ""
 msgstr "உண்மை என அமைக்கப்பட்டால், இந்த மூலமானது வினவலுக்கு பல முடிவுகளைத் தருகிறது, அவற்றில் சில ஐ.எச்.பி.என் -கள் உள்ளன, அவற்றில் சில இல்லை, ஐ.எச்.பி.என்.எச் இல்லாத முடிவுகள் புறக்கணிக்கப்படும்"
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/metadata/sources/base.pydocstring
-#: of calibre.ebooks.metadata.sources.base.Source.uses_camoufox_worker:1
+#: of calibre.ebooks.metadata.sources.base.Source.uses_camoucat_worker:1
 msgid ""
-"If set to True this source uses the Camoufox browser shared by all metadata "
+"If set to True this source uses the Camoucat browser shared by all metadata "
 "downloads, see :mod:`calibre.web.automate.metadata`, which is then started "
 "before metadata is downloaded, so that it is ready in time. Such sources are"
 " also waited for longer after the first result from any source arrives, "
-"since downloading with a browser is slow."
+"since downloading with a browser is slow. The browser was formerly known as "
+"Camoufox and uses_camoufox_worker, the old name of this attribute, is still "
+"honoured."
 msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/metadata/sources/base.pydocstring
@@ -950,60 +952,61 @@ msgstr "இந்த மேனிலை தரவு மூலமும் அ�
 msgid ""
 "Every Metadata object put into result_queue by this method must have a "
 "`source_relevance` attribute that is an integer indicating the order in "
-"which the results were returned by the metadata source for this query. This "
-"integer will be used by :meth:`compare_identify_results`. If the order is "
-"unimportant, set it to zero for every result."
-msgstr "இந்த முறையால் result_queeue க்குள் செலுத்தப்படும் ஒவ்வொரு மேனிலை தரவு பொருளும் `மூல_ரீதன்ச்` பண்புக்கூறைக் கொண்டிருக்க வேண்டும், இது இந்த வினவலுக்கான மேனிலை தரவு மூலத்தால் முடிவுகள் திருப்பித் தரப்பட்ட வரிசையைக் குறிக்கும் ஒரு முழு எண்ணாக இருக்க வேண்டும். இந்த முழு எண் பயன்படுத்தப்படும்: meth: `copare_identify_results`. ஆர்டர் முக்கியமற்றதாக இருந்தால், ஒவ்வொரு முடிவுக்கும் அதை பூச்சியமாக அமைக்கவும்."
+"which the results were returned by the metadata source for this query. The "
+"default sort key uses this integer as the final tie-breaker. See "
+":meth:`identify_results_keygen`. If the order is unimportant, set it to zero"
+" for every result."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/metadata/sources/base.pydocstring
-#: of calibre.ebooks.metadata.sources.base.Source.identify:19
+#: of calibre.ebooks.metadata.sources.base.Source.identify:20
 msgid ""
 "Make sure that any cover/ISBN mapping information is cached before the "
 "Metadata object is put into result_queue."
 msgstr "மேனிலை தரவு பொருள் result_queue இல் வைக்கப்படுவதற்கு முன்பு எந்தவொரு கவர்/isbn மேப்பிங் தகவல்களும் தற்காலிக சேமிப்பு செய்யப்படுவதை உறுதிசெய்க."
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/metadata/sources/base.pydocstring
-#: of calibre.ebooks.metadata.sources.base.Source.identify:22
+#: of calibre.ebooks.metadata.sources.base.Source.identify:23
 msgid "A log object, use it to output debugging information/errors"
 msgstr "ஒரு பதிவு பொருள், பிழைத்திருத்த தகவல்/பிழைகளை வெளியிடுவதற்கு இதைப் பயன்படுத்தவும்"
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/metadata/sources/base.pydocstring
-#: of calibre.ebooks.metadata.sources.base.Source.identify:23
+#: of calibre.ebooks.metadata.sources.base.Source.identify:24
 msgid ""
 "A result Queue, results should be put into it. Each result is a Metadata "
 "object"
 msgstr "முடிவு வரிசை, முடிவுகள் அதில் வைக்கப்பட வேண்டும். ஒவ்வொரு முடிவும் ஒரு மேனிலை தரவு பொருள்"
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/metadata/sources/base.pydocstring
-#: of calibre.ebooks.metadata.sources.base.Source.identify:25
+#: of calibre.ebooks.metadata.sources.base.Source.identify:26
 msgid ""
 "If abort.is_set() returns True, abort further processing and return as soon "
 "as possible"
 msgstr "abort.is_set () உண்மையாக இருந்தால், மேலும் செயலாக்கத்தை நிறுத்தி, விரைவில் திரும்பவும்"
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/metadata/sources/base.pydocstring
-#: of calibre.ebooks.metadata.sources.base.Source.identify:27
+#: of calibre.ebooks.metadata.sources.base.Source.identify:28
 msgid "The title of the book, can be None"
 msgstr "புத்தகத்தின் தலைப்பு, எதுவும் இருக்க முடியாது"
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/metadata/sources/base.pydocstring
-#: of calibre.ebooks.metadata.sources.base.Source.identify:28
+#: of calibre.ebooks.metadata.sources.base.Source.identify:29
 msgid "A list of authors of the book, can be None"
 msgstr "புத்தகத்தின் ஆசிரியர்களின் பட்டியல், எதுவும் இருக்க முடியாது"
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/metadata/sources/base.pydocstring
-#: of calibre.ebooks.metadata.sources.base.Source.identify:29
+#: of calibre.ebooks.metadata.sources.base.Source.identify:30
 msgid "A dictionary of other identifiers, most commonly {'isbn':'1234...'}"
 msgstr "பிற அடையாளங்காட்டிகளின் அகராதி, பொதுவாக {'isbn': '1234 ...'}"
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/metadata/sources/base.pydocstring
-#: of calibre.ebooks.metadata.sources.base.Source.identify:31
+#: of calibre.ebooks.metadata.sources.base.Source.identify:32
 msgid ""
 "Timeout in seconds, no network request should hang for longer than timeout."
 msgstr "விநாடிகளில் நேரம் முடிந்தது, எந்த பிணைய கோரிக்கையும் காலக்கெடுவை விட நீண்ட நேரம் தொங்கக்கூடாது."
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/metadata/sources/base.pydocstring
-#: of calibre.ebooks.metadata.sources.base.Source.identify:33
+#: of calibre.ebooks.metadata.sources.base.Source.identify:34
 msgid ""
 "None if no errors occurred, otherwise a unicode representation of the error "
 "suitable for showing to the user"
@@ -1095,13 +1098,9 @@ msgstr ""
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/metadata/sources/base.pydocstring
 #: of calibre.ebooks.metadata.sources.base.InternalMetadataCompareKeyGen:22
 msgid ""
-"Use the relevance of the result as reported by the metadata source's search"
-msgstr "மேனிலை தரவு மூலத்தின் தேடலால் அறிவிக்கப்பட்ட முடிவின் பொருத்தத்தைப் பயன்படுத்தவும்"
-
-#: ../../../__w/calibre/calibre/src/calibre/ebooks/metadata/sources/base.pydocstring
-#: of calibre.ebooks.metadata.sources.base.InternalMetadataCompareKeyGen:23
-msgid "engine"
-msgstr "இயந்திரம்"
+"Use the relevance of the result as reported by the metadata source's search "
+"engine"
+msgstr ""
 
 #: ../../../__w/calibre/calibre/manual/plugins.rst:78
 msgid "Conversion plugins"
@@ -1786,8 +1785,8 @@ msgstr "முன்னேற்ற தகவல்களைப் புகா�
 #: calibre.devices.interface.DevicePlugin.get_device_information:1
 #: ../../../__w/calibre/calibre/src/calibre/devices/usbms/driver.pydocstring
 #: of calibre.devices.usbms.driver.USBMS.get_device_information:1
-msgid "Ask device for device information. See L{DeviceInfoQuery}."
-msgstr "சாதன தகவல்களுக்கு சாதனத்தைக் கேளுங்கள். l {DeviceInfoQuery} ஐப் பார்க்கவும்."
+msgid "Return information about the device."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/devices/interface.pydocstring of
 #: calibre.devices.interface.DevicePlugin.get_device_information:3

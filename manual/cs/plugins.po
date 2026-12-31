@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: calibre\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-16 23:02+0000\n"
+"POT-Creation-Date: 2026-12-31 07:12+0000\n"
 "PO-Revision-Date: 2014-06-17 08:35+0000\n"
 "Last-Translator: Michal Várady <miko.vaji@gmail.com>, 2026\n"
 "Language-Team: Czech (http://app.transifex.com/calibre/calibre/language/cs/)\n"
@@ -172,7 +172,7 @@ msgid ""
 "(``'*'``). Within each group, plugins are run in order of decreasing "
 "priority. The highest possible priority is ``sys.maxsize``. Default priority"
 " is 1."
-msgstr ""
+msgstr "Pokud pro daný typ souboru existuje více modulů, spouštějí se v sestupném pořadí podle priority. Moduly s vyšší prioritou se spustí dříve. U :class:`FileTypePlugin` se nejprve spustí moduly registrované pro konkrétní typ souboru a potom moduly registrované pro všechny typy (``'*'``). V každé skupině se moduly spouštějí od nejvyšší priority. Nejvyšší možná priorita je ``sys.maxsize``. Výchozí priorita je 1."
 
 #: ../../../__w/calibre/calibre/src/calibre/customize/__init__.pydocstring of
 #: calibre.customize.Plugin.minimum_calibre_version:1
@@ -402,7 +402,7 @@ msgid ""
 "types. Plugins registered for '*' are run after plugins registered for the "
 "specific file type, regardless of :attr:`Plugin.priority`. For example: "
 "``{'lit', 'mobi', 'prc'}``"
-msgstr ""
+msgstr "Sada typů souborů, pro které se má tento modul spouštět. Pro všechny typy použijte '*'. Moduly registrované pro '*' se spouštějí až po modulech pro konkrétní typ souboru bez ohledu na :attr:`Plugin.priority`. Například: ``{'lit', 'mobi', 'prc'}``"
 
 #: ../../../__w/calibre/calibre/src/calibre/customize/__init__.pydocstring of
 #: calibre.customize.FileTypePlugin.on_import:1
@@ -546,7 +546,7 @@ msgid ""
 "when the book is first added to calibre. It is called once for every newly "
 "created book record, regardless of :attr:`file_types` and the formats the "
 "book has, which can be none."
-msgstr ""
+msgstr "Volá se po přidání knihy do databáze. Na rozdíl od ní se metoda :meth:`postimport` volá po přidání jediného souboru knihy k záznamu. Metoda postadd() se volá pouze při prvním vytvoření celého záznamu knihy, který může mít více souborů. Hodí se k úpravě záznamu v databázi při prvním přidání knihy do calibre. Pro každý nově vytvořený záznam knihy se volá jednou bez ohledu na :attr:`file_types` a na formáty knihy. Kniha nemusí mít žádný formát."
 
 #: ../../../__w/calibre/calibre/src/calibre/customize/__init__.pydocstring of
 #: calibre.customize.FileTypePlugin.postadd:11
@@ -601,12 +601,12 @@ msgstr "Typ souboru. Je zaručeno, že jde o jednu z položek v :attr:`file_type
 #: ../../../__w/calibre/calibre/src/calibre/customize/__init__.pydocstring of
 #: calibre.customize.MetadataWriterPlugin.set_metadata:7
 msgid "A :class:`calibre.ebooks.metadata.book.base.Metadata` object"
-msgstr ""
+msgstr "Objekt :class:`calibre.ebooks.metadata.book.base.Metadata`"
 
 #: ../../../__w/calibre/calibre/src/calibre/customize/__init__.pydocstring of
 #: calibre.customize.MetadataWriterPlugin:1
 msgid "A plugin that implements writing metadata to a set of file types."
-msgstr ""
+msgstr "Modul, který zapisuje metadata do souborů určité sady typů."
 
 #: ../../../__w/calibre/calibre/src/calibre/customize/__init__.pydocstring of
 #: calibre.customize.MetadataWriterPlugin.null_fields:1
@@ -614,7 +614,7 @@ msgid ""
 "The fields to remove from the file if they are null in the metadata being "
 "written, as with apply_null but only for these fields. See "
 ":func:`calibre.ebooks.metadata.null_remover`."
-msgstr ""
+msgstr "Pole, která se mají ze souboru odstranit, pokud je jejich hodnota v zapisovaných metadatech null. Funguje podobně jako apply_null, ale jen pro uvedená pole. Viz :func:`calibre.ebooks.metadata.null_remover`."
 
 #: ../../../__w/calibre/calibre/src/calibre/customize/__init__.pydocstring of
 #: calibre.customize.MetadataWriterPlugin.set_metadata:1
@@ -622,7 +622,7 @@ msgid ""
 "Set metadata for the file represented by stream (a file like object that "
 "supports reading, writing and seeking). Raise an exception when there is an "
 "error with the input data."
-msgstr ""
+msgstr "Nastaví metadata souboru reprezentovaného objektem stream, který se chová jako soubor a podporuje čtení, zápis a změnu pozice. Pokud jsou vstupní data chybná, vyvolá výjimku."
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/metadata/__init__.pydocstring
 #: of calibre.ebooks.metadata.null_remover:1
@@ -632,7 +632,7 @@ msgid ""
 "value in the file. With apply_null all null fields are removed, otherwise "
 "only those in null_fields, which uses the names of the fields in Metadata, "
 "such as comments, tags or languages."
-msgstr ""
+msgstr "Vrátí funkci, která při zápisu metadat určuje, zda se má pole s hodnotou null ze souboru odstranit namísto zachování stávající hodnoty. Při použití apply_null se odstraní všechna pole s hodnotou null. Jinak se odstraní jen pole uvedená v null_fields, kde se používají názvy polí objektu Metadata, například comments, tags nebo languages."
 
 #: ../../../__w/calibre/calibre/manual/plugins.rst:56
 msgid "Catalog plugins"
@@ -655,12 +655,12 @@ msgstr "Výstupní typ souboru, pro který se má tento modul spustit. Napříkl
 msgid ""
 "CLI parser options specific to this plugin, declared as `namedtuple` "
 "`Option`::"
-msgstr ""
+msgstr "Volby analyzátoru příkazového řádku pro tento modul, deklarované jako `namedtuple` s názvem `Option`::"
 
 #: ../../../__w/calibre/calibre/src/calibre/customize/__init__.pydocstring of
 #: calibre.customize.CatalogPlugin.cli_options:9
 msgid "cli_options are parsed in calibre.db.cli.cmd_catalog:option_parser()"
-msgstr ""
+msgstr "Volby cli_options se zpracují v calibre.db.cli.cmd_catalog:option_parser()"
 
 #: ../../../__w/calibre/calibre/src/calibre/customize/__init__.pydocstring of
 #: calibre.customize.CatalogPlugin.initialize:1
@@ -677,14 +677,14 @@ msgid ""
 "catalog in the format specified in file_types and write the finished catalog"
 " to ``path_to_output``. If an error is encountered it should raise an "
 "Exception."
-msgstr ""
+msgstr "Spustí modul. Metodu musejí implementovat podtřídy. Musí vytvořit katalog ve formátu uvedeném v file_types a hotový katalog zapsat do ``path_to_output``. Pokud dojde k chybě, měla by vyvolat výjimku Exception."
 
 #: ../../../__w/calibre/calibre/src/calibre/customize/__init__.pydocstring of
 #: calibre.customize.CatalogPlugin.run:7
 msgid ""
 "You can use the :meth:`temporary_file` method to create intermediate files, "
 "but the finished catalog must be written to ``path_to_output``."
-msgstr ""
+msgstr "Metodu :meth:`temporary_file` můžete použít k vytváření mezisouborů, ale hotový katalog musíte zapsat do ``path_to_output``."
 
 #: ../../../__w/calibre/calibre/src/calibre/customize/__init__.pydocstring of
 #: calibre.customize.CatalogPlugin.run:11
@@ -692,29 +692,29 @@ msgid ""
 "Return None on success. In the GUI, a non-empty return value is interpreted "
 "as a list of diagnostic messages, the first entry being the title of the "
 "dialog used to display the remaining messages."
-msgstr ""
+msgstr "Při úspěchu vrátí None. V GUI se neprázdná návratová hodnota interpretuje jako seznam diagnostických zpráv. První položka je titulek dialogu, ve kterém se zobrazí zbývající zprávy."
 
 #: ../../../__w/calibre/calibre/src/calibre/customize/__init__.pydocstring of
 #: calibre.customize.CatalogPlugin.run:16
 msgid "Absolute path to which the generated catalog must be written."
-msgstr ""
+msgstr "Absolutní cesta, do které se musí zapsat vytvořený katalog."
 
 #: ../../../__w/calibre/calibre/src/calibre/customize/__init__.pydocstring of
 #: calibre.customize.CatalogPlugin.run:17
 msgid ""
 "An options object, with the options available as attributes, for example: "
 "``opts.verbose``"
-msgstr ""
+msgstr "Objekt voleb, jehož jednotlivé volby jsou dostupné jako atributy, například ``opts.verbose``"
 
 #: ../../../__w/calibre/calibre/src/calibre/customize/__init__.pydocstring of
 #: calibre.customize.CatalogPlugin.run:18
 msgid "A LibraryDatabase object"
-msgstr ""
+msgstr "Objekt LibraryDatabase"
 
 #: ../../../__w/calibre/calibre/src/calibre/customize/__init__.pydocstring of
 #: calibre.customize.CatalogPlugin.run:19
 msgid "A callable used to report progress"
-msgstr ""
+msgstr "Volatelný objekt pro hlášení průběhu"
 
 #: ../../../__w/calibre/calibre/manual/plugins.rst:66
 msgid "Metadata download plugins"
@@ -797,14 +797,16 @@ msgid ""
 msgstr "Pokud je nastaveno na True a tento zdroj vrátí pro dotaz více výsledků, z nichž některé mají ISBN a některé ne, výsledky bez ISBN budou ignorovány"
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/metadata/sources/base.pydocstring
-#: of calibre.ebooks.metadata.sources.base.Source.uses_camoufox_worker:1
+#: of calibre.ebooks.metadata.sources.base.Source.uses_camoucat_worker:1
 msgid ""
-"If set to True this source uses the Camoufox browser shared by all metadata "
+"If set to True this source uses the Camoucat browser shared by all metadata "
 "downloads, see :mod:`calibre.web.automate.metadata`, which is then started "
 "before metadata is downloaded, so that it is ready in time. Such sources are"
 " also waited for longer after the first result from any source arrives, "
-"since downloading with a browser is slow."
-msgstr "Pokud je nastaveno na True, tento zdroj používá prohlížeč Camoufox sdílený při všech stahováních metadat, viz :mod:`calibre.web.automate.metadata`. Prohlížeč se pak spustí ještě před stahováním metadat, aby byl včas připraven. Po obdržení prvního výsledku z libovolného zdroje se na tyto zdroje také čeká déle, protože stahování pomocí prohlížeče je pomalé."
+"since downloading with a browser is slow. The browser was formerly known as "
+"Camoufox and uses_camoufox_worker, the old name of this attribute, is still "
+"honoured."
+msgstr "Je-li hodnota nastavena na True, tento zdroj používá prohlížeč Camoucat sdílený všemi zdroji pro stahování metadat, viz :mod:`calibre.web.automate.metadata`. Prohlížeč se spustí ještě před zahájením stahování metadat, aby byl včas připraven. Po příchodu prvního výsledku z libovolného zdroje se na výsledky z těchto zdrojů čeká déle, protože stahování přes prohlížeč je pomalé. Prohlížeč se dříve jmenoval Camoufox a původní název tohoto atributu uses_camoufox_worker je stále podporován."
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/metadata/sources/base.pydocstring
 #: of calibre.ebooks.metadata.sources.base.Source.dl_time_spent:1
@@ -953,60 +955,61 @@ msgstr "Pokud tento zdroj metadat poskytuje také obálky, měla by se URL obál
 msgid ""
 "Every Metadata object put into result_queue by this method must have a "
 "`source_relevance` attribute that is an integer indicating the order in "
-"which the results were returned by the metadata source for this query. This "
-"integer will be used by :meth:`compare_identify_results`. If the order is "
-"unimportant, set it to zero for every result."
-msgstr "Každý objekt Metadata vložený touto metodou do result_queue musí mít atribut `source_relevance`, což je celé číslo určující pořadí, ve kterém zdroj metadat vrátil výsledky pro tento dotaz. Toto celé číslo použije :meth:`compare_identify_results`. Pokud pořadí není důležité, nastavte ho pro každý výsledek na nulu."
+"which the results were returned by the metadata source for this query. The "
+"default sort key uses this integer as the final tie-breaker. See "
+":meth:`identify_results_keygen`. If the order is unimportant, set it to zero"
+" for every result."
+msgstr "Každý objekt Metadata, který tato metoda vloží do result_queue, musí mít atribut `source_relevance`. Jeho celočíselná hodnota udává pořadí, v jakém zdroj metadat vrátil výsledky daného dotazu. Výchozí klíč řazení tuto hodnotu používá jako poslední kritérium při shodě ostatních kritérií. Viz :meth:`identify_results_keygen`. Pokud na pořadí nezáleží, nastavte u všech výsledků hodnotu nula."
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/metadata/sources/base.pydocstring
-#: of calibre.ebooks.metadata.sources.base.Source.identify:19
+#: of calibre.ebooks.metadata.sources.base.Source.identify:20
 msgid ""
 "Make sure that any cover/ISBN mapping information is cached before the "
 "Metadata object is put into result_queue."
 msgstr "Ujistěte se, že všechny informace o mapování obálka/ISBN jsou uloženy do mezipaměti před vložením objektu Metadata do result_queue."
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/metadata/sources/base.pydocstring
-#: of calibre.ebooks.metadata.sources.base.Source.identify:22
+#: of calibre.ebooks.metadata.sources.base.Source.identify:23
 msgid "A log object, use it to output debugging information/errors"
 msgstr "Objekt logu; použijte ho k výstupu ladicích informací nebo chyb"
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/metadata/sources/base.pydocstring
-#: of calibre.ebooks.metadata.sources.base.Source.identify:23
+#: of calibre.ebooks.metadata.sources.base.Source.identify:24
 msgid ""
 "A result Queue, results should be put into it. Each result is a Metadata "
 "object"
 msgstr "Objekt Queue pro výsledky, do kterého se mají vkládat výsledky. Každý výsledek je objekt Metadata"
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/metadata/sources/base.pydocstring
-#: of calibre.ebooks.metadata.sources.base.Source.identify:25
+#: of calibre.ebooks.metadata.sources.base.Source.identify:26
 msgid ""
 "If abort.is_set() returns True, abort further processing and return as soon "
 "as possible"
 msgstr "Pokud abort.is_set() vrátí True, přerušte další zpracování a vraťte se co nejdříve"
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/metadata/sources/base.pydocstring
-#: of calibre.ebooks.metadata.sources.base.Source.identify:27
+#: of calibre.ebooks.metadata.sources.base.Source.identify:28
 msgid "The title of the book, can be None"
 msgstr "Název knihy, může být None"
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/metadata/sources/base.pydocstring
-#: of calibre.ebooks.metadata.sources.base.Source.identify:28
+#: of calibre.ebooks.metadata.sources.base.Source.identify:29
 msgid "A list of authors of the book, can be None"
 msgstr "Seznam autorů knihy, může být None"
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/metadata/sources/base.pydocstring
-#: of calibre.ebooks.metadata.sources.base.Source.identify:29
+#: of calibre.ebooks.metadata.sources.base.Source.identify:30
 msgid "A dictionary of other identifiers, most commonly {'isbn':'1234...'}"
 msgstr "Slovník dalších identifikátorů, nejčastěji {'isbn':'1234...'}"
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/metadata/sources/base.pydocstring
-#: of calibre.ebooks.metadata.sources.base.Source.identify:31
+#: of calibre.ebooks.metadata.sources.base.Source.identify:32
 msgid ""
 "Timeout in seconds, no network request should hang for longer than timeout."
 msgstr "Časový limit v sekundách; žádný síťový požadavek by neměl čekat déle než timeout."
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/metadata/sources/base.pydocstring
-#: of calibre.ebooks.metadata.sources.base.Source.identify:33
+#: of calibre.ebooks.metadata.sources.base.Source.identify:34
 msgid ""
 "None if no errors occurred, otherwise a unicode representation of the error "
 "suitable for showing to the user"
@@ -1085,7 +1088,7 @@ msgid ""
 " or \"and\", removing a trailing parenthesized suffix and collapsing "
 "whitespace. So, for example, \"The Moon\" and \"Moon (Workbook)\" are "
 "considered to match. Authors are not compared."
-msgstr ""
+msgstr "Upřednostňuje výsledky, jejichž název odpovídá názvu v dotazu. Oba názvy se nejprve převedou na malá písmena. Pak se odstraní úvodní „the“, „a“, „an“, „of“ nebo „and“ a případná koncová část v závorkách a sloučí se sousední prázdné znaky. Například názvy „The Moon“ a „Moon (Workbook)“ se tak považují za shodné. Autoři se neporovnávají."
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/metadata/sources/base.pydocstring
 #: of calibre.ebooks.metadata.sources.base.InternalMetadataCompareKeyGen:19
@@ -1093,18 +1096,14 @@ msgid ""
 "Prefer results with longer comments. Comment lengths are grouped into bands "
 "that are about 10% wide, so that small differences in length are ignored. "
 "Results with no comments come last."
-msgstr ""
+msgstr "Upřednostňuje výsledky s delšími komentáři. Délky komentářů se seskupují do pásem o šířce přibližně 10 %, takže malé rozdíly v délce nehrají roli. Výsledky bez komentářů se řadí na konec."
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/metadata/sources/base.pydocstring
 #: of calibre.ebooks.metadata.sources.base.InternalMetadataCompareKeyGen:22
 msgid ""
-"Use the relevance of the result as reported by the metadata source's search"
-msgstr "Použít relevanci výsledku, jak ji nahlásil zdrojem metadat používaný vyhledávací"
-
-#: ../../../__w/calibre/calibre/src/calibre/ebooks/metadata/sources/base.pydocstring
-#: of calibre.ebooks.metadata.sources.base.InternalMetadataCompareKeyGen:23
-msgid "engine"
-msgstr "engine"
+"Use the relevance of the result as reported by the metadata source's search "
+"engine"
+msgstr "Použije relevanci výsledku podle vyhledávače zdroje metadat"
 
 #: ../../../__w/calibre/calibre/manual/plugins.rst:78
 msgid "Conversion plugins"
@@ -1659,7 +1658,7 @@ msgid ""
 "progress for various tasks. ``fraction`` is a number between 0.0 and 1.0, "
 "for example, 0.5 for 50% and 1.0 for completion, and ``message`` is a status"
 " message. Use 0 if the task does not have any progress information."
-msgstr ""
+msgstr "Funkce volaná ve tvaru ``report_progress(fraction, message)`` k hlášení průběhu různých úloh. ``fraction`` je číslo od 0.0 do 1.0, například 0.5 pro 50 % nebo 1.0 při dokončení. ``message`` je stavové hlášení. Pokud úloha nemá údaje o průběhu, použijte 0."
 
 #: ../../../__w/calibre/calibre/src/calibre/devices/interface.pydocstring of
 #: calibre.devices.interface.DevicePlugin.reset:10
@@ -1789,8 +1788,8 @@ msgstr "Nastaví funkci pro hlášení informací o průběhu."
 #: calibre.devices.interface.DevicePlugin.get_device_information:1
 #: ../../../__w/calibre/calibre/src/calibre/devices/usbms/driver.pydocstring
 #: of calibre.devices.usbms.driver.USBMS.get_device_information:1
-msgid "Ask device for device information. See L{DeviceInfoQuery}."
-msgstr "Požádá zařízení o informace o zařízení. Viz L{DeviceInfoQuery}."
+msgid "Return information about the device."
+msgstr "Vrátí informace o zařízení."
 
 #: ../../../__w/calibre/calibre/src/calibre/devices/interface.pydocstring of
 #: calibre.devices.interface.DevicePlugin.get_device_information:3
@@ -1894,7 +1893,7 @@ msgid ""
 "device doesn't have any of these locations it should return -1 or 0 for it. "
 "The builtin USBMS and MTP drivers return 0. Use :meth:`card_prefix` to tell "
 "a missing card (whose prefix is None) from a full one."
-msgstr ""
+msgstr "Tříprvkový seznam s volným místem v bajtech pro umístění (1, 2, 3). Pokud zařízení některé z těchto umístění nemá, má pro něj vrátit -1 nebo 0. Vestavěné ovladače USBMS a MTP vracejí 0. Pomocí :meth:`card_prefix` rozlišíte chybějící kartu (s předponou None) od plné karty."
 
 #: ../../../__w/calibre/calibre/src/calibre/devices/interface.pydocstring of
 #: calibre.devices.interface.DevicePlugin.books:1
@@ -1958,7 +1957,7 @@ msgid ""
 "len(metadata) == len(files). Apart from the regular cover (path to cover), "
 "there may also be a thumbnail attribute, which should be used in preference."
 " The thumbnail attribute is of the form (width, height, cover_data as jpeg)."
-msgstr ""
+msgstr "Seznam objektů :class:`Metadata`, který calibre vždy předává. Metadata slouží k určení, kam se kniha v zařízení uloží. Platí len(metadata) == len(files). Kromě běžné obálky (cesty k souboru obálky) může být k dispozici také atribut thumbnail, kterému by měl ovladač dát přednost. Atribut thumbnail má tvar (šířka, výška, data obálky ve formátu JPEG)."
 
 #: ../../../__w/calibre/calibre/src/calibre/devices/interface.pydocstring of
 #: calibre.devices.interface.DevicePlugin.upload_books:17
@@ -1969,7 +1968,7 @@ msgid ""
 "order as ``files``. The list is meant to be passed to "
 ":meth:`add_books_to_metadata`. For example, the USBMS driver returns "
 "``(path, on_card)`` pairs."
-msgstr ""
+msgstr "Seznam umístění podle konkrétního ovladače, po jednom pro každý nahraný soubor ve stejném pořadí jako v ``files``. Seznam je určen k předání metodě :meth:`add_books_to_metadata`. Například ovladač USBMS vrací dvojice ``(path, on_card)``."
 
 #: ../../../__w/calibre/calibre/src/calibre/devices/interface.pydocstring of
 #: calibre.devices.interface.DevicePlugin.add_books_to_metadata:1
@@ -1985,7 +1984,7 @@ msgstr "Přidá umístění do seznamů knih. Tato funkce nesmí komunikovat se 
 #: ../../../__w/calibre/calibre/src/calibre/devices/usbms/driver.pydocstring
 #: of calibre.devices.usbms.driver.USBMS.add_books_to_metadata:4
 msgid "Result of a call to :meth:`upload_books`"
-msgstr ""
+msgstr "Výsledek volání metody :meth:`upload_books`"
 
 #: ../../../__w/calibre/calibre/src/calibre/devices/interface.pydocstring of
 #: calibre.devices.interface.DevicePlugin.add_books_to_metadata:5
@@ -2006,7 +2005,7 @@ msgid ""
 "A tuple containing the results of calls to :meth:`books` for main memory "
 "(``oncard=None``), card A (``oncard='carda'``) and card B "
 "(``oncard='cardb'``), in that order."
-msgstr ""
+msgstr "N-tice s výsledky volání metody :meth:`books` pro hlavní paměť (``oncard=None``), kartu A (``oncard='carda'``) a kartu B (``oncard='cardb'``) v tomto pořadí."
 
 #: ../../../__w/calibre/calibre/src/calibre/devices/interface.pydocstring of
 #: calibre.devices.interface.DevicePlugin.delete_books:1
@@ -2047,7 +2046,7 @@ msgid ""
 "(``oncard=None``), card A (``oncard='carda'``) and card B "
 "(``oncard='cardb'``), in that order. During a partial sync, an entry can be "
 "None if that location is not being updated."
-msgstr ""
+msgstr "N-tice s výsledky volání metody :meth:`books` pro hlavní paměť (``oncard=None``), kartu A (``oncard='carda'``) a kartu B (``oncard='cardb'``) v tomto pořadí. Při částečné synchronizaci může mít položka hodnotu None, pokud se příslušné umístění neaktualizuje."
 
 #: ../../../__w/calibre/calibre/src/calibre/devices/interface.pydocstring of
 #: calibre.devices.interface.DevicePlugin.get_file:1
@@ -2772,7 +2771,7 @@ msgid ""
 "``shortcut`` is False, in which case the action is not registered with the "
 "keyboard manager. To check whether the action was registered, test whether "
 "this name is in ``self.gui.keyboard.shortcuts``."
-msgstr ""
+msgstr "Pomocná metoda pro snadné přidávání akcí do objektu QMenu. Vrátí vytvořený objekt QAction. Akce má navíc atribut calibre_shortcut_unique_name, který obsahuje jedinečný název vytvořený pro tuto akci. Nastaví se i tehdy, když je ``shortcut`` nastaveno na False a akce se u správce klávesových zkratek nezaregistruje. Chcete-li registraci ověřit, zjistěte, zda je název v ``self.gui.keyboard.shortcuts``."
 
 #: ../../../__w/calibre/calibre/src/calibre/gui2/actions/__init__.pydocstring
 #: of calibre.gui2.actions.InterfaceAction.create_menu_action:9
@@ -2853,7 +2852,7 @@ msgstr "Nastaví tento modul. Volá se pouze jednou během inicializace. self.gu
 msgid ""
 "Called whenever the book list being displayed in calibre changes. Currently "
 "values for loc are: ``'library'``, ``'main'``, ``'carda'`` and ``'cardb'``."
-msgstr ""
+msgstr "Volá se při každé změně seznamu knih zobrazeného v calibre. Aktuální hodnoty loc jsou ``'library'``, ``'main'``, ``'carda'`` a ``'cardb'``."
 
 #: ../../../__w/calibre/calibre/src/calibre/gui2/actions/__init__.pydocstring
 #: of calibre.gui2.actions.InterfaceAction.location_selected:4
@@ -2906,7 +2905,7 @@ msgid ""
 "Test it for validity with index.isValid() and get the underlying TagTreeItem"
 " object with index.data(Qt.ItemDataRole.UserRole). Any action objects "
 "yielded by this method will be added to the context menu."
-msgstr ""
+msgstr "Volá se při zobrazení místní nabídky v Prohlížeči štítků. ``index`` je objekt QModelIndex, který odkazuje na položku Prohlížeče štítků, na niž uživatel klikl pravým tlačítkem. Platnost ověřte pomocí index.isValid() a podkladový objekt TagTreeItem získejte voláním index.data(Qt.ItemDataRole.UserRole). Všechny objekty akcí, které metoda poskytne, se přidají do místní nabídky."
 
 #: ../../../__w/calibre/calibre/src/calibre/gui2/actions/__init__.pydocstring
 #: of calibre.gui2.actions.InterfaceAction.shutting_down:1

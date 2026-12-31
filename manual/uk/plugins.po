@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: calibre\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-16 23:02+0000\n"
+"POT-Creation-Date: 2026-12-31 07:12+0000\n"
 "PO-Revision-Date: 2014-06-17 08:35+0000\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>, 2014,2016-2026\n"
 "Language-Team: Ukrainian (http://app.transifex.com/calibre/calibre/language/uk/)\n"
@@ -633,7 +633,7 @@ msgid ""
 "value in the file. With apply_null all null fields are removed, otherwise "
 "only those in null_fields, which uses the names of the fields in Metadata, "
 "such as comments, tags or languages."
-msgstr ""
+msgstr "Повертає функцію, яка повідомляє засобам запису метаданих, чи слід вилучати з файла поле, значення якого у метаданих дорівнює `null` (замість того, щоб зберігати це значення у файлі). Якщо встановлено `apply_null`, буде вилучено всі поля зі значенням `null`; в іншому разі буде вилучено лише ті поля, які вказано в `null_fields`, де буде використано назви полів у метаданих, наприклад: comments, tags або languages."
 
 #: ../../../__w/calibre/calibre/manual/plugins.rst:56
 msgid "Catalog plugins"
@@ -798,14 +798,16 @@ msgid ""
 msgstr "Якщо встановлено значення True і це джерело повертає декілька результатів у відповідь на один запит, деякі з яких містять дані щодо ISBN, а деякі — ні, результати без ISBN буде проігноровано."
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/metadata/sources/base.pydocstring
-#: of calibre.ebooks.metadata.sources.base.Source.uses_camoufox_worker:1
+#: of calibre.ebooks.metadata.sources.base.Source.uses_camoucat_worker:1
 msgid ""
-"If set to True this source uses the Camoufox browser shared by all metadata "
+"If set to True this source uses the Camoucat browser shared by all metadata "
 "downloads, see :mod:`calibre.web.automate.metadata`, which is then started "
 "before metadata is downloaded, so that it is ready in time. Such sources are"
 " also waited for longer after the first result from any source arrives, "
-"since downloading with a browser is slow."
-msgstr "Якщо встановлено значення True, це джерело використовує браузер Camoufox, спільний для всіх процесів завантаження метаданих (див. :mod:`calibre.web.automate.metadata`). Цей браузер запускається перед початком завантаження метаданих, щоб бути готовим до роботи в потрібний момент. Крім того, для таких джерел передбачено довший час очікування після отримання першого результату з будь-якого джерела, оскільки завантаження за допомогою браузера відбувається повільно."
+"since downloading with a browser is slow. The browser was formerly known as "
+"Camoufox and uses_camoufox_worker, the old name of this attribute, is still "
+"honoured."
+msgstr "Якщо встановлено значення True, це джерело використовує браузер Camoufox, спільний для всіх процесів завантаження метаданих (див. :mod:`calibre.web.automate.metadata`). Цей браузер запускається перед початком завантаження метаданих, щоб бути готовим до роботи в потрібний момент. Крім того, для таких джерел передбачено довший час очікування після отримання першого результату з будь-якого джерела, оскільки завантаження за допомогою браузера відбувається повільно. Раніше цей браузер називався Camoufox, і підтримку `uses_camoufox_worker` — попередньої назви цього атрибута — усе ще передбачено."
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/metadata/sources/base.pydocstring
 #: of calibre.ebooks.metadata.sources.base.Source.dl_time_spent:1
@@ -954,60 +956,61 @@ msgstr "Якщо це джерело метаданих також надає з
 msgid ""
 "Every Metadata object put into result_queue by this method must have a "
 "`source_relevance` attribute that is an integer indicating the order in "
-"which the results were returned by the metadata source for this query. This "
-"integer will be used by :meth:`compare_identify_results`. If the order is "
-"unimportant, set it to zero for every result."
-msgstr "Усі об’єкти Metadata, які додаються до result_queue за допомогою цього методу, повинні мати атрибут `source_relevance`, тобто ціле число, яке позначає порядок, у якому слід повертати результати з цього джерела метаданих для цього запиту. Це ціле число буде використано методом :meth:`compare_identify_results`. Якщо порядок не є важливим, встановіть нульове значення для усіх результатів."
+"which the results were returned by the metadata source for this query. The "
+"default sort key uses this integer as the final tie-breaker. See "
+":meth:`identify_results_keygen`. If the order is unimportant, set it to zero"
+" for every result."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/metadata/sources/base.pydocstring
-#: of calibre.ebooks.metadata.sources.base.Source.identify:19
+#: of calibre.ebooks.metadata.sources.base.Source.identify:20
 msgid ""
 "Make sure that any cover/ISBN mapping information is cached before the "
 "Metadata object is put into result_queue."
 msgstr "Переконайтеся, що усі дані щодо прив'язки до обкладинки або ISBN буде кешовано до того, як об'єкт Metadata буде передано до result_queue."
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/metadata/sources/base.pydocstring
-#: of calibre.ebooks.metadata.sources.base.Source.identify:22
+#: of calibre.ebooks.metadata.sources.base.Source.identify:23
 msgid "A log object, use it to output debugging information/errors"
 msgstr "Об’єкт журналу. Використовуйте його для виведення діагностичної інформації і даних щодо помилок."
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/metadata/sources/base.pydocstring
-#: of calibre.ebooks.metadata.sources.base.Source.identify:23
+#: of calibre.ebooks.metadata.sources.base.Source.identify:24
 msgid ""
 "A result Queue, results should be put into it. Each result is a Metadata "
 "object"
 msgstr "Черга результатів, до неї додаються результати. Кожен результат є об’єктом Metadata."
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/metadata/sources/base.pydocstring
-#: of calibre.ebooks.metadata.sources.base.Source.identify:25
+#: of calibre.ebooks.metadata.sources.base.Source.identify:26
 msgid ""
 "If abort.is_set() returns True, abort further processing and return as soon "
 "as possible"
 msgstr "Якщо abort.is_set() повертає True, перервати подальшу обробку і повернути керування якомога швидше."
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/metadata/sources/base.pydocstring
-#: of calibre.ebooks.metadata.sources.base.Source.identify:27
+#: of calibre.ebooks.metadata.sources.base.Source.identify:28
 msgid "The title of the book, can be None"
 msgstr "Назва (заголовок) книги, може бути None"
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/metadata/sources/base.pydocstring
-#: of calibre.ebooks.metadata.sources.base.Source.identify:28
+#: of calibre.ebooks.metadata.sources.base.Source.identify:29
 msgid "A list of authors of the book, can be None"
 msgstr "Список авторів книги, може бути None"
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/metadata/sources/base.pydocstring
-#: of calibre.ebooks.metadata.sources.base.Source.identify:29
+#: of calibre.ebooks.metadata.sources.base.Source.identify:30
 msgid "A dictionary of other identifiers, most commonly {'isbn':'1234...'}"
 msgstr "Словник інших ідентифікаторів, найчастіше {'isbn':'1234...'}"
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/metadata/sources/base.pydocstring
-#: of calibre.ebooks.metadata.sources.base.Source.identify:31
+#: of calibre.ebooks.metadata.sources.base.Source.identify:32
 msgid ""
 "Timeout in seconds, no network request should hang for longer than timeout."
 msgstr "Час очікування у секундах. Жоден запит до мережі має бути виконано протягом часу, який визначається часом очікування."
 
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/metadata/sources/base.pydocstring
-#: of calibre.ebooks.metadata.sources.base.Source.identify:33
+#: of calibre.ebooks.metadata.sources.base.Source.identify:34
 msgid ""
 "None if no errors occurred, otherwise a unicode representation of the error "
 "suitable for showing to the user"
@@ -1099,13 +1102,9 @@ msgstr "Пріоритет буде надано результатам із д�
 #: ../../../__w/calibre/calibre/src/calibre/ebooks/metadata/sources/base.pydocstring
 #: of calibre.ebooks.metadata.sources.base.InternalMetadataCompareKeyGen:22
 msgid ""
-"Use the relevance of the result as reported by the metadata source's search"
-msgstr "Використовувати відповідність результатів, яку повідомляє засіб пошуку джерела метаданих"
-
-#: ../../../__w/calibre/calibre/src/calibre/ebooks/metadata/sources/base.pydocstring
-#: of calibre.ebooks.metadata.sources.base.InternalMetadataCompareKeyGen:23
-msgid "engine"
-msgstr "engine"
+"Use the relevance of the result as reported by the metadata source's search "
+"engine"
+msgstr ""
 
 #: ../../../__w/calibre/calibre/manual/plugins.rst:78
 msgid "Conversion plugins"
@@ -1790,8 +1789,8 @@ msgstr "Встановлює функцію для надання даних щ�
 #: calibre.devices.interface.DevicePlugin.get_device_information:1
 #: ../../../__w/calibre/calibre/src/calibre/devices/usbms/driver.pydocstring
 #: of calibre.devices.usbms.driver.USBMS.get_device_information:1
-msgid "Ask device for device information. See L{DeviceInfoQuery}."
-msgstr "Опитує пристрій щодо даних про нього. Див. L{DeviceInfoQuery}."
+msgid "Return information about the device."
+msgstr ""
 
 #: ../../../__w/calibre/calibre/src/calibre/devices/interface.pydocstring of
 #: calibre.devices.interface.DevicePlugin.get_device_information:3

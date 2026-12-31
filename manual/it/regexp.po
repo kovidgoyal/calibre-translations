@@ -4,7 +4,7 @@
 # 
 # Translators:
 # Antonino Ursino <ninus_@libero.it>, 2023
-# Michele Galimberti <galimbertimichele@gmail.com>, 2021-2023
+# Michele Galimberti <galimbertimichele@gmail.com>, 2021-2023,2026
 # SKAL <sir_kalot@yahoo.it>, 2015
 # Stefano Avezzù <Opusprimo@gmail.com>, 2015
 # Vincenzo Reale <smart2128vr@gmail.com>, 2014,2022
@@ -12,9 +12,9 @@ msgid ""
 msgstr ""
 "Project-Id-Version: calibre\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-16 23:02+0000\n"
+"POT-Creation-Date: 2026-12-31 07:12+0000\n"
 "PO-Revision-Date: 2014-06-17 08:35+0000\n"
-"Last-Translator: Michele Galimberti <galimbertimichele@gmail.com>, 2021-2023\n"
+"Last-Translator: Michele Galimberti <galimbertimichele@gmail.com>, 2021-2023,2026\n"
 "Language-Team: Italian (http://app.transifex.com/calibre/calibre/language/it/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -286,7 +286,7 @@ msgid ""
 "going back to the example ``<p[^>]*>`` from the previous section, now you "
 "can see that the character set it's using tries to match any character "
 "except for a closing angle bracket."
-msgstr ""
+msgstr "Come nota conclusiva sulle classi, puoi anche definire una classe composta di tutti i caratteri *tranne* quelli nella classe. Puoi far ciò includendo il carattere ``\"^\"`` come *primo carattere della classe*. In questo modo, ``[^a]`` troverebbe ogni carattere eccetto \"a\". Questa operazione è detta \"integrare la classe\". Anche le sequenze di escape abbreviate che abbiamo visto in precedenza possono essere integrate: ``\"\\D\"`` trova ogni carattere che non sia una cifra decimale Unicode. Nota che questa sequenza non è equivalente a ``[^0-9]``, che trova anche i numeri di altri sistemi di scrittura, come ``٣``. Le altre sequenze abbreviate possono essere integrate usando, hai indovinato, le rispettive lettere maiuscole invece di quelle minuscole. Quindi, tornando all'esempio ``<p[^>]*>`` della sezione precedente, ora puoi vedere che la classe di caratteri utilizzata prova a trovare un qualsiasi carattere eccetto una parentesi angolare di chiusura."
 
 #: ../../../__w/calibre/calibre/manual/regexp.rst:98
 msgid ""
@@ -421,7 +421,7 @@ msgid ""
 "somewhere else in the text. Also note that should you accidentally remove "
 "more or fewer tags than you actually wanted to, calibre tries to repair the "
 "damaged code after doing the removal."
-msgstr ""
+msgstr "(vergognosamente copiata da `questa discussione <https://www.mobileread.com/forums/showthread.php?t=75594\">`_). Ci sarebbero da rimuovere anche alcuni dei tag. In questo esempio, ti consiglio di iniziare dal tag ``<b class=\"calibre2\">``, dopodiché devi rimuovere il tag di chiusura corrispondente (i tag di apertura sono ``<tag>``, quelli di chiusura sono ``</tag>``), che in questo caso è semplicemente il ``</b>`` successivo (se questo punto non ti è chiaro, fai riferimento a un buon manuale di HTML o chiedi aiuto sul forum). Il tag di apertura può essere descritto da ``<b.*?>``, quello di chiusura da ``</b>``, perciò potremmo rimuovere tutto ciò che si trova tra i due tag con ``<b.*?>.*?</b>``. Usare questa espressione però non sarebbe una buona idea, perché rimuoverebbe qualunque testo racchiuso da tag <b> (che, come nota, applica il grassetto al testo racchiuso) ed è più che probabile che parti del libro verrebbero rimosse come conseguenza. Conviene invece includere anche la parte iniziale della stringa racchiusa, usando l'espressione regolare ``(?s)<b\\b[^>]*>\\s*Generated\\s+by\\s+ABC\\s+Amber\\s+LIT.*?</b>`` Invece di digitare esplicitamente gli spazi della stringa, viene usato `\\s`` con i quantificatori, per catturare ogni possibile variazione della stringa. Il flag ``(?s)`` iniziale fa sì che ``.`` trovi anche le interruzioni di riga, necessario perché il testo da rimuovere occupa più righe, e ``[^>]*`` fa sì che la corrispondenza per il tag di apertura non vada oltre il singolo tag. Se provi una nuova espressione ricorda di controllare tutte le rimozioni che calibre applicherà, per essere sicuro di non rimuovere parti che vuoi conservare. Se ne controlli solamente una, potresti perderti una corrispondenza non voluta da un'altra parte nel testo. Ricorda anche che se dovessi rimuovere più (o meno) tag di quelli che volevi, calibre proverà a riparare il codice danneggiato dopo la rimozione."
 
 #: ../../../__w/calibre/calibre/manual/regexp.rst:136
 msgid "Adding books"
@@ -453,7 +453,7 @@ msgid ""
 "when saving books, so a file named ``Notes - Ada Reader.txt`` will still get"
 " the title ``Notes`` and the author ``Ada Reader``. The test field does not "
 "use this fallback expression."
-msgstr ""
+msgstr "Un altro caso in cui puoi usare le espressioni regolari è per l'estrazione di metadati dai nomi dei file. Puoi trovare questa funzionalità nella sezione \"Aggiunta libri\" delle impostazioni. Qui c'è una funzione speciale: puoiu usare i nomi dei campi per i campi dei metadati, per esempio ``(?P<title>)`` indica a calibre di usare questa parte della stringa come titolo del libro. I nomi di campo permessi sono elencati nella finestra, insieme a un altro comodo campo di prova. Un esempio: immagina di voler importare una gran quantità di libri con nomi del tipo ``Grandi Classici: La Divina Commedia di Dante Alighieri.mobi``. (naturalmente sarà già nella tua biblioteca, chi non ama la poesia classica italiana?) oppure ``Epopee della Fantascienza: Trilogia della Fondazione di Isaac Asimov.epub``. Questi ovviamente sono nomi di file da cui calibre non riuscirà a estrarre niente di utile - l'espressione predefinita usata per estrarre i metadati è  ``(?P<title>.+) - (?P<author>[^_]+)``. Un'espressione regolare che sarebbe utile in questo caso è ``[a-zA-Z]+: (?P<title>.+) di (?P<author>.+)``. Tieni presente che dentro al gruppo per il campo dei metadati devi usare espressioni che descrivano cosa trovare per quel campo. E ricorda anche che quando usi il campo di prova fornito da calibre devi aggiungere al nome del file di prova la sua estensione, altrimenti non otterrai alcuna corrispondenza, anche se usi un'espressione adatta. Nota che all'aggiunta effettiva dei libri, se alla tua espressione non corrisponde il nome di un file, calibre prova a usare l'espressione ``^(?P.+) - (?P[^-]+)$``, che cerca i nomi di file che calibre stesso crea al salvataggio dei libri, perciò un file di nome ``Note - Ada Reader.txt`` otterrà comunque il titolo ``Note`` e l'autore ``Ada Reader``. Il campo di prova non usa questa espressione di ripiego."
 
 #: ../../../__w/calibre/calibre/manual/regexp.rst:147
 msgid "Bulk editing metadata"
@@ -551,7 +551,7 @@ msgstr "Orpheu"
 msgid ""
 "For more about regexps see `The Python User Manual "
 "<https://docs.python.org/library/re.html>`_. The actual regular expression "
-"library used by calibre is: `regex <https://bitbucket.org/mrabarnett/mrab-"
-"regex/src/hg/>`_ which supports several useful enhancements over the Python "
-"standard library one."
-msgstr "Per più informazioni sulle regex vedi `The Python User Manual <https://docs.python.org/library/re.html>`_. In realtà la libreria usata da calibre per le espressioni regolari è `regex <https://bitbucket.org/mrabarnett/mrab-regex/src/hg/>`_, che supporta vari utili miglioramenti rispetto alla libreria standard di Python."
+"library used by calibre is: `regex <https://github.com/mrabarnett/mrab-"
+"regex>`_ which supports several useful enhancements over the Python standard"
+" library one."
+msgstr ""
