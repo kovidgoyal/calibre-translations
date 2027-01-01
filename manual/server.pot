@@ -6,9 +6,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: calibre 9.21.0\n"
+"Project-Id-Version: calibre 9.22.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-18 18:53+0530\n"
+"POT-Creation-Date: 2027-01-01 09:33+0530\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -241,137 +241,201 @@ msgid "Alternately, you can open a book and keep the browser tab open. As long a
 msgstr ""
 
 #: ../../../home/kovid/work/calibre/manual/server.rst:293
+msgid "Books you open are stored in your browser, so anyone using the same browser profile can read them without logging in, even if the server requires a username and password. On shared computers, use a private browsing window, or delete the stored books when you are done, by clicking :guilabel:`Browse all downloaded books` on the home page."
+msgstr ""
+
+#: ../../../home/kovid/work/calibre/manual/server.rst:300
 msgid "Managing user accounts from the command-line only"
 msgstr ""
 
-#: ../../../home/kovid/work/calibre/manual/server.rst:295
+#: ../../../home/kovid/work/calibre/manual/server.rst:302
 msgid "The calibre program has a nice section in :guilabel:`Preferences` to allow you to manage user accounts for the server. However, if you want to run the standalone server and cannot run the main calibre program on the same computer/user account, you can also manage users using just the command-line."
 msgstr ""
 
-#: ../../../home/kovid/work/calibre/manual/server.rst:302
+#: ../../../home/kovid/work/calibre/manual/server.rst:309
 msgid "The Content Server stores account passwords in plain text in its user database. Keep this file and any backups that contain it private."
 msgstr ""
 
-#: ../../../home/kovid/work/calibre/manual/server.rst:305
+#: ../../../home/kovid/work/calibre/manual/server.rst:312
 msgid "You can manage user accounts using the ``--manage-users`` option to the standalone ``calibre-server`` program. Suppose you want to store the user database in the folder ``/srv/calibre``, then you create it by running::"
 msgstr ""
 
-#: ../../../home/kovid/work/calibre/manual/server.rst:312
+#: ../../../home/kovid/work/calibre/manual/server.rst:319
 msgid "Just follow the prompts to create user accounts, set their permissions, etc. Once you are done, you can run the server as::"
 msgstr ""
 
-#: ../../../home/kovid/work/calibre/manual/server.rst:317
+#: ../../../home/kovid/work/calibre/manual/server.rst:324
 msgid "It will use the user accounts you created in the previous step."
 msgstr ""
 
-#: ../../../home/kovid/work/calibre/manual/server.rst:320
+#: ../../../home/kovid/work/calibre/manual/server.rst:327
 msgid "Syncing reading progress with KOReader"
 msgstr ""
 
-#: ../../../home/kovid/work/calibre/manual/server.rst:322
+#: ../../../home/kovid/work/calibre/manual/server.rst:329
 msgid "The Content server can act as a progress sync server for the `KOReader <https://koreader.rocks>`_ e-book reader, so that devices running KOReader can sync your reading position in books with each other. In KOReader, go to :guilabel:`Tools->Progress sync->Custom sync server` and enter the address of the Content server followed by ``/kosync``, for example::"
 msgstr ""
 
-#: ../../../home/kovid/work/calibre/manual/server.rst:330
+#: ../../../home/kovid/work/calibre/manual/server.rst:337
 msgid "If you are :ref:`Using a URL prefix <using-a-url-prefix>`, include it before ``/kosync``. Then use :guilabel:`Login` with the username and password of a user account on the Content server. Accounts cannot be created from KOReader, they are managed by calibre as described above. Users that are only allowed read access cannot sync their reading positions. If user accounts are not enabled on the server, any username and password can be used, but reading positions can only be synced from devices that are allowed to make changes without authentication, see the :guilabel:`Allow un-authenticated local connections to make changes` and :guilabel:`Allow un-authenticated connections from specific IP addresses to make changes` options. Reading positions synced while user accounts are not enabled are kept separate from those of user accounts. The reading positions of each user are stored separately in the user database of the server."
 msgstr ""
 
-#: ../../../home/kovid/work/calibre/manual/server.rst:343
+#: ../../../home/kovid/work/calibre/manual/server.rst:350
 msgid "By default, KOReader identifies books by a checksum of the book file. The Content server can change the metadata embedded in books when they are downloaded, so copies of a book downloaded at different times can have different checksums. Once KOReader has synced with the server, it remembers the checksums of downloaded books and of the library files they were created from, so that all copies of the same format of a book share one reading position. Different formats of a book have separate reading positions, as positions in one format cannot be used in another. Copies downloaded before KOReader first synced with the server, or obtained other than by downloading them from the server, are not recognized. If reading positions do not sync for such copies, set :guilabel:`Document matching method` in the KOReader progress sync settings to :guilabel:`Filename` on all devices and keep the file names of books the same."
 msgstr ""
 
-#: ../../../home/kovid/work/calibre/manual/server.rst:359
+#: ../../../home/kovid/work/calibre/manual/server.rst:366
 msgid "Integrating the calibre Content server into other servers"
 msgstr ""
 
-#: ../../../home/kovid/work/calibre/manual/server.rst:361
+#: ../../../home/kovid/work/calibre/manual/server.rst:368
 msgid "Here, we will show you how to integrate the calibre Content server into another server. The most common reason for this is to make use of SSL or to serve the calibre library as part of a larger site. The basic technique is to run the calibre server and set up a reverse proxy to it from the main server."
 msgstr ""
 
-#: ../../../home/kovid/work/calibre/manual/server.rst:366
+#: ../../../home/kovid/work/calibre/manual/server.rst:373
 msgid "A reverse proxy is when your normal server accepts incoming requests and passes them onto the calibre server. It then reads the response from the calibre server and forwards it to the client. This means that you can simply run the calibre server as normal without trying to integrate it closely with your main server."
 msgstr ""
 
-#: ../../../home/kovid/work/calibre/manual/server.rst:373
+#: ../../../home/kovid/work/calibre/manual/server.rst:380
 msgid "Using a full virtual host"
 msgstr ""
 
-#: ../../../home/kovid/work/calibre/manual/server.rst:375
+#: ../../../home/kovid/work/calibre/manual/server.rst:382
 msgid "The simplest configuration is to dedicate a full virtual host to the calibre server. In this case, run the calibre server as::"
 msgstr ""
 
-#: ../../../home/kovid/work/calibre/manual/server.rst:380
+#: ../../../home/kovid/work/calibre/manual/server.rst:387
 msgid "Now setup the virtual host in your main server, for example, for nginx::"
 msgstr ""
 
-#: ../../../home/kovid/work/calibre/manual/server.rst:395
+#: ../../../home/kovid/work/calibre/manual/server.rst:402
 msgid "Or, for Apache::"
 msgstr ""
 
-#: ../../../home/kovid/work/calibre/manual/server.rst:412
+#: ../../../home/kovid/work/calibre/manual/server.rst:419
 msgid "Using a URL prefix"
 msgstr ""
 
-#: ../../../home/kovid/work/calibre/manual/server.rst:414
+#: ../../../home/kovid/work/calibre/manual/server.rst:421
 msgid "If you do not want to dedicate a full virtual host to calibre, you can have it use a URL prefix. Start the calibre server as::"
 msgstr ""
 
-#: ../../../home/kovid/work/calibre/manual/server.rst:419
+#: ../../../home/kovid/work/calibre/manual/server.rst:426
 msgid "The key parameter here is ``--url-prefix /calibre``. This causes the Content server to serve all URLs prefixed by ``/calibre``. To see this in action, visit ``http://localhost:8080/calibre`` in your browser. You should see the normal Content server website, but now it will run under ``/calibre``."
 msgstr ""
 
-#: ../../../home/kovid/work/calibre/manual/server.rst:421
+#: ../../../home/kovid/work/calibre/manual/server.rst:428
 msgid "With nginx, the required configuration is::"
 msgstr ""
 
-#: ../../../home/kovid/work/calibre/manual/server.rst:442
+#: ../../../home/kovid/work/calibre/manual/server.rst:449
 msgid "For Apache, first enable the proxy modules in Apache, by adding the following to :file:`httpd.conf`::"
 msgstr ""
 
-#: ../../../home/kovid/work/calibre/manual/server.rst:447
+#: ../../../home/kovid/work/calibre/manual/server.rst:454
 msgid "The exact technique for enabling the proxy modules will vary depending on your Apache installation. Once you have the proxy modules enabled, add the following rules to :file:`httpd.conf` (or if you are using virtual hosts to the conf file for the virtual host in question)::"
 msgstr ""
 
-#: ../../../home/kovid/work/calibre/manual/server.rst:454
+#: ../../../home/kovid/work/calibre/manual/server.rst:461
 msgid "That's all, you will now be able to access the calibre Content server under the ``/calibre`` URL in your main server. The above rules pass all requests under ``/calibre`` to the calibre server running on port 8080 and thanks to the ``--url-prefix`` option above, the calibre server handles them transparently."
 msgstr ""
 
-#: ../../../home/kovid/work/calibre/manual/server.rst:459
-msgid "When using a reverse proxy, you should tell the calibre Content server to only listen on localhost, by using ``--listen-on 127.0.0.1``. That way, the server will only listen for connections coming from the same computer, i.e. from the reverse proxy."
+#: ../../../home/kovid/work/calibre/manual/server.rst:465
+msgid "Authenticating using a reverse proxy"
 msgstr ""
 
-#: ../../../home/kovid/work/calibre/manual/server.rst:466
-msgid "If you have set up SSL for your main server, you should tell the calibre server to use basic authentication instead of digest authentication, as it is faster. To do so, pass the ``--auth-mode=basic`` option to ``calibre-server``."
+#: ../../../home/kovid/work/calibre/manual/server.rst:467
+msgid "If your reverse proxy already authenticates users, you can have it pass the authenticated username to calibre in the ``Remote-User`` HTTP header. Run the calibre server with ``--enable-auth`` and ``--enable-remote-user-behind-reverse-proxy``::"
 msgstr ""
 
 #: ../../../home/kovid/work/calibre/manual/server.rst:474
-msgid "Creating a service for the calibre server on a modern Linux system"
+msgid "The username in the ``Remote-User`` header must exactly match a user in the calibre user database, including letter case. Some identity providers may alter the case of usernames. If yours does, configure it or the reverse proxy to send the exact username stored in calibre. The password for the reverse proxy and the calibre password can be different. Users still need a password in the calibre user database for KOReader sync, which does not use the reverse proxy's authentication."
 msgstr ""
 
-#: ../../../home/kovid/work/calibre/manual/server.rst:476
-msgid "You can easily create a service to run calibre at boot on a modern (`systemd <https://www.freedesktop.org/wiki/Software/systemd/>`_) based Linux system. Just create the file ``/etc/systemd/system/calibre-server.service`` with the contents shown below::"
+#: ../../../home/kovid/work/calibre/manual/server.rst:480
+msgid "calibre only accepts these headers from the addresses of trusted reverse proxies, by default ``127.0.0.1,::1``, that is, a reverse proxy running on the same computer. If your reverse proxy connects from elsewhere, for example from another computer or container, specify its address with ``--trusted-proxies``, which takes a comma separated list of addresses and networks, such as ``--trusted-proxies=192.168.1.5,172.18.0.0/16``. From other addresses, the ``Remote-User`` header is ignored and users must log in with their calibre password."
 msgstr ""
 
-#: ../../../home/kovid/work/calibre/manual/server.rst:495
-msgid "Change ``mylinuxuser`` and ``mylinuxgroup`` to whatever user and group you want the server to run as. This should be the same user and group that own the files in the calibre library folder. Note that it is generally not a good idea to run the server as root. Also change the path to the calibre library folder to suit your system. You can add multiple libraries if needed. See the help for the ``calibre-server`` command."
+#: ../../../home/kovid/work/calibre/manual/server.rst:488
+msgid "Anyone who can connect to the calibre server from a trusted address can impersonate any user by sending a ``Remote-User`` header. Trust only your reverse proxy, not networks that also contain clients, and remember that with the default this includes every program running on the computer with the server."
+msgstr ""
+
+#: ../../../home/kovid/work/calibre/manual/server.rst:492
+msgid "The reverse proxy must replace or remove any ``Remote-User`` header sent by the client before forwarding the request to calibre. It must also set the ``X-Forwarded-For`` header, replacing it or appending the client's address to it, as calibre uses it to ban clients after repeated login failures."
+msgstr ""
+
+#: ../../../home/kovid/work/calibre/manual/server.rst:496
+msgid "The reverse proxy should authenticate all requests, except those for the KOReader sync service under ``/kosync``, which authenticates directly against the calibre user database. The web server must still remove any client-supplied ``Remote-User`` header on ``/kosync``. If you use a :ref:`URL prefix <using-a-url-prefix>`, add it to the path in the configuration, for example ``/calibre/kosync``. OPDS applications log in to the reverse proxy, see :ref:`reverse-proxy-auth-apps` if yours cannot."
 msgstr ""
 
 #: ../../../home/kovid/work/calibre/manual/server.rst:502
-msgid "Now run::"
+msgid "The examples below use HTTP Basic authentication. You can replace it with another method supported by your web server, such as LDAP or another external user database, as long as it authenticates the user and supplies the username in ``Remote-User``."
 msgstr ""
 
 #: ../../../home/kovid/work/calibre/manual/server.rst:506
+msgid "You must use TLS with reverse proxy authentication to avoid sending passwords in clear text. The nginx and Apache examples redirect HTTP to HTTPS and use the certificate paths shown; replace those paths with your own. Free TLS certificates can be obtained and automatically renewed from `Let's Encrypt <https://letsencrypt.org>`_. Caddy obtains certificates and redirects to HTTPS automatically. Both nginx and Apache use a password file created with ``htpasswd``, while Caddy keeps password hashes, generated with ``caddy hash-password``, in its configuration file."
+msgstr ""
+
+#: ../../../home/kovid/work/calibre/manual/server.rst:512
+msgid "If the reverse proxy is itself behind other proxies, add their addresses to ``--trusted-proxies`` as well, and have each proxy append to the ``X-Forwarded-For`` header rather than replace it, so that calibre can find the address of the client. In nginx use ``$proxy_add_x_forwarded_for``, in Apache do not unset the header and in Caddy use the ``trusted_proxies`` option."
+msgstr ""
+
+#: ../../../home/kovid/work/calibre/manual/server.rst:517
+msgid "For nginx with HTTP Basic authentication and an external password file::"
+msgstr ""
+
+#: ../../../home/kovid/work/calibre/manual/server.rst:553
+msgid "For Apache with HTTP Basic authentication and an external password file, with the proxy, headers, and SSL modules enabled::"
+msgstr ""
+
+#: ../../../home/kovid/work/calibre/manual/server.rst:592
+msgid "For Caddy with HTTP Basic authentication (versions of Caddy older than 2.8 call ``basic_auth`` ``basicauth``)::"
+msgstr ""
+
+#: ../../../home/kovid/work/calibre/manual/server.rst:620
+msgid "Some methods of authentication, such as single sign-on using a login page in the browser, do not work with OPDS applications. In that case, give such applications a separate hostname, on which the reverse proxy does no authentication, so that calibre asks for the username and password from its own user database. The reverse proxy must remove any client-supplied ``Remote-User`` header on this hostname as well. For example, with nginx, add::"
+msgstr ""
+
+#: ../../../home/kovid/work/calibre/manual/server.rst:640
+msgid "If your application only supports Basic authentication, also run the calibre server with ``--auth-mode=basic``."
+msgstr ""
+
+#: ../../../home/kovid/work/calibre/manual/server.rst:645
+msgid "When using a reverse proxy, you should tell the calibre Content server to only listen on localhost, by using ``--listen-on 127.0.0.1``. That way, the server will only listen for connections coming from the same computer, i.e. from the reverse proxy."
+msgstr ""
+
+#: ../../../home/kovid/work/calibre/manual/server.rst:652
+msgid "If you have set up SSL for your main server, you should tell the calibre server to use basic authentication instead of digest authentication, as it is faster. To do so, pass the ``--auth-mode=basic`` option to ``calibre-server``."
+msgstr ""
+
+#: ../../../home/kovid/work/calibre/manual/server.rst:660
+msgid "Creating a service for the calibre server on a modern Linux system"
+msgstr ""
+
+#: ../../../home/kovid/work/calibre/manual/server.rst:662
+msgid "You can easily create a service to run calibre at boot on a modern (`systemd <https://www.freedesktop.org/wiki/Software/systemd/>`_) based Linux system. Just create the file ``/etc/systemd/system/calibre-server.service`` with the contents shown below::"
+msgstr ""
+
+#: ../../../home/kovid/work/calibre/manual/server.rst:681
+msgid "Change ``mylinuxuser`` and ``mylinuxgroup`` to whatever user and group you want the server to run as. This should be the same user and group that own the files in the calibre library folder. Note that it is generally not a good idea to run the server as root. Also change the path to the calibre library folder to suit your system. You can add multiple libraries if needed. See the help for the ``calibre-server`` command."
+msgstr ""
+
+#: ../../../home/kovid/work/calibre/manual/server.rst:688
+msgid "Now run::"
+msgstr ""
+
+#: ../../../home/kovid/work/calibre/manual/server.rst:692
 msgid "to start the server. Check its status with::"
 msgstr ""
 
-#: ../../../home/kovid/work/calibre/manual/server.rst:510
+#: ../../../home/kovid/work/calibre/manual/server.rst:696
 msgid "To make it start at boot, run::"
 msgstr ""
 
-#: ../../../home/kovid/work/calibre/manual/server.rst:516
+#: ../../../home/kovid/work/calibre/manual/server.rst:702
 msgid "The calibre server *does not* need a running X server, but it does need the X libraries installed as some components it uses link against them."
 msgstr ""
 
-#: ../../../home/kovid/work/calibre/manual/server.rst:521
+#: ../../../home/kovid/work/calibre/manual/server.rst:707
 msgid "The calibre server also supports systemd socket activation, so you can use that, if needed, as well."
 msgstr ""

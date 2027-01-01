@@ -6,9 +6,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: calibre 9.21.0\n"
+"Project-Id-Version: calibre 9.22.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-18 18:53+0530\n"
+"POT-Creation-Date: 2027-01-01 09:33+0530\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -831,290 +831,294 @@ msgid "Here is an example of the same URL built using the :ref:`ff_make_url_exte
 msgstr ""
 
 #: ../../../home/kovid/work/calibre/manual/template_lang.rst:675
+msgid "As templates can run arbitrary code, if the search expression uses a template, either directly or via a saved search, calibre will ask for confirmation before running the search."
+msgstr ""
+
+#: ../../../home/kovid/work/calibre/manual/template_lang.rst:678
 msgid "Open a book details window on a book in some library. The syntax for this URL is::"
 msgstr ""
 
-#: ../../../home/kovid/work/calibre/manual/template_lang.rst:679
+#: ../../../home/kovid/work/calibre/manual/template_lang.rst:682
 msgid "An example template is::"
 msgstr ""
 
-#: ../../../home/kovid/work/calibre/manual/template_lang.rst:683
-#: ../../../home/kovid/work/calibre/manual/template_lang.rst:700
+#: ../../../home/kovid/work/calibre/manual/template_lang.rst:686
+#: ../../../home/kovid/work/calibre/manual/template_lang.rst:703
 msgid "which produces the URL::"
 msgstr ""
 
-#: ../../../home/kovid/work/calibre/manual/template_lang.rst:687
+#: ../../../home/kovid/work/calibre/manual/template_lang.rst:690
 msgid "Open the notes associated with an author/series/etc. The syntax of the URL is::"
 msgstr ""
 
-#: ../../../home/kovid/work/calibre/manual/template_lang.rst:692
+#: ../../../home/kovid/work/calibre/manual/template_lang.rst:695
 msgid "``Field_Name`` is the lookup name of the field. If the field is a custom column then replace the ``#`` character with an underscore (``_``). ``Item_Id`` is the internal numeric ID of the value in the field. There isn't a template function that returns the ``Item_Id``, so templates will normally use the second form, ``Hex_Encoded_Item_Name``. Here is a sample template that opens the note for the person ``Boy-Żeleński, Tadeusz`` in the field ``#authtest``::"
 msgstr ""
 
-#: ../../../home/kovid/work/calibre/manual/template_lang.rst:706
+#: ../../../home/kovid/work/calibre/manual/template_lang.rst:709
 msgid "Stored templates"
 msgstr ""
 
-#: ../../../home/kovid/work/calibre/manual/template_lang.rst:708
+#: ../../../home/kovid/work/calibre/manual/template_lang.rst:711
 msgid "Both :ref:`General Program Mode <general_mode>` and :ref:`Python Template Mode <python_mode>` support saving templates and calling those templates from another template, much like calling stored functions. You save templates using :guilabel:`Preferences->Advanced->Template functions`. More information is provided in that dialog. You call a template the same way you call a function, passing positional arguments if desired. An argument can be any expression. Examples of calling a template, assuming the stored template is named ``foo``:"
 msgstr ""
 
-#: ../../../home/kovid/work/calibre/manual/template_lang.rst:710
+#: ../../../home/kovid/work/calibre/manual/template_lang.rst:713
 msgid "``foo()`` -- call the template passing no arguments."
 msgstr ""
 
-#: ../../../home/kovid/work/calibre/manual/template_lang.rst:711
+#: ../../../home/kovid/work/calibre/manual/template_lang.rst:714
 msgid "``foo(a, b)`` call the template passing the values of the two variables ``a`` and ``b``."
 msgstr ""
 
-#: ../../../home/kovid/work/calibre/manual/template_lang.rst:712
+#: ../../../home/kovid/work/calibre/manual/template_lang.rst:715
 msgid "``foo(if field('series') then field('series_index') else 0 fi)`` -- if the book has a ``series`` then pass the ``series_index``, otherwise pass the value ``0``."
 msgstr ""
 
-#: ../../../home/kovid/work/calibre/manual/template_lang.rst:714
+#: ../../../home/kovid/work/calibre/manual/template_lang.rst:717
 msgid "In GPM you retrieve the arguments passed in the call to the stored template using the ``arguments`` function. It both declares and initializes local variables, effectively parameters. The variables are positional; they get the value of the parameter given in the call in the same position. If the corresponding parameter is not provided in the call then ``arguments`` assigns that variable the provided default value. If there is no default value then the variable is set to the empty string. For example, the following ``arguments`` function declares 2 variables, ``key``, ``alternate``::"
 msgstr ""
 
-#: ../../../home/kovid/work/calibre/manual/template_lang.rst:718
+#: ../../../home/kovid/work/calibre/manual/template_lang.rst:721
 msgid "Examples, again assuming the stored template is named ``foo``:"
 msgstr ""
 
-#: ../../../home/kovid/work/calibre/manual/template_lang.rst:720
+#: ../../../home/kovid/work/calibre/manual/template_lang.rst:723
 msgid "``foo('#myseries')`` -- argument ``key`` is assigned the value ``'myseries'`` and the argument ``alternate`` is assigned the default value ``'series'``."
 msgstr ""
 
-#: ../../../home/kovid/work/calibre/manual/template_lang.rst:721
+#: ../../../home/kovid/work/calibre/manual/template_lang.rst:724
 msgid "``foo('series', '#genre')`` the variable ``key`` is assigned the value ``'series'`` and the variable ``alternate`` is assigned the value ``'#genre'``."
 msgstr ""
 
-#: ../../../home/kovid/work/calibre/manual/template_lang.rst:722
+#: ../../../home/kovid/work/calibre/manual/template_lang.rst:725
 msgid "``foo()`` -- the variable ``key`` is assigned the empty string and the variable ``alternate`` is assigned the value ``'series'``."
 msgstr ""
 
-#: ../../../home/kovid/work/calibre/manual/template_lang.rst:724
+#: ../../../home/kovid/work/calibre/manual/template_lang.rst:727
 msgid "In PTM the arguments are passed in the ``arguments`` parameter, which is a list of strings. There isn't any way to specify default values. You must check the length of the ``arguments`` list to be sure that the number of arguments is what you expect."
 msgstr ""
 
-#: ../../../home/kovid/work/calibre/manual/template_lang.rst:726
+#: ../../../home/kovid/work/calibre/manual/template_lang.rst:729
 msgid "An easy way to test stored templates is using the ``Template tester`` dialog. For ease of access give it a keyboard shortcut in :guilabel:`Preferences->Advanced->Keyboard shortcuts->Template tester`. Giving the ``Stored templates`` dialog a shortcut will help switching more rapidly between the tester and editing the stored template's source code."
 msgstr ""
 
-#: ../../../home/kovid/work/calibre/manual/template_lang.rst:729
+#: ../../../home/kovid/work/calibre/manual/template_lang.rst:732
 msgid "Providing additional information to templates"
 msgstr ""
 
-#: ../../../home/kovid/work/calibre/manual/template_lang.rst:731
+#: ../../../home/kovid/work/calibre/manual/template_lang.rst:734
 msgid "A developer can choose to pass additional information to the template processor, such as application-specific book metadata or information about what the processor is being asked to do. A template can access this information and use it during the evaluation."
 msgstr ""
 
-#: ../../../home/kovid/work/calibre/manual/template_lang.rst:733
+#: ../../../home/kovid/work/calibre/manual/template_lang.rst:736
 msgid "**Developer: how to pass additional information**"
 msgstr ""
 
-#: ../../../home/kovid/work/calibre/manual/template_lang.rst:735
+#: ../../../home/kovid/work/calibre/manual/template_lang.rst:738
 msgid "The additional information is a Python dictionary containing pairs ``variable_name: variable_value`` where the values must be strings. The template can access the dictionary, creating template local variables named ``variable_name`` containing the value ``variable_value``. The user cannot change the name so it is best to use names that won't collide with other template local variables, for example by prefixing the name with an underscore."
 msgstr ""
 
-#: ../../../home/kovid/work/calibre/manual/template_lang.rst:737
+#: ../../../home/kovid/work/calibre/manual/template_lang.rst:740
 msgid "This dictionary is passed to the template processor (the ``formatter``) using the named parameter ``global_vars=your_dict``. The full method signature is::"
 msgstr ""
 
-#: ../../../home/kovid/work/calibre/manual/template_lang.rst:745
+#: ../../../home/kovid/work/calibre/manual/template_lang.rst:748
 msgid "**Template writer: how to access the additional information**"
 msgstr ""
 
-#: ../../../home/kovid/work/calibre/manual/template_lang.rst:747
+#: ../../../home/kovid/work/calibre/manual/template_lang.rst:750
 msgid "You access the additional information (the ``globals`` dictionary) in a template using the template function::"
 msgstr ""
 
-#: ../../../home/kovid/work/calibre/manual/template_lang.rst:751
+#: ../../../home/kovid/work/calibre/manual/template_lang.rst:754
 msgid "where ``id`` is any legal variable name. This function checks whether the additional information provided by the developer contains the name. If it does then the function assigns the provided value to a template local variable with that name. If the name is not in the additional information and if an ``expression`` is provided, the ``expression`` is evaluated and the result is assigned to the local variable. If neither a value nor an expression is provided, the function assigns the empty string (``''``) to the local variable."
 msgstr ""
 
-#: ../../../home/kovid/work/calibre/manual/template_lang.rst:753
+#: ../../../home/kovid/work/calibre/manual/template_lang.rst:756
 msgid "A template can set a value in the ``globals`` dictionary using the template function::"
 msgstr ""
 
-#: ../../../home/kovid/work/calibre/manual/template_lang.rst:757
+#: ../../../home/kovid/work/calibre/manual/template_lang.rst:760
 msgid "This function sets the ``globals`` dictionary key:value pair ``id:value`` where ``value`` is the value of the template local variable ``id``. If that local variable doesn't exist then ``value`` is set to the result of evaluating ``expression``."
 msgstr ""
 
-#: ../../../home/kovid/work/calibre/manual/template_lang.rst:760
+#: ../../../home/kovid/work/calibre/manual/template_lang.rst:763
 msgid "Notes on the difference between modes"
 msgstr ""
 
-#: ../../../home/kovid/work/calibre/manual/template_lang.rst:762
+#: ../../../home/kovid/work/calibre/manual/template_lang.rst:765
 msgid "The three program modes, :ref:`Single Function Mode <single_mode>` (SFM), :ref:`Template Program Mode <template_mode>` (`TPM`), and :ref:`General Program Mode <general_mode>` (`GPM`), work differently. SFM is intended to be 'simple' so it hides a lot of programming language bits."
 msgstr ""
 
-#: ../../../home/kovid/work/calibre/manual/template_lang.rst:764
+#: ../../../home/kovid/work/calibre/manual/template_lang.rst:767
 msgid "Differences:"
 msgstr ""
 
-#: ../../../home/kovid/work/calibre/manual/template_lang.rst:766
+#: ../../../home/kovid/work/calibre/manual/template_lang.rst:769
 msgid "In SFM the value of the column is always passed as an 'invisible' first argument to a function included in the template."
 msgstr ""
 
-#: ../../../home/kovid/work/calibre/manual/template_lang.rst:767
+#: ../../../home/kovid/work/calibre/manual/template_lang.rst:770
 msgid "SFM doesn't support the difference between variables and strings; all values are strings."
 msgstr ""
 
-#: ../../../home/kovid/work/calibre/manual/template_lang.rst:768
+#: ../../../home/kovid/work/calibre/manual/template_lang.rst:771
 msgid "The following SFM template returns either the series name or the string \"no series\"::"
 msgstr ""
 
-#: ../../../home/kovid/work/calibre/manual/template_lang.rst:772
+#: ../../../home/kovid/work/calibre/manual/template_lang.rst:775
 msgid "The equivalent template in `TPM` is ::"
 msgstr ""
 
-#: ../../../home/kovid/work/calibre/manual/template_lang.rst:776
+#: ../../../home/kovid/work/calibre/manual/template_lang.rst:779
 msgid "The equivalent template in `GPM` is::"
 msgstr ""
 
-#: ../../../home/kovid/work/calibre/manual/template_lang.rst:780
+#: ../../../home/kovid/work/calibre/manual/template_lang.rst:783
 msgid "The first argument to ``ifempty`` is the value of the field ``series``. The second argument is the string ``no series``. In SFM the first argument, the value of the field, is automatically passed (the invisible argument)."
 msgstr ""
 
-#: ../../../home/kovid/work/calibre/manual/template_lang.rst:781
+#: ../../../home/kovid/work/calibre/manual/template_lang.rst:784
 msgid "Several template functions, for example ``booksize()`` and ``current_library_name()``, take no arguments. Because of the 'invisible argument' you cannot use these functions in SFM."
 msgstr ""
 
-#: ../../../home/kovid/work/calibre/manual/template_lang.rst:782
+#: ../../../home/kovid/work/calibre/manual/template_lang.rst:785
 msgid "Nested functions, where a function calls another function to compute an argument, cannot be used in SFM. For example this template, intended to return the first 5 characters of the series value uppercased, won't work in SFM::"
 msgstr ""
 
-#: ../../../home/kovid/work/calibre/manual/template_lang.rst:786
+#: ../../../home/kovid/work/calibre/manual/template_lang.rst:789
 msgid "`TPM` and `GPM` support nested functions. The above template in `TPM` would be::"
 msgstr ""
 
-#: ../../../home/kovid/work/calibre/manual/template_lang.rst:790
+#: ../../../home/kovid/work/calibre/manual/template_lang.rst:793
 msgid "In `GPM` it would be::"
 msgstr ""
 
-#: ../../../home/kovid/work/calibre/manual/template_lang.rst:794
+#: ../../../home/kovid/work/calibre/manual/template_lang.rst:797
 msgid "As noted in the above :ref:`Template Program Mode <template_mode>` section, using ``{`` and ``}`` characters in `TPM` string literals can lead to errors or unexpected results because they confuse the template processor. It tries to treat them as template boundaries, not characters. In some but not all cases you can replace a ``{`` with ``[[`` and a ``}`` with `]]`. Generally, if your program contains ``{`` and ``}`` characters then you should use `General Program Mode`."
 msgstr ""
 
-#: ../../../home/kovid/work/calibre/manual/template_lang.rst:798
+#: ../../../home/kovid/work/calibre/manual/template_lang.rst:801
 msgid "User-defined Python template functions"
 msgstr ""
 
-#: ../../../home/kovid/work/calibre/manual/template_lang.rst:800
+#: ../../../home/kovid/work/calibre/manual/template_lang.rst:803
 msgid "You can add your own Python functions to the template processor. Such functions can be used in any of the three template programming modes. The functions are added by going to :guilabel:`Preferences -> Advanced -> Template functions`. Instructions are shown in that dialog. Note that you can use `Python Templates` for a similar purpose. As calling user-defined functions is faster than calling a Python template, user-defined functions might be more efficient depending on the complexity of what the function or template does."
 msgstr ""
 
-#: ../../../home/kovid/work/calibre/manual/template_lang.rst:803
+#: ../../../home/kovid/work/calibre/manual/template_lang.rst:806
 msgid "Special notes for using templates in different contexts"
 msgstr ""
 
-#: ../../../home/kovid/work/calibre/manual/template_lang.rst:805
+#: ../../../home/kovid/work/calibre/manual/template_lang.rst:808
 msgid "In the GUI (:guilabel:`Columns made from other columns` and :guilabel:`Template searches`):"
 msgstr ""
 
-#: ../../../home/kovid/work/calibre/manual/template_lang.rst:807
+#: ../../../home/kovid/work/calibre/manual/template_lang.rst:810
 msgid "GPM templates work as before."
 msgstr ""
 
-#: ../../../home/kovid/work/calibre/manual/template_lang.rst:808
+#: ../../../home/kovid/work/calibre/manual/template_lang.rst:811
 msgid "Python templates have full access to the calibre database."
 msgstr ""
 
-#: ../../../home/kovid/work/calibre/manual/template_lang.rst:810
+#: ../../../home/kovid/work/calibre/manual/template_lang.rst:813
 msgid "In icon rules:"
 msgstr ""
 
-#: ../../../home/kovid/work/calibre/manual/template_lang.rst:812
+#: ../../../home/kovid/work/calibre/manual/template_lang.rst:815
 msgid "icon rule templates have no book data so field-based functions such as :ref:`ff_format_date_field`, :ref:`ff_list_count_field`, and :ref:`ff_check_yes_no` won't work."
 msgstr ""
 
-#: ../../../home/kovid/work/calibre/manual/template_lang.rst:814
+#: ../../../home/kovid/work/calibre/manual/template_lang.rst:817
 msgid "In the Content server:"
 msgstr ""
 
-#: ../../../home/kovid/work/calibre/manual/template_lang.rst:816
+#: ../../../home/kovid/work/calibre/manual/template_lang.rst:819
 msgid "Templates have access to the new API but not the old API (LibraryDatabase)."
 msgstr ""
 
-#: ../../../home/kovid/work/calibre/manual/template_lang.rst:817
+#: ../../../home/kovid/work/calibre/manual/template_lang.rst:820
 msgid "Because of the above, the following formatter functions are not guaranteed to work in GPM templates (composite columns, icon rules, etc) and should be avoided if you use the content server:"
 msgstr ""
 
-#: ../../../home/kovid/work/calibre/manual/template_lang.rst:819
+#: ../../../home/kovid/work/calibre/manual/template_lang.rst:822
 msgid ":ref:`ff_connected_device_name`"
 msgstr ""
 
-#: ../../../home/kovid/work/calibre/manual/template_lang.rst:820
+#: ../../../home/kovid/work/calibre/manual/template_lang.rst:823
 msgid ":ref:`ff_connected_device_uuid`"
 msgstr ""
 
-#: ../../../home/kovid/work/calibre/manual/template_lang.rst:821
+#: ../../../home/kovid/work/calibre/manual/template_lang.rst:824
 msgid ":ref:`ff_current_virtual_library_name`"
 msgstr ""
 
-#: ../../../home/kovid/work/calibre/manual/template_lang.rst:822
+#: ../../../home/kovid/work/calibre/manual/template_lang.rst:825
 msgid ":ref:`ff_is_marked`"
 msgstr ""
 
-#: ../../../home/kovid/work/calibre/manual/template_lang.rst:823
+#: ../../../home/kovid/work/calibre/manual/template_lang.rst:826
 msgid ":ref:`ff_virtual_libraries`"
 msgstr ""
 
-#: ../../../home/kovid/work/calibre/manual/template_lang.rst:826
+#: ../../../home/kovid/work/calibre/manual/template_lang.rst:829
 msgid "Special notes for save/send templates"
 msgstr ""
 
-#: ../../../home/kovid/work/calibre/manual/template_lang.rst:828
+#: ../../../home/kovid/work/calibre/manual/template_lang.rst:831
 msgid "Special processing is applied when a template is used in a :guilabel:`Save to disk` or :guilabel:`Send to device` template. The values of the fields are cleaned, replacing characters that are special to file systems with underscores, including slashes. This means that field text cannot be used to create folders. This cleaning is not done for values obtained with :ref:`ff_raw_field` or its ``$$`` shorthand, so slashes in those values will cause folders to be created. To prevent this, replace the slashes, for example with ``re(raw_field('title'), '/', '_')``. However, slashes are not changed in prefix or suffix strings, so slashes in these strings will cause folders to be created. Because of this, you can create variable-depth folder structure."
 msgstr ""
 
-#: ../../../home/kovid/work/calibre/manual/template_lang.rst:830
+#: ../../../home/kovid/work/calibre/manual/template_lang.rst:833
 msgid "For example, assume we want the folder structure `series/series_index - title`, with the caveat that if series does not exist, then the title should be in the top folder. The template to do this is::"
 msgstr ""
 
-#: ../../../home/kovid/work/calibre/manual/template_lang.rst:834
+#: ../../../home/kovid/work/calibre/manual/template_lang.rst:837
 msgid "The slash and the hyphen appear only if series is not empty."
 msgstr ""
 
-#: ../../../home/kovid/work/calibre/manual/template_lang.rst:836
+#: ../../../home/kovid/work/calibre/manual/template_lang.rst:839
 msgid "The lookup function lets us do even fancier processing. For example, assume that if a book has a series, then we want the folder structure `series/series index - title.fmt`. If the book does not have a series then we want the folder structure `genre/author_sort/title.fmt`. If the book has no genre then we want to use 'Unknown'. We want two completely different paths, depending on the value of series."
 msgstr ""
 
-#: ../../../home/kovid/work/calibre/manual/template_lang.rst:838
+#: ../../../home/kovid/work/calibre/manual/template_lang.rst:841
 msgid "To accomplish this, we:"
 msgstr ""
 
-#: ../../../home/kovid/work/calibre/manual/template_lang.rst:840
+#: ../../../home/kovid/work/calibre/manual/template_lang.rst:843
 msgid "Create a composite field (give it lookup name #aa) containing ``{series}/{series_index} - {title}``. If the series is not empty, then this template will produce `series/series_index - title`."
 msgstr ""
 
-#: ../../../home/kovid/work/calibre/manual/template_lang.rst:841
+#: ../../../home/kovid/work/calibre/manual/template_lang.rst:844
 msgid "Create a composite field (give it lookup name #bb) containing ``{#genre:ifempty(Unknown)}/{author_sort}/{title}``. This template produces `genre/author_sort/title`, where an empty genre is replaced with `Unknown`."
 msgstr ""
 
-#: ../../../home/kovid/work/calibre/manual/template_lang.rst:842
+#: ../../../home/kovid/work/calibre/manual/template_lang.rst:845
 msgid "Set the save template to ``{series:lookup(.,#aa,#bb)}``. This template chooses composite field ``#aa`` if series is not empty and composite field ``#bb`` if series is empty. We therefore have two completely different save paths, depending on whether or not `series` is empty."
 msgstr ""
 
-#: ../../../home/kovid/work/calibre/manual/template_lang.rst:845
+#: ../../../home/kovid/work/calibre/manual/template_lang.rst:848
 msgid "Tips"
 msgstr ""
 
-#: ../../../home/kovid/work/calibre/manual/template_lang.rst:847
+#: ../../../home/kovid/work/calibre/manual/template_lang.rst:850
 msgid "Use the Template Tester to test templates. Add the tester to the context menu for books in the library and/or give it a keyboard shortcut."
 msgstr ""
 
-#: ../../../home/kovid/work/calibre/manual/template_lang.rst:848
+#: ../../../home/kovid/work/calibre/manual/template_lang.rst:851
 msgid "Templates can use other templates by referencing composite columns built with the desired template. Alternatively, you can use Stored Templates."
 msgstr ""
 
-#: ../../../home/kovid/work/calibre/manual/template_lang.rst:849
+#: ../../../home/kovid/work/calibre/manual/template_lang.rst:852
 msgid "In a plugboard, you can set a field to empty (or whatever is equivalent to empty) by using the special template ``{}``. This template will always evaluate to an empty string."
 msgstr ""
 
-#: ../../../home/kovid/work/calibre/manual/template_lang.rst:850
+#: ../../../home/kovid/work/calibre/manual/template_lang.rst:853
 msgid "The technique described above to show numbers even if they have a zero value works with the standard field series_index."
 msgstr ""
 
-#: ../../../home/kovid/work/calibre/manual/template_lang.rst:855
+#: ../../../home/kovid/work/calibre/manual/template_lang.rst:858
 msgid "Template function reference"
 msgstr ""
